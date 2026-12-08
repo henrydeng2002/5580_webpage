@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. Hypotheses & T-Testing | Predicting the Outcome of Natural Disasters</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="main-container">
+    <section class="page-hero">
+      <div class="page-kicker">Section 03 &bull; Statistical Inference</div>
+      <h1 class="page-title">Hypotheses &amp; Welch T-Testing</h1>
+      <p class="page-subtitle">Evaluating temporal escalation in disaster losses and the compounding signal of agricultural damage.</p>
+    </section>
+
+    
+<section class="section-card" id="todo-3-1">
+    <h2>3.1 Hypothesis 1: Temporal Escalation (2008–2015 vs. 2016–2023)</h2>
+    <p class="section-desc">Testing whether recent US/USVI disasters caused significantly higher monetary damage and human impact than the prior eight-year window.</p>
+<!-- BEGIN darshini-h1-result -->
+<p id="darshini-h1-result" style="padding:16px;border-left:4px solid #16749b;background:#eef5f9;color:#163747;font-size:16px;line-height:1.6"><strong>Hypothesis 1 was partially supported:</strong> reported damage was higher in the later period for storms and wildfires, while flood damage and all three comparisons of people affected were inconclusive.</p>
+<!-- END darshini-h1-result -->
+
+    <figure class="figure-static" id="fig-damage-over-time">
+      <a href="figures/damage_over_time_ttest.png" target="_blank" rel="noopener">
+        <img src="figures/damage_over_time_ttest.png"
+             alt="Forest plot of the difference in mean log damage, 2016–2023 minus 2008–2015, with 95% confidence intervals for three hazards. Storm: about 1.8 times higher, Holm p = 0.037, significant (n = 101 vs 127). Flood: about 2.2 times higher but not significant, Holm p = 0.856 (n = 18 vs 27). Wildfire: about 6.2 times higher, Holm p = 0.037, significant (n = 18 vs 21)."
+             loading="lazy" />
+      </a>
+      <figcaption>
+        <strong>Figure 3.1.</strong> Change in typical inflation-adjusted damage per EM-DAT event (US/USVI) between 2008–2015 and 2016–2023. Two-sided Welch t-tests on log(1 + damage), Holm-adjusted across all six comparisons (damage and people affected, three hazards); filled points are significant at 0.05.
+        <a href="figures/damage_over_time_ttest.png" target="_blank" rel="noopener">Open full size&nbsp;&rarr;</a>
+      </figcaption>
+    </figure>
+
+<!-- BEGIN darshini-h1-visualization -->
+<style>#todo-3-1{grid-column:1 / -1}</style>
+    <figure id="darshini-h1-visualization" style="margin:24px 0 0">
+      <iframe src="figures/darshini_h1_periods.html?embed=1" title="H1 event outcomes by period" loading="lazy"
+        style="width:100%;height:1050px;border:1px solid #dce4e9;border-radius:10px;display:block"
+        onload="this.style.height=(Math.ceil(this.contentDocument.querySelector('main').getBoundingClientRect().height)+4)+'px'"></iframe>
+      <figcaption style="font-size:14px;margin-top:10px">
+        <a href="figures/darshini_h1_periods.html" target="_blank" rel="noopener">Open interactive chart full screen</a>
+      </figcaption>
+    </figure>
+    <script>
+      (() => {
+        const frame=document.querySelector('#darshini-h1-visualization iframe');
+        window.addEventListener('message',event=>{
+          const data=event.data;
+          if(event.origin===window.location.origin && event.source===frame.contentWindow &&
+             data && data.type==='darshini-chart-height' && data.chart==='h1' &&
+             Number.isFinite(data.height)) frame.style.height=Math.max(500,Math.min(5000,data.height+4))+'px';
+        });
+      })();
+    </script>
+<!-- END darshini-h1-visualization -->
+  </section>
+
+  <section class="section-card" id="todo-3-2">
+    <h2>3.2 Hypothesis 2: The Crop Damage Multiplier</h2>
+    <p class="section-desc">Testing whether disasters reporting agricultural crop losses inflict substantially higher total monetary damage.</p>
+    <div class="todo-box">
+      <span class="todo-badge">TODO-3.2 &bull; H2 BOXPLOT &amp; CONTROLLED EFFECT</span>
+      <div class="todo-title">Write the H2 Narrative for the Crop Damage Chart</div>
+      <ul class="todo-details">
+        <li>TODO: Present median comparison ($2.0B with crop damage vs. $435M without; 4.1x typical damage, Welch p &lt; 0.001 Bonferroni; 2.7x after controls).</li>
+      </ul>
+    </div>
+
+    <figure class="figure-embed figure-embed--crop" id="fig-crop-damage">
+      <iframe src="figures/crop_damage_interactive.html?theme=light"
+              title="Interactive box plot of damage per disaster with and without reported crop damage, EM-DAT and NOAA"
+              loading="lazy"></iframe>
+      <figcaption>
+        <strong>Figure 3.2.</strong> Damage per event for NOAA-matched EM-DAT disasters with and without reported crop damage. Switch between EM-DAT total damage (inflation-adjusted) and NOAA property damage (as reported), hover a dot to see the event, or highlight one hazard type.
+        <a href="figures/crop_damage_interactive.html" target="_blank" rel="noopener">Open the chart full screen&nbsp;&rarr;</a>
+      </figcaption>
+    </figure>
+  </section>
+
+<section class="section-card" id="todo-3-3">
+  <h2>3.3 Hypothesis Summary Matrix &amp; Methodological Note</h2>
+  <p class="section-desc">Synthesizing statistical significance across hazard categories and impact metrics.</p>
+  <div class="todo-box">
+    <span class="todo-badge">TODO-3.3 &bull; SUMMARY TABLE</span>
+    <div class="todo-title">Insert Consolidated H1 &amp; H2 Results Table</div>
+    <ul class="todo-details">
+      <li>TODO: Summarize Supported vs. Partially Supported / Inconclusive outcomes and discuss sample-size sensitivity in smaller hazard categories.</li>
+    </ul>
+  </div>
+</section>
+
+
+    <nav class="page-pagination" id="page-pagination" aria-label="Section Pagination"></nav>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

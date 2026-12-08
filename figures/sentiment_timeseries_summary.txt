@@ -1,0 +1,89 @@
+Sentiment over time
+===================
+Sentiment measure: sentiment_score; match confidence >= low
+Events with at least 5 articles: 112 of 361 (2,158 of 2,563 articles)
+Articles: 2,158 about 112 events, published 2003-09-18 to 2026-10-16
+
+1. Calendar time
+  Mean sentiment overall: -0.120
+  Linear trend: +0.0048 per decade (SE 0.0082, p = 0.561; SEs clustered by event, 112 events)
+  By year:
+    2003      5 articles  mean -0.156
+    2004     21 articles  mean -0.177
+    2005     87 articles  mean -0.113
+    2006      3 articles  mean -0.147
+    2007     32 articles  mean -0.170
+    2008     71 articles  mean -0.170
+    2009      7 articles  mean -0.351
+    2011     41 articles  mean -0.103
+    2012    131 articles  mean -0.120
+    2013     31 articles  mean -0.142
+    2014     24 articles  mean -0.091
+    2015     81 articles  mean -0.059
+    2016     38 articles  mean -0.114
+    2017     92 articles  mean -0.092
+    2018    109 articles  mean -0.100
+    2019    108 articles  mean -0.097
+    2020    149 articles  mean -0.148
+    2021    218 articles  mean -0.128
+    2022    146 articles  mean -0.109
+    2023    197 articles  mean -0.108
+    2024    246 articles  mean -0.115
+    2025    238 articles  mean -0.134
+    2026     83 articles  mean -0.144
+  By month of year (all years pooled; hazard seasons drive this):
+    Jan    169 articles  mean -0.124
+    Feb     73 articles  mean -0.060
+    Mar     69 articles  mean -0.130
+    Apr     55 articles  mean -0.132
+    May     97 articles  mean -0.153
+    Jun    114 articles  mean -0.138
+    Jul    204 articles  mean -0.132
+    Aug    372 articles  mean -0.120
+    Sep    478 articles  mean -0.112
+    Oct    325 articles  mean -0.120
+    Nov    130 articles  mean -0.126
+    Dec     72 articles  mean -0.095
+
+2. Does coverage of a disaster soften as time passes? (event time)
+  Mean sentiment by days since the disaster began (all articles, descriptive):
+    before start    125 articles  mean -0.092 ± 0.022
+    0-7 days        757 articles  mean -0.140 ± 0.010
+    8-30 days       495 articles  mean -0.121 ± 0.012
+    31-90 days      305 articles  mean -0.118 ± 0.014
+    91-365 days     436 articles  mean -0.100 ± 0.011
+    over 1 year      40 articles  mean -0.071 ± 0.046
+
+  Time series model: regression with ARMA errors (ARIMAX) on the weekly event-age series
+    Series: weeks 0-26 since each disaster began; weekly mean of each article's
+    sentiment minus its own disaster's average; weeks with fewer than 3 articles left missing.
+    Data: 1,727 articles from 101 disasters with articles in 2+ different weeks.
+    Weeks with enough articles: 27 of 27
+    Model (fixed in advance): y_w = c + beta*log10(1 + week) + u_w, u_w ~ ARIMA(1,0,0)
+    Age effect beta: +0.007 per tenfold increase in (weeks since start + 1) (SE 0.0165, t = 0.44, df = 23, p = 0.667)
+    Error terms: ar.L1 = +0.22
+    Diagnostics: ADF on the weekly series p = 0.013 (stationary: no differencing needed);
+                 Ljung-Box on residuals at lag 6 p = 0.950 (p > 0.05 = no leftover autocorrelation)
+    Reading: no clear change in tone within a disaster's coverage over time.
+    Sensitivity (same series, other specifications):
+      ARIMA(0,0,0) errors, log    age: +0.005 per tenfold increase in (weeks since start + 1) (p = 0.711), AIC -114.6
+      ARIMA(1,0,1) errors, log    age: +0.008 per tenfold increase in (weeks since start + 1) (p = 0.643), AIC -112.1
+      ARIMA(2,0,0) errors, log    age: +0.008 per tenfold increase in (weeks since start + 1) (p = 0.646), AIC -112.1
+      ARIMA(0,1,1) errors, log    age: +0.022 per tenfold increase in (weeks since start + 1) (p = 0.497), AIC -106.2
+      ARIMA(1,0,0) errors, linear age: +0.0003 per week (p = 0.692), AIC -113.9
+      If these agree in sign and roughly in significance, the result does not hinge on
+      the choice of error model. (Don't pick the 'best' one by p-value or AIC.)
+    Without removing differences between disasters (raw weekly means, same model): +0.041 per tenfold increase in (weeks since start + 1) (p = 0.010).
+      A gap between this and the main result means later weeks are dominated by different kinds of disasters.
+  Cross-check without a time series model (article-level OLS, SEs clustered by event): +0.0310 per tenfold increase in days (p < 0.001).
+  Note: guardian_sentiment.py matches articles up to a year after a named storm or fire
+  but only 45 days after other events, so later weeks come mostly from big, named
+  disasters. Measuring each article against its own disaster's average limits this.
+
+3. Harm vs tone using early coverage only (first 30 days)
+  Events with >= 3 articles and at least one early article: 107
+  Spearman rho with mean sentiment:   all articles       early articles only
+    deaths                        +0.22 (p = 0.030)    +0.23 (p = 0.022)   n = 101
+    damage                        +0.17 (p = 0.097)    +0.17 (p = 0.091)   n = 100
+  If rho shrinks towards 0 with early articles only, later recovery coverage is
+  likely behind the less-negative tone of bigger disasters.

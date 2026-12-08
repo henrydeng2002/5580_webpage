@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. Predict: Gov Response | Predicting the Outcome of Natural Disasters</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="main-container">
+    <section class="page-hero">
+      <div class="page-kicker">Section 05 &bull; Predictive Modeling &amp; Algorithmic Equity</div>
+      <h1 class="page-title">Predictive Analysis on Government Response</h1>
+      <p class="page-subtitle">Predicting FEMA disaster aid decisions and auditing geographic fairness across US states and territories.</p>
+    </section>
+
+    
+<div class="grid-2">
+  <section class="section-card" id="todo-5-1">
+    <h2>5.1 Modeling FEMA Household Aid &amp; Approval Tiers</h2>
+    <p class="section-desc">Evaluating Decision Tree, SVM, and Random Forest classifiers on federal aid activation and owner vs. renter approval rates.</p>
+    <div class="todo-box">
+      <span class="todo-badge">TODO-5.1 &bull; FEMA MODEL COMPARISON TABLE</span>
+      <div class="todo-title">Insert Accuracy &amp; Macro-F1 Matrix</div>
+      <ul class="todo-details">
+        <li>TODO: Present Household Aid (RF: 0.86/0.83 vs. Baseline: 0.69/0.41), Owner Approval (RF: 0.82/0.82), and Renter Approval (RF: 0.75/0.75).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-card" id="todo-5-2">
+    <h2>5.2 Task A ROC Curves (Test Set)</h2>
+    <p class="section-desc">Evaluating discrimination power in predicting whether a disaster triggers federal household assistance.</p>
+    <div class="todo-box">
+      <span class="todo-badge">TODO-5.2 &bull; ROC CURVE VISUALIZATION</span>
+      <div class="todo-title">Insert ROC Plot (Random Forest AUC = 0.92, SVM = 0.91, DT = 0.87)</div>
+      <ul class="todo-details">
+        <li>TODO: Embed ROC chart and interpret strong classification performance on binary federal aid triggers.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<section class="section-card" id="todo-5-3">
+  <h2>5.3 Ethical Considerations: Algorithmic Fairness Across US States &amp; Territories</h2>
+  <p class="section-desc">Auditing Random Forest predictions across 1,717 disasters to test geographic equity between US states and territories.</p>
+  <div class="ethics-box">
+    <span class="ethics-badge">ETHICS-3 &bull; ALGORITHMIC FAIRNESS AUDIT (p% RULE)</span>
+    <div class="todo-title">Insert State vs. Territory Disparity Analysis &amp; Ethical Reflection</div>
+    <ul class="todo-details">
+      <li>TODO: Present fairness audit metrics: p% score of 75.5% (below the 80% threshold); predicted aid for 35.1% of territory disasters vs. 26.5% of state disasters; caught 84% vs. 72% of actual aid cases.</li>
+      <li>TODO: Discuss sample-size limitations (n = 74 territory disasters), historical vulnerability in territories, and ethical safeguards required before deploying predictive models in public aid allocation.</li>
+    </ul>
+  </div>
+</section>
+
+
+    <nav class="page-pagination" id="page-pagination" aria-label="Section Pagination"></nav>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

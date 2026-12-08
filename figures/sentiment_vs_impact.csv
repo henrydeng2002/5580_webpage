@@ -1,0 +1,362 @@
+event_id,label,hazard_type,states,year,n_articles,mean_sentiment,median_sentiment,share_negative,best_deaths,best_deaths_source,best_damage_usd,best_damage_source,plotted
+EMDAT-2005-0467-USA,Hurricane/TS Katrina,Storm,AL; AR; AZ; CA; CO; CT; DC; DE; FL; GA; IA; ID; IL; IN; KS; KY; LA; MA; MD; ME; MI; MN; MO; MS; MT; NC; ND; NE; NH; NJ; NM; NV; NY; OH; OK; OR; PA; RI; SC; SD; TN; TX; UT; VA; WA; WI; WV,2005,74,-0.1215,-0.1301,0.77,1833.0,EMDAT,206065474000.0,EMDAT (inflation-adjusted),True
+EMDAT-2017-0362-USA,Hurricane/TS Harvey,Storm,LA; MS; TX,2017,42,-0.0706,-0.062,0.595,88.0,EMDAT,124774087000.0,EMDAT (inflation-adjusted),True
+EMDAT-2022-0614-USA,Hurricane/TS Ian,Storm,FL; NC; SC,2022,29,-0.0829,-0.1001,0.69,152.0,EMDAT,110007737000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0693-USA,Hurricane/TS Helene,Storm,AL; FL; GA; IN; KY; NC; SC; TN; VA; WV,2024,108,-0.099,-0.095,0.676,219.0,EMDAT,82105029000.0,EMDAT (inflation-adjusted),True
+EMDAT-2021-0551-USA,Hurricane/TS Ida,Storm,CT; DE; LA; MD; MS; NJ; NY; PA; VA,2021,33,-0.1298,-0.1049,0.848,96.0,EMDAT,77227433000.0,EMDAT (inflation-adjusted),True
+EMDAT-2012-0410-USA,Hurricane/TS Sandy,Storm,CT; DC; DE; MA; MD; ME; NC; NH; NJ; NY; OH; PA; RI; VA; VT; WV,2012,94,-0.1108,-0.0718,0.596,158.0,EMDAT,70111391000.0,EMDAT (inflation-adjusted),True
+EMDAT-2025-0008-USA,Eaton / Hurst / Palisades fires,Wildfire,CA,2025,130,-0.1337,-0.1448,0.7,31.0,EMDAT,53000000000.0,EMDAT (inflation-adjusted),True
+EMDAT-2008-0384-USA,Hurricane/TS Ike,Storm,AL; AR; FL; IL; IN; KY; LA; MI; MO; OH; PA; TN; TX,2008,26,-0.1805,-0.1662,0.769,82.0,EMDAT,44859160000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0722-USA,Hurricane/TS Milton,Storm,FL,2024,8,-0.1391,-0.152,0.75,32.0,EMDAT,38999889000.0,EMDAT (inflation-adjusted),True
+EMDAT-2021-0096-USA,"Blizzard/Winter storm, AR, CO+ 2021",Storm,AR; CO; IL; KY; LA; MO; MS; NC; NE; OK; OR; TN; TX; VA; WA; WV,2021,5,-0.1067,-0.1008,0.8,235.0,EMDAT,35643430000.0,EMDAT (inflation-adjusted),True
+EMDAT-2004-0462-USA,Hurricane/TS Ivan,Storm,AL; DE; FL; GA; LA; MD; MS; NC; NJ; NY; OH; PA; PR; TN; VA; VI; WV,2004,16,-0.1801,-0.2068,0.812,52.0,EMDAT,30680175000.0,EMDAT (inflation-adjusted),True
+EMDAT-2012-9489-USA,"Drought, AZ, CA+ 2012",Drought,AZ; CA; CO; IA; IL; IN; KS; MI; MN; MO; ND; NE; NM; NV; OH; OK; SD; TX; UT; WI,2012,15,-0.1865,-0.1346,0.733,90.0,NOAA,28044556000.0,EMDAT (inflation-adjusted),True
+EMDAT-2004-0415-USA,Hurricane/TS Bonnie,Storm,FL; NC; SC,2004,5,-0.1655,-0.1318,0.6,10.0,EMDAT,27271266000.0,EMDAT (inflation-adjusted),True
+EMDAT-2005-0547-USA,Hurricane/TS Rita,Storm,FL; LA; MS; TX,2005,9,-0.0663,-0.0589,0.556,10.0,EMDAT,26376381000.0,EMDAT (inflation-adjusted),True
+EMDAT-2022-9209-USA,"Drought, AZ, CA+ 2022",Drought,AZ; CA; NV; OR; TX,2022,88,-0.0878,-0.0766,0.614,136.0,EMDAT,24201702000.0,EMDAT (inflation-adjusted),True
+EMDAT-2005-0585-USA,Hurricane/TS Wilma,Storm,FL,2005,7,-0.0962,-0.1236,0.857,4.0,EMDAT,23573890000.0,EMDAT (inflation-adjusted),True
+EMDAT-2018-0409-USA,Creek / Holiday +3 fires,Wildfire,CA,2018,16,-0.0987,-0.1016,0.562,88.0,EMDAT,21154588000.0,EMDAT (inflation-adjusted),True
+EMDAT-2018-0373-USA,Hurricane/TS Michael,Storm,AL; FL; GA; MD; NC; VA,2018,16,-0.0867,-0.0897,0.75,49.0,EMDAT,20513540000.0,EMDAT (inflation-adjusted),True
+EMDAT-2004-0455-USA,Hurricane/TS Frances,Storm,FL; GA; NC; OH; PA; SC,2004,4,-0.124,-0.1397,0.75,47.0,EMDAT,18748996000.0,EMDAT (inflation-adjusted),True
+EMDAT-2018-0342-USA,Hurricane/TS Florence,Storm,NC; SC; VA,2018,20,-0.0668,-0.0798,0.55,53.0,EMDAT,17949347000.0,EMDAT (inflation-adjusted),True
+EMDAT-2017-0434-USA,Atlas / Canyon +15 fires,Wildfire,CA,2017,12,-0.1208,-0.1056,0.75,43.0,EMDAT,17074349000.0,EMDAT (inflation-adjusted),True
+EMDAT-2020-0376-USA,Hurricane/TS Laura,Storm,AR; LA; MS; PR; TX,2020,14,-0.0699,-0.083,0.643,33.0,EMDAT,16171089000.0,EMDAT (inflation-adjusted),True
+EMDAT-2011-0145-USA,"Tornado, AL, AR+ 2011",Storm,AL; AR; GA; KY; MO; MS; OK; TN,2011,7,-0.1989,-0.1074,0.857,354.0,EMDAT,15743690000.0,EMDAT (inflation-adjusted),True
+EMDAT-2023-9868-USA,"Drought, IL, KS+ 2023",Drought,IL; KS; LA; MO; MT; NE; OK; OR; TX; WA,2023,27,-0.0804,-0.0675,0.556,247.0,EMDAT,15320469000.0,EMDAT (inflation-adjusted),True
+EMDAT-2008-0627-USA,"Riverine flood, IA, IL+ 2008",Flood,IA; IL; KS; MI; MN; MO; NE; WI,2008,3,-0.1729,-0.1588,1.0,24.0,EMDAT,14953053000.0,EMDAT (inflation-adjusted),True
+EMDAT-2020-0441-USA,Almeda Glendower / Apple +39 fires,Wildfire,CA; CO; MT; OR; WA,2020,103,-0.1609,-0.1518,0.854,32.0,EMDAT,13683229000.0,EMDAT (inflation-adjusted),True
+EMDAT-2016-0355-USA,Hurricane/TS Matthew,Storm,FL; GA; NC; SC; VA,2016,18,-0.1671,-0.1921,0.833,49.0,EMDAT,13413888000.0,EMDAT (inflation-adjusted),True
+EMDAT-2016-0292-USA,"Flood (General), IL, IN+ 2016",Flood,IL; IN; LA; MO; MS,2016,9,-0.048,-0.0275,0.444,13.0,EMDAT,13413888000.0,EMDAT (inflation-adjusted),True
+EMDAT-2019-0116-USA,"Riverine flood, IA, IL+ 2019",Flood,IA; IL; KS; MI; MN; MO; ND; NE; SD; WI,2019,5,-0.0975,-0.0849,0.8,5.0,EMDAT,12592748000.0,EMDAT (inflation-adjusted),True
+EMDAT-2011-9363-USA,"Drought, AZ, KS+ 2011",Drought,AZ; KS; LA; NM; OK; TX,2011,3,-0.0645,-0.0661,0.667,69.0,NOAA,11449956000.0,EMDAT (inflation-adjusted),True
+EMDAT-2021-9846-USA,"Drought, AL, AR+ 2021",Drought,AL; AR; AZ; CA; CO; CT; DC; DE; FL; GA; IA; ID; IL; IN; KS; KY; LA; MA; MD; ME; MI; MN; MO; MS; MT; NC; ND; NE; NH; NJ; NM; NV; NY; OH; OK; OR; PA; RI; SC; SD; TN; TX; UT; VA; VT; WA; WI; WV; WY,2021,108,-0.1034,-0.1112,0.741,451.0,NOAA,10693029000.0,EMDAT (inflation-adjusted),True
+EMDAT-2008-0352-USA,Hurricane/TS Gustav,Storm,AL; AR; LA; MS; TX,2008,37,-0.1249,-0.1186,0.703,43.0,EMDAT,10467137000.0,EMDAT (inflation-adjusted),True
+EMDAT-2011-0328-USA,Hurricane/TS Irene,Storm,CT; DC; DE; FL; MA; MD; ME; NC; NH; NJ; NY; PA; PR; RI; VA; VT,2011,31,-0.0421,-0.0722,0.548,46.0,EMDAT,10448085000.0,EMDAT (inflation-adjusted),True
+EMDAT-2025-0182-USA,"Tornado, AL, AR+ 2025",Storm,AL; AR; KS; MO; MS; NC; OK; TX,2025,6,-0.1855,-0.195,1.0,43.0,EMDAT,9400000000.0,EMDAT (inflation-adjusted),True
+EMDAT-2020-0438-USA,Hurricane/TS Sally,Storm,AL; FL; LA; MS,2020,4,-0.0955,-0.0868,0.75,8.0,EMDAT,7836758000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0422-USA,Hurricane/TS Beryl,Storm,LA; TX,2024,28,-0.1088,-0.1096,0.607,46.0,EMDAT,7389453000.0,EMDAT (inflation-adjusted),True
+EMDAT-2012-0060-USA,"Tornado, AL, FL+ 2012",Storm,AL; FL; GA; IL; IN; KY; MS; NC; OH; TN; VA,2012,1,-0.3247,-0.3247,1.0,41.0,EMDAT,7011139000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0296-USA,"Tornado, AL, AR+ 2024",Storm,AL; AR; FL; GA; IN; KS; KY; MI; MS; NC; NE; OH; OK; SC; TN,2024,8,-0.2355,-0.2508,0.75,3.0,EMDAT,6773665000.0,EMDAT (inflation-adjusted),True
+EMDAT-2018-0468-USA,Camp / Hill / Woolsey fires,Wildfire,CA,2018,46,-0.1074,-0.1095,0.696,2.0,EMDAT,6666900000.0,EMDAT (inflation-adjusted),True
+EMDAT-2023-0122-USA,"Storm (General), AL, AR+ 2023",Storm,AL; AR; KY; LA; MS; OK; TN; TX,2023,5,-0.1844,-0.2386,0.8,13.0,EMDAT,6339504000.0,EMDAT (inflation-adjusted),True
+EMDAT-2003-0786-USA,Ca-Grand Prix / Pass fires,Wildfire,CA,2003,4,-0.3172,-0.3248,1.0,4.0,EMDAT,6125302000.0,EMDAT (inflation-adjusted),True
+EMDAT-2015-9210-USA,"Drought, AZ, CA+ 2015",Drought,AZ; CA; ID; MT; NV; OR; UT; WA,2015,58,-0.0202,-0.0184,0.379,44.0,NOAA,6112403000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0173-USA,"Tornado, AR, IL+ 2024",Storm,AR; IL; IN; KS; KY; OH; OK,2024,3,-0.1774,-0.1105,1.0,3.0,EMDAT,6055246000.0,EMDAT (inflation-adjusted),True
+EMDAT-2020-0312-USA,Hurricane/TS Isaias,Storm,CT; DE; FL; MD; NC; NH; NJ; NY; PA; PR; SC; VA; VI,2020,4,-0.0811,-0.109,0.75,16.0,EMDAT,5970863000.0,EMDAT (inflation-adjusted),True
+EMDAT-2003-0468-USA,Hurricane/TS Henri,Storm,DC; DE; FL; MD; NC; NJ; NY; PA; RI; VA; WV,2003,5,-0.1558,-0.1939,0.8,16.0,EMDAT,5897791000.0,EMDAT (inflation-adjusted),True
+EMDAT-2023-0192-USA,"Tornado, AL, AR+ 2023",Storm,AL; AR; DE; IA; IL; IN; KS; KY; MO; MS; OH; OK; PA; TN,2023,1,-0.5743,-0.5743,1.0,31.0,EMDAT,5811212000.0,EMDAT (inflation-adjusted),True
+EMDAT-2023-0524-USA,Kohala Ranch / Lahaina +3 fires,Wildfire,HI,2023,36,-0.1118,-0.1248,0.75,128.0,EMDAT,5811212000.0,EMDAT (inflation-adjusted),True
+EMDAT-2026-0284-USA,"Tornado, OK, TX 2026",Storm,OK; TX,2026,6,-0.2336,-0.2069,1.0,2.0,EMDAT,5800000000.0,EMDAT (inflation-adjusted),True
+EMDAT-2023-0370-USA,"Storm (General), AR, CO+ 2023",Storm,AR; CO; IN; KY; MN; MT; NE; OH; OK; SD; TN; WY,2023,4,-0.0252,-0.0182,0.5,8.0,EMDAT,5599896000.0,EMDAT (inflation-adjusted),True
+EMDAT-2020-9585-USA,"Drought, AK, AL+ 2020",Drought,AK; AL; AR; AZ; CA; CO; HI; IA; ID; IL; IN; KS; KY; LA; MI; MN; MO; MS; MT; ND; NE; NM; NV; OH; OK; OR; SD; TN; TX; UT; WA; WI; WV; WY,2020,20,-0.1394,-0.107,0.7,45.0,EMDAT,5597684000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-9796-USA,"Drought, DE, ID+ 2024",Drought,DE; ID; KS; MD; MS; MT; NJ; OK; PA; TX; WA,2024,22,-0.1046,-0.0928,0.591,12.0,NOAA,5542089000.0,EMDAT (inflation-adjusted),True
+EMDAT-2026-0026-USA,"Blizzard/Winter storm, AR, DC+ 2026",Storm,AR; DC; GA; IA; IL; KS; KY; LA; MA; MI; MO; MS; NC; NJ; NY; OH; PA; SC; TN; TX; VA; WV,2026,16,-0.13,-0.1287,0.875,115.0,EMDAT,4900000000.0,EMDAT (inflation-adjusted),True
+EMDAT-2012-0612-USA,"Lightning/Thunderstorms, KS, MN+ 2012",Storm,KS; MN; NY; OK; PA; TX,2012,2,0.0145,0.0145,0.5,0.0,NOAA,4767575000.0,EMDAT (inflation-adjusted),True
+EMDAT-2025-0256-USA,"Severe weather, AR, GA+ 2025",Storm,AR; GA; IN; KY; MO; MS; TN,2025,5,-0.1737,-0.1585,0.8,25.0,EMDAT,4550000000.0,EMDAT (inflation-adjusted),True
+EMDAT-2019-0417-USA,Hurricane/TS Imelda,Storm,TX,2019,1,0.034,0.034,0.0,5.0,EMDAT,4407462000.0,EMDAT (inflation-adjusted),True
+EMDAT-2020-0483-USA,Hurricane/TS Zeta,Storm,AL; GA; LA; MS; NC; SC,2020,1,0.0023,0.0023,0.0,6.0,EMDAT,4353755000.0,EMDAT (inflation-adjusted),True
+EMDAT-2023-0332-USA,"Tornado, AL, AR+ 2023",Storm,AL; AR; FL; GA; LA; MS; SC; TN; TX,2023,1,-0.1031,-0.1031,1.0,3.0,EMDAT,4331995000.0,EMDAT (inflation-adjusted),True
+EMDAT-2015-0073-USA,"Blizzard/Winter storm, DC, GA+ 2015",Storm,DC; GA; IL; KY; MA; MD; ME; MI; NC; NH; NY; OH; PA; RI; SC; TN; VA; VT,2015,1,0.1078,0.1078,0.0,30.0,EMDAT,4074935000.0,EMDAT (inflation-adjusted),True
+EMDAT-2023-0324-USA,"Storm (General), AR, CO+ 2023",Storm,AR; CO; KS; LA; MI; MS; NE; OH; OK; TX; WY,2023,1,-0.0697,-0.0697,1.0,5.0,EMDAT,4015019000.0,EMDAT (inflation-adjusted),True
+EMDAT-2021-0832-USA,Marshall Fire,Wildfire,CO,2021,1,-0.091,-0.091,1.0,2.0,EMDAT,3920777000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0005-USA,"Blizzard/Winter storm, AR, IL+ 2024",Storm,AR; IL; KY; LA; MA; ME; MS; NH; NJ; NY; OR; PA; RI; TN; VT; WA; WI,2024,1,-0.2155,-0.2155,1.0,61.0,EMDAT,3899989000.0,EMDAT (inflation-adjusted),True
+EMDAT-2007-0519-USA,Buckweed / Canyon +6 fires,Wildfire,CA,2007,19,-0.1984,-0.1585,0.895,8.0,EMDAT,3881779000.0,EMDAT (inflation-adjusted),True
+EMDAT-2018-9476-USA,"Drought, AL, AR+ 2018",Drought,AL; AR; AZ; CA; CO; CT; DC; DE; FL; GA; HI; IA; ID; IL; IN; KS; KY; LA; MA; MD; ME; MI; MN; MO; MS; MT; NC; ND; NE; NH; NJ; NM; NV; NY; OH; OK; OR; PA; RI; SC; SD; TN; TX; UT; VA; VT; WA; WI; WV; WY,2018,7,0.0002,-0.0349,0.429,450.0,NOAA,3846289000.0,EMDAT (inflation-adjusted),True
+EMDAT-2023-0565-USA,Hurricane/TS Idalia,Storm,FL; GA; NC; SC,2023,22,-0.1405,-0.1278,0.909,5.0,EMDAT,3698044000.0,EMDAT (inflation-adjusted),True
+EMDAT-2005-0351-USA,Hurricane/TS Dennis,Storm,AL; FL; GA; MS,2005,4,-0.2388,-0.2264,1.0,5.0,EMDAT,3676208000.0,EMDAT (inflation-adjusted),True
+EMDAT-2015-0212-USA,"Flash flood, AR, CO+ 2015",Flood,AR; CO; GA; KS; LA; OH; OK; SC; TX,2015,3,0.0383,0.0024,0.0,32.0,EMDAT,3667442000.0,EMDAT (inflation-adjusted),True
+EMDAT-2020-0412-USA,Hurricane/TS Delta,Storm,GA; LA; MS; NC; SC; TX,2020,3,-0.0539,-0.0484,0.333,4.0,EMDAT,3607397000.0,EMDAT (inflation-adjusted),True
+EMDAT-2021-0433-USA,Dixie Fire,Wildfire,CA,2021,51,-0.163,-0.1671,0.843,3.0,EMDAT,3564343000.0,EMDAT (inflation-adjusted),True
+EMDAT-2017-9550-USA,"Drought, AZ, CA+ 2017",Drought,AZ; CA; CO; IA; ID; MI; MN; MT; ND; NH; NM; NV; OR; SD; UT; WA; WI; WY,2017,1,-0.3053,-0.3053,1.0,145.0,NOAA,3283529000.0,EMDAT (inflation-adjusted),True
+EMDAT-2023-0239-USA,"Storm (General), AR, FL+ 2023",Storm,AR; FL; IA; IL; KS; LA; MO; NE; OK; TX,2023,1,-0.0919,-0.0919,1.0,1.0,EMDAT,3116923000.0,EMDAT (inflation-adjusted),True
+EMDAT-2007-0663-USA,"Storm (General), CT, DE+ 2007",Storm,CT; DE; GA; LA; MA; MD; ME; MS; NC; NH; NJ; NY; PA; RI; SC; TX; VA; VT,2007,1,0.3132,0.3132,0.0,23.0,EMDAT,3105423000.0,EMDAT (inflation-adjusted),True
+EMDAT-2025-9077-USA,"Drought, AZ, CA+ 2025",Drought,AZ; CA; CO; ID; MT; NE; NM; NV; OK; OR; TX; UT; WA; WY,2025,27,-0.1164,-0.116,0.741,89.0,EMDAT,3100000000.0,EMDAT (inflation-adjusted),True
+EMDAT-2023-0176-USA,"Tornado, AL, GA+ 2023",Storm,AL; GA; MS; TN,2023,1,-0.0175,-0.0175,0.0,25.0,EMDAT,3064094000.0,EMDAT (inflation-adjusted),True
+EMDAT-2009-0601-USA,"Tornado, AL, AR+ 2009",Storm,AL; AR; KS; KY; MO; MS; NC; NE; OK; PA; SC; TN; TX,2009,2,-0.0746,-0.0746,1.0,1.0,EMDAT,3001281000.0,EMDAT (inflation-adjusted),True
+EMDAT-2014-9023-USA,"Drought, CA 2014",Drought,CA,2014,18,-0.0828,-0.0729,0.556,0.0,NOAA,2991831000.0,EMDAT (inflation-adjusted),True
+EMDAT-2008-0524-USA,Freeway / Sayre / Tea fires,Wildfire,CA,2008,8,-0.3296,-0.2944,1.0,0.0,NOAA,2990611000.0,EMDAT (inflation-adjusted),True
+EMDAT-2022-0818-USA,"Blizzard/Winter storm, CO, CT+ 2022",Storm,CO; CT; GA; ID; KS; KY; MD; ME; MO; NC; NH; NY; OH; OK; OR; SD; TN; VT; WA; WI; WV,2022,4,-0.0536,-0.103,0.75,98.0,EMDAT,2970209000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0004-USA,"Severe weather, AL, CO+ 2024",Storm,AL; CO; FL; IA; KS; NE; NM; SC; SD,2024,1,0.088,0.088,0.0,5.0,EMDAT,2924992000.0,EMDAT (inflation-adjusted),True
+EMDAT-2017-0511-USA,Creek / Lilac +3 fires,Wildfire,CA,2017,13,-0.1459,-0.1155,0.769,2.0,EMDAT,2889505000.0,EMDAT (inflation-adjusted),True
+EMDAT-2012-0313-USA,Hurricane/TS Isaac,Storm,AL; FL; LA; MS,2012,25,-0.0542,-0.0525,0.52,1.0,EMDAT,2804456000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0205-USA,"Flood (General), CO, FL+ 2024",Flood,CO; FL; LA; MS; NE; TX; WY,2024,1,-0.2032,-0.2032,1.0,1.0,EMDAT,2771045000.0,EMDAT (inflation-adjusted),True
+EMDAT-2022-0325-USA,"Derecho, IL, KY+ 2022",Storm,IL; KY; MI; MN; MO; WI,2022,1,-0.1392,-0.1392,1.0,2.0,EMDAT,2750193000.0,EMDAT (inflation-adjusted),True
+EMDAT-2014-0126-USA,"Severe weather, AL, AR+ 2014",Storm,AL; AR; CO; DE; FL; GA; IA; IL; IN; KS; KY; LA; MD; MI; MN; MO; MS; MT; NC; ND; NE; NJ; NM; NY; OH; OK; PA; SC; SD; TN; TX; VA; WI; WV; WY,2014,3,-0.0585,-0.0685,0.667,40.0,EMDAT,2719846000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0193-USA,"Severe weather, CA, CT+ 2024",Storm,CA; CT; GA; KY; MA; ME; NH; NJ; NY; OH; OK; PA; RI; TN; VT; WV,2024,1,-0.009,-0.009,0.0,5.0,EMDAT,2719729000.0,EMDAT (inflation-adjusted),True
+EMDAT-2015-0558-USA,"Tornado, AL, AR+ 2015",Storm,AL; AR; GA; IL; IN; KY; MO; MS; NM; OK; TN; TX,2015,5,-0.1034,-0.0997,0.8,50.0,EMDAT,2716623000.0,EMDAT (inflation-adjusted),True
+EMDAT-2015-0459-USA,"Tropical cyclone, NC, SC 2015",Storm,NC; SC,2015,4,-0.0574,-0.0358,0.5,25.0,EMDAT,2716623000.0,EMDAT (inflation-adjusted),True
+EMDAT-2012-0614-USA,"Lightning/Thunderstorms, NM, TX 2012",Storm,NM; TX,2012,1,0.0,0.0,0.0,0.0,NOAA,2664233000.0,EMDAT (inflation-adjusted),True
+EMDAT-2013-0354-USA,"Riverine flood, CO, NM 2013",Flood,CO; NM,2013,5,-0.3025,-0.1817,1.0,9.0,EMDAT,2625770000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0573-USA,Hurricane/TS Debby,Storm,FL; GA; NC; NY; PA; SC; VA; VT,2024,11,-0.0996,-0.0861,0.636,17.0,EMDAT,2565782000.0,EMDAT (inflation-adjusted),True
+EMDAT-2025-0472-USA,"Severe weather, OH, WV 2025",Storm,OH; WV,2025,2,-0.0358,-0.0358,0.5,9.0,EMDAT,2500000000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0518-USA,"Storm (General), AR, IL+ 2024",Storm,AR; IL; IN; MN; MO; MS; MT; NJ; NY; OH; PA; SD; WI,2024,2,-0.085,-0.085,0.5,2.0,EMDAT,2463151000.0,EMDAT (inflation-adjusted),True
+EMDAT-2003-0518-USA,Ca-Cedar / Ca-Mountain +5 fires,Wildfire,CA,2003,1,-0.2126,-0.2126,1.0,15.0,EMDAT,2329365000.0,EMDAT (inflation-adjusted),True
+EMDAT-2023-0426-USA,"Flood (General), CT, IL+ 2023",Flood,CT; IL; KY; MA; MO; NH; NJ; NY; PA; TN; VT,2023,11,-0.1326,-0.144,0.818,10.0,EMDAT,2324485000.0,EMDAT (inflation-adjusted),True
+EMDAT-2016-0150-USA,"Tornado, AR, CO+ 2016",Storm,AR; CO; IA; IL; KS; KY; MO; NE; OK; TN; TX,2016,2,-0.13,-0.13,0.5,2.0,EMDAT,2280361000.0,EMDAT (inflation-adjusted),True
+EMDAT-2017-0136-USA,"Flood (General), AL, AR+ 2017",Flood,AL; AR; IL; IN; KS; KY; LA; MO; MS; OH; OK; PA; TN; TX; WV,2017,2,-0.07,-0.07,0.5,20.0,EMDAT,2232799000.0,EMDAT (inflation-adjusted),True
+EMDAT-2000-9339-USA,"Drought, AL, FL+ 2000",Drought,AL; FL; GA; LA; SC; TX,2000,2,-0.057,-0.057,1.0,102.0,NOAA,2056546000.0,EMDAT (inflation-adjusted),True
+EMDAT-2019-0412-USA,Hurricane/TS Dorian,Storm,FL; GA; NC; PR; SC; VA; VI,2019,41,-0.0497,-0.0479,0.463,10.0,EMDAT,2014840000.0,EMDAT (inflation-adjusted),True
+EMDAT-2025-0106-USA,"Severe weather, AL, GA+ 2025",Storm,AL; GA; KY; MD; MS; PA; TN; VA; WV,2025,2,-0.3005,-0.3005,1.0,18.0,EMDAT,1980000000.0,EMDAT (inflation-adjusted),True
+EMDAT-2017-0062-USA,"Storm (General), CA, NV 2017",Storm,CA; NV,2017,1,-0.0359,-0.0359,0.0,5.0,EMDAT,1970117000.0,EMDAT (inflation-adjusted),True
+EMDAT-2015-0138-USA,"Tornado, AR, IA+ 2015",Storm,AR; IA; IL; IN; KS; KY; MI; MO; NC; OH; OK; PA; TN; TX; WI; WV,2015,1,-0.0864,-0.0864,1.0,3.0,EMDAT,1901636000.0,EMDAT (inflation-adjusted),True
+EMDAT-2015-0421-USA,"Land fire (Brush, Bush, Pasture), CA 2015",Wildfire,CA,2015,5,-0.0651,-0.0004,0.4,4.0,EMDAT,1901636000.0,EMDAT (inflation-adjusted),True
+EMDAT-2020-0474-USA,Hurricane/TS Eta,Storm,FL; NC; VA,2020,9,-0.173,-0.2033,0.889,12.0,EMDAT,1865895000.0,EMDAT (inflation-adjusted),True
+EMDAT-2017-0234-USA,"Lightning/Thunderstorms, AR, CO+ 2017",Storm,AR; CO; GA; IA; IL; IN; KS; KY; LA; MN; MO; NC; ND; NM; NY; OH; OK; PA; SC; SD; TN; TX; VA,2017,2,-0.1447,-0.1447,1.0,2.0,EMDAT,1838776000.0,EMDAT (inflation-adjusted),True
+EMDAT-2008-0304-USA,Hurricane/TS Dolly,Storm,FL; TX,2008,1,-0.1338,-0.1338,1.0,0.0,NOAA,1794366000.0,EMDAT (inflation-adjusted),True
+EMDAT-2021-0526-USA,Caldor / French +2 fires,Wildfire,CA,2021,8,-0.1089,-0.1113,0.625,0.0,NOAA,1782172000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0266-USA,"Tornado, IA, KS+ 2024",Storm,IA; KS; MI; MO; NE; OK; TN; TX,2024,3,-0.2297,-0.2066,1.0,4.0,EMDAT,1770390000.0,EMDAT (inflation-adjusted),True
+EMDAT-2009-0056-USA,"Cold wave, AR, DC+ 2009",Extreme temperature,AR; DC; KY; MO; OK; PA; TX,2009,1,-0.2682,-0.2682,1.0,58.0,EMDAT,1650705000.0,EMDAT (inflation-adjusted),True
+EMDAT-2022-0480-USA,"Flood (General), KY, MO 2022",Flood,KY; MO,2022,5,-0.127,-0.1767,0.6,42.0,EMDAT,1650116000.0,EMDAT (inflation-adjusted),True
+EMDAT-2019-0517-USA,46 / Easy +6 fires,Wildfire,CA,2019,31,-0.149,-0.1444,0.903,1.0,NOAA,1637057000.0,EMDAT (inflation-adjusted),True
+EMDAT-2016-0463-USA,Chimney Top / East Miller Cove +2 fires,Wildfire,TN,2016,3,-0.1176,-0.1152,1.0,14.0,EMDAT,1609667000.0,EMDAT (inflation-adjusted),True
+EMDAT-2021-0565-USA,"Lightning/Thunderstorms, IL, IN+ 2021",Storm,IL; IN; MI; MO; OH; WI,2021,1,0.0274,0.0274,0.0,1.0,NOAA,1544549000.0,EMDAT (inflation-adjusted),True
+EMDAT-2021-0532-USA,Hurricane/TS Fred,Storm,FL; NC; NY,2021,2,-0.0394,-0.0394,0.5,7.0,EMDAT,1544549000.0,EMDAT (inflation-adjusted),True
+EMDAT-2019-0089-USA,"Lightning/Thunderstorms, AL, CT+ 2019",Storm,AL; CT; IL; IN; KY; MA; MD; MS; NJ; NY; OH; PA; TN; VA; WV,2019,4,-0.0548,-0.0838,0.5,2.0,EMDAT,1511130000.0,EMDAT (inflation-adjusted),True
+EMDAT-2021-0373-USA,Hurricane/TS Elsa,Storm,CA; FL; GA; NC; SC,2021,3,-0.1025,-0.0966,1.0,1.0,EMDAT,1425737000.0,EMDAT (inflation-adjusted),True
+EMDAT-2023-0843-USA,"Severe weather, MA, ME+ 2023",Storm,MA; ME; NH; NJ; NY; PA; RI; SC; VT,2023,1,0.0651,0.0651,0.0,7.0,EMDAT,1373559000.0,EMDAT (inflation-adjusted),True
+EMDAT-2020-0316-USA,Hurricane/TS Hanna,Storm,TX,2020,1,-0.0249,-0.0249,0.0,5.0,NOAA,1368323000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0079-USA,"Severe weather, CO, CT+ 2024",Storm,CO; CT; LA; MA; MS; NH; NJ; NM; NY; OK; PA; TX; WI,2024,1,-0.0587,-0.0587,1.0,1.0,EMDAT,1334207000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0671-USA,Hurricane/TS Francine,Storm,AL; FL; LA; MS,2024,9,-0.0473,-0.0351,0.444,0.0,NOAA,1334207000.0,EMDAT (inflation-adjusted),True
+EMDAT-2018-0258-USA,Carr / Cranston +2 fires,Wildfire,CA,2018,13,-0.1524,-0.1303,0.769,14.0,EMDAT,1282096000.0,EMDAT (inflation-adjusted),True
+EMDAT-2009-0604-USA,"Tornado, IL, MO 2009",Storm,IL; MO,2009,1,-0.187,-0.187,1.0,7.0,EMDAT,1275545000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0403-USA,Blue 2 / French +5 fires,Wildfire,CA; NM; WA,2024,18,-0.1335,-0.116,0.889,2.0,EMDAT,1231575000.0,EMDAT (inflation-adjusted),True
+EMDAT-2023-0534-USA,Baird Springs / Eagle Bluff +5 fires,Wildfire,WA,2023,4,-0.1666,-0.1841,0.75,2.0,EMDAT,1151677000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0062-USA,"Severe weather, CA 2024",Storm,CA,2024,13,-0.0342,-0.0462,0.462,9.0,EMDAT,1128944000.0,EMDAT (inflation-adjusted),True
+EMDAT-2022-0863-USA,"Storm (General), CA 2022",Storm,CA,2022,24,-0.0996,-0.101,0.667,18.0,EMDAT,1100077000.0,EMDAT (inflation-adjusted),True
+EMDAT-2022-0734-USA,Hurricane/TS Nicole,Storm,FL,2022,1,-0.0519,-0.0519,1.0,5.0,EMDAT,1100077000.0,EMDAT (inflation-adjusted),True
+EMDAT-2025-0467-USA,"Flash flood, TX 2025",Flood,TX,2025,28,-0.1134,-0.1214,0.714,138.0,EMDAT,1100000000.0,EMDAT (inflation-adjusted),True
+EMDAT-2025-0733-USA,"Severe weather, IA, IL+ 2025",Storm,IA; IL; MN; SD; TX; WI,2025,2,-0.1284,-0.1284,0.5,2.0,NOAA,1100000000.0,EMDAT (inflation-adjusted),True
+EMDAT-2011-0456-USA,Hurricane/TS Lee,Storm,AL; DC; GA; LA; MD; MS; NY; PA; TN; TX; VA,2011,2,-0.2352,-0.2352,1.0,15.0,EMDAT,1073433000.0,EMDAT (inflation-adjusted),True
+EMDAT-2026-0164-USA,"Severe weather, HI 2026",Storm,HI,2026,7,-0.0841,-0.0835,0.714,1.0,EMDAT,1000000000.0,EMDAT (inflation-adjusted),True
+EMDAT-2009-0477-USA,Hurricane/TS Ida,Storm,AL; DE; NC; NJ; NY; PA; VA,2009,3,-0.4242,-0.2446,0.667,6.0,EMDAT,900384000.0,EMDAT (inflation-adjusted),True
+EMDAT-2012-0232-USA,High Park / Waldo Canyon / Weber fires,Wildfire,CO,2012,11,-0.1313,-0.0741,0.545,2.0,EMDAT,841337000.0,EMDAT (inflation-adjusted),True
+EMDAT-2023-0032-USA,"Tornado, AL, GA 2023",Storm,AL; GA,2023,1,-0.1284,-0.1284,1.0,11.0,EMDAT,813570000.0,EMDAT (inflation-adjusted),True
+EMDAT-2016-0322-USA,Hurricane/TS Hermine,Storm,FL; GA; NC; NJ; NY; SC,2016,3,-0.0828,-0.0365,0.333,3.0,EMDAT,804833000.0,EMDAT (inflation-adjusted),True
+EMDAT-2019-0335-USA,Hurricane/TS Barry,Storm,AR; LA; MS,2019,5,-0.0273,-0.0269,0.4,1.0,EMDAT,755565000.0,EMDAT (inflation-adjusted),True
+EMDAT-2026-0154-USA,"Tornado, KS, MI+ 2026",Storm,KS; MI; OK; TX,2026,1,-0.0903,-0.0903,1.0,8.0,EMDAT,750000000.0,EMDAT (inflation-adjusted),True
+EMDAT-2016-0010-USA,"Blizzard/Winter storm, DC, DE+ 2016",Storm,DC; DE; GA; KY; MD; NC; NJ; NY; PA; TN; VA; WV,2016,1,-0.0227,-0.0227,0.0,50.0,EMDAT,737764000.0,EMDAT (inflation-adjusted),True
+EMDAT-2013-0210-USA,Black Forest / East Peak +2 fires,Wildfire,CO,2013,1,-0.4166,-0.4166,1.0,2.0,EMDAT,690992000.0,EMDAT (inflation-adjusted),True
+EMDAT-2022-0244-USA,"Storm (General), KS, MN+ 2022",Storm,KS; MN; MO; MT; NC; ND; NE; SD; TX; VA,2022,5,-0.0938,-0.0742,0.6,0.0,NOAA,686448000.0,EMDAT (inflation-adjusted),True
+EMDAT-2021-0531-USA,Hurricane/TS Henri,Storm,CT; MA; NJ; NY; RI; VT,2021,2,-0.1682,-0.1682,1.0,1.0,NOAA,653463000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0126-USA,Catesby / Smokehouse Creek / Windy Deuce fires,Wildfire,OK; TX,2024,13,-0.197,-0.1847,0.923,2.0,EMDAT,626051000.0,EMDAT (inflation-adjusted),True
+EMDAT-2015-0613-USA,Butte / Valley fires,Wildfire,CA,2015,8,-0.1569,-0.1565,0.75,3.0,EMDAT,543325000.0,EMDAT (inflation-adjusted),True
+FEMA-2023081703,Hurricane/TS Hilary,Storm,CA,2023,12,-0.1009,-0.1385,0.667,0.0,NOAA,512283000.0,NOAA (as reported),True
+EMDAT-2007-9548-USA,"Drought, CA, GA+ 2007",Drought,CA; GA; MD,2007,2,-0.072,-0.072,0.5,11.0,NOAA,465813000.0,EMDAT (inflation-adjusted),True
+EMDAT-2019-0513-USA,Saddleridge Fire,Wildfire,CA,2019,8,-0.171,-0.1713,0.875,3.0,EMDAT,409264000.0,EMDAT (inflation-adjusted),True
+EMDAT-2021-0410-USA,Bootleg / Lava fires,Wildfire,AZ; CA; OR,2021,14,-0.1836,-0.215,0.786,2.0,NOAA,386137000.0,EMDAT (inflation-adjusted),True
+EMDAT-2007-0359-USA,Hurricane/TS Dean,Storm,MO; OK; TX,2007,14,-0.1313,-0.0531,0.5,26.0,EMDAT,385072000.0,EMDAT (inflation-adjusted),True
+EMDAT-2022-0811-USA,"Storm (General), AL, FL+ 2022",Storm,AL; FL; GA; LA; MS; OK; TX,2022,1,0.0222,0.0222,0.0,3.0,EMDAT,379527000.0,EMDAT (inflation-adjusted),True
+EMDAT-2015-0488-USA,"Lightning/Thunderstorms, LA, TX 2015",Storm,LA; TX,2015,2,-0.174,-0.174,1.0,6.0,EMDAT,366744000.0,EMDAT (inflation-adjusted),True
+EMDAT-2017-0410-USA,Hurricane/TS Irma,Storm,AL; FL; GA; LA; MS; NC; PR; SC; VI,2017,6,-0.0833,-0.087,0.667,79.0,NOAA,328353000.0,EMDAT (inflation-adjusted),True
+EMDAT-2012-0176-USA,Hurricane/TS Debby,Storm,FL,2012,2,-0.0841,-0.0841,0.5,9.0,EMDAT,294468000.0,EMDAT (inflation-adjusted),True
+EMDAT-2011-0639-USA,Boyken Road / Ceed +17 fires,Wildfire,AZ; FL; MN; NM; TX,2011,5,-0.431,-0.3257,1.0,2.0,EMDAT,286249000.0,EMDAT (inflation-adjusted),True
+EMDAT-2012-0542-USA,Drumright / Fair Grounds +5 fires,Wildfire,OK,2012,1,-0.8271,-0.8271,1.0,1.0,EMDAT,280446000.0,EMDAT (inflation-adjusted),True
+EMDAT-2023-0135-USA,"Severe weather, CA, NV 2023",Storm,CA; NV,2023,7,-0.1364,-0.1286,1.0,3.0,EMDAT,269429000.0,EMDAT (inflation-adjusted),True
+EMDAT-2008-0338-USA,Hurricane/TS Fay,Storm,AL; FL; GA; MS,2008,3,-0.2634,-0.1991,1.0,12.0,EMDAT,269155000.0,EMDAT (inflation-adjusted),True
+FEMA-2022091102,Bolt Creek Fire,Wildfire,WA,2022,1,-0.1575,-0.1575,1.0,0.0,NOAA,266180000.0,NOAA (as reported),True
+EMDAT-2011-0140-USA,Bates Field / Bryson +16 fires,Wildfire,TX,2011,2,-0.4769,-0.4769,1.0,2.0,EMDAT,261918000.0,EMDAT (inflation-adjusted),True
+EMDAT-2009-0106-USA,"Riverine flood, MN, ND 2009",Flood,MN; ND,2009,1,0.0305,0.0305,0.0,2.0,EMDAT,249106000.0,EMDAT (inflation-adjusted),True
+EMDAT-2013-0315-USA,Falls / Rim / Silver fires,Wildfire,CA,2013,11,-0.1853,-0.1591,0.818,0.0,NOAA,241847000.0,EMDAT (inflation-adjusted),True
+EMDAT-2021-0741-USA,"Flood (General), WA 2021",Flood,WA,2021,1,0.0386,0.0386,0.0,1.0,EMDAT,237623000.0,EMDAT (inflation-adjusted),True
+EMDAT-2014-0444-USA,"Lightning/Thunderstorms, AL, AR+ 2014",Storm,AL; AR; IL; KY; LA; MS; TX,2014,1,-0.1014,-0.1014,1.0,2.0,EMDAT,231187000.0,EMDAT (inflation-adjusted),True
+EMDAT-2015-0180-USA,"Tornado, IA, KS+ 2015",Storm,IA; KS; MN; NE; OK; TX; WI,2015,6,-0.1846,-0.1704,1.0,1.0,EMDAT,217330000.0,EMDAT (inflation-adjusted),True
+EMDAT-2015-0401-USA,Canyon Creek / Chelan +14 fires,Wildfire,CA; ID; MT; OR; WA,2015,7,-0.1377,-0.0918,1.0,4.0,EMDAT,203747000.0,EMDAT (inflation-adjusted),True
+EMDAT-2016-0206-USA,Border 3 / Erskine / Fish fires,Wildfire,CA,2016,4,-0.1928,-0.2138,1.0,4.0,NOAA,201208000.0,EMDAT (inflation-adjusted),True
+EMDAT-2025-1039-USA,"Severe weather, CO, ID+ 2025",Storm,CO; ID; MT; OR; WA; WY,2025,7,-0.1132,-0.1285,0.857,2.0,EMDAT,200000000.0,EMDAT (inflation-adjusted),True
+EMDAT-2025-0700-USA,Elk / Lee fires,Wildfire,CA; CO; ID; OR; WY,2025,12,-0.1532,-0.1194,0.917,0.0,NOAA,178274000.0,NOAA (as reported),True
+EMDAT-2021-0533-USA,"Flash flood, TN 2021",Flood,TN,2021,1,-0.1274,-0.1274,1.0,22.0,EMDAT,178217000.0,EMDAT (inflation-adjusted),True
+EMDAT-2022-0215-USA,Big Hole / Calf Canyon +5 fires,Wildfire,AZ; NM,2022,5,-0.2045,-0.2097,1.0,2.0,EMDAT,170512000.0,EMDAT (inflation-adjusted),True
+EMDAT-2022-0486-USA,Oak Fire,Wildfire,CA,2022,7,-0.1687,-0.1303,0.857,4.0,EMDAT,166112000.0,EMDAT (inflation-adjusted),True
+EMDAT-2008-0253-USA,Basin / Camp +5 fires,Wildfire,CA,2008,4,-0.6934,-0.7356,1.0,1.0,EMDAT,152521000.0,EMDAT (inflation-adjusted),True
+EMDAT-2009-0178-USA,Jesusita Fire,Wildfire,CA,2009,6,-0.4069,-0.2966,1.0,0.0,NOAA,150064000.0,EMDAT (inflation-adjusted),True
+EMDAT-2010-0468-USA,Hurricane/TS Earl,Storm,MA; MD; NC; RI; VA; VI,2010,3,-0.0524,-0.0474,0.333,1.0,EMDAT,147643000.0,EMDAT (inflation-adjusted),True
+EMDAT-2014-0459-USA,"Blizzard/Winter storm, MI, NH+ 2014",Storm,MI; NH; NY,2014,3,0.1264,0.1254,0.0,13.0,EMDAT,135992000.0,EMDAT (inflation-adjusted),True
+EMDAT-2014-0165-USA,Cocos / Double Diamond / Poinsettia fires,Wildfire,CA; TX,2014,5,-0.1227,-0.1701,0.8,2.0,EMDAT,135992000.0,EMDAT (inflation-adjusted),True
+EMDAT-2016-0297-USA,Blue Cut / Cedar +3 fires,Wildfire,CA,2016,5,-0.1054,-0.0951,0.6,0.0,NOAA,134139000.0,EMDAT (inflation-adjusted),True
+EMDAT-2003-0299-USA,Ash / Aspen fires,Wildfire,AZ,2003,1,-0.2819,-0.2819,1.0,0.0,NOAA,132000000.0,NOAA (as reported),True
+NOAA-78339,"Drought, TX 2013",Drought,TX,2013,2,-0.1152,-0.1152,0.5,0.0,NOAA,128000000.0,NOAA (as reported),True
+EMDAT-2019-0045-USA,"Sand/Dust storm, CT, IA+ 2019",Storm,CT; IA; IL; IN; KS; MA; ME; MI; MN; MO; ND; NE; NH; NJ; NY; OH; PA; RI; SD; VT; WI,2019,1,-0.1039,-0.1039,1.0,10.0,EMDAT,125927000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0814-USA,"Severe weather, AR, MO+ 2024",Storm,AR; MO; OK,2024,1,0.0256,0.0256,0.0,5.0,EMDAT,122904500.0,NOAA (as reported),True
+FEMA-2014071703,Carlton Fire,Wildfire,WA,2014,1,-0.1955,-0.1955,1.0,0.0,NOAA,122130000.0,NOAA (as reported),True
+FEMA-2019031103,"Severe Storm, CA 2019",Storm,CA,2019,3,-0.0675,-0.0153,0.333,1.0,NOAA,108273300.0,NOAA (as reported),True
+EMDAT-2026-0281-USA,"Severe weather, IA, IL+ 2026",Storm,IA; IL; MN; MO; WI,2026,2,-0.2162,-0.2162,1.0,1.0,NOAA,104734500.0,NOAA (as reported),True
+EMDAT-2024-0827-USA,Mountain Fire,Wildfire,CA,2024,6,-0.1505,-0.109,1.0,0.0,NOAA,102631000.0,EMDAT (inflation-adjusted),True
+EMDAT-2025-1068-USA,"Flood (General), CA 2025",Flood,CA,2025,3,-0.0507,-0.0942,0.667,4.0,EMDAT,100000000.0,EMDAT (inflation-adjusted),True
+EMDAT-2014-0310-USA,Hurricane/TS Iselle,Storm,HI,2014,1,-0.0696,-0.0696,1.0,1.0,EMDAT,89755000.0,EMDAT (inflation-adjusted),True
+EMDAT-2024-0669-USA,Airport / Boyles +8 fires,Wildfire,CA; NV; OR,2024,6,-0.122,-0.1463,0.667,0.0,NOAA,85385000.0,NOAA (as reported),True
+FEMA-2010062804,Hurricane/TS Alex,Storm,TX,2010,3,0.0509,0.0,0.0,1.0,NOAA,73295000.0,NOAA (as reported),True
+EMDAT-2021-0150-USA,"Flood (General), HI 2021",Flood,HI,2021,2,-0.1139,-0.1139,0.5,1.0,EMDAT,59406000.0,EMDAT (inflation-adjusted),True
+FEMA-2025072001,Burdoin Fire,Wildfire,WA,2025,1,-0.1889,-0.1889,1.0,0.0,NOAA,54348000.0,NOAA (as reported),True
+EMDAT-2006-0466-USA,Hurricane/TS Ernesto,Storm,NC; SC; VA,2006,1,-0.1734,-0.1734,1.0,6.0,EMDAT,52478000.0,EMDAT (inflation-adjusted),True
+FEMA-2025080801,Canyon Fire,Wildfire,CA,2025,1,-0.3122,-0.3122,1.0,0.0,NOAA,50010000.0,NOAA (as reported),True
+EMDAT-2025-0002-USA,"Blizzard/Winter storm, AL, AR+ 2025",Storm,AL; AR; DC; FL; GA; IL; IN; KY; LA; MD; MO; NC; NJ; SC; TX; VA; WA,2025,1,-0.3006,-0.3006,1.0,12.0,EMDAT,50000000.0,EMDAT (inflation-adjusted),True
+FEMA-2009042801,Highway 31 Fire,Wildfire,SC,2009,1,-0.387,-0.387,1.0,0.0,NOAA,40000000.0,NOAA (as reported),True
+EMDAT-2026-0280-USA,Cow Creek / Highway 82 +2 fires,Wildfire,FL; GA,2026,3,-0.246,-0.289,1.0,1.0,EMDAT,36020000.0,NOAA (as reported),True
+FEMA-2026031701,Morrill-Cottonwood Fire,Wildfire,NE,2026,1,-0.0379,-0.0379,0.0,1.0,NOAA,33356000.0,NOAA (as reported),True
+EMDAT-2019-0593-USA,"Blizzard/Winter storm, CA, CO+ 2019",Storm,CA; CO; CT; IA; ID; MA; ME; MI; MN; MT; ND; NH; NJ; NY; OR; PA; RI; SD; UT; VT; WA; WI; WY,2019,1,-0.2178,-0.2178,1.0,10.0,EMDAT,31995000.0,NOAA (as reported),True
+FEMA-2012052901,Whitewater-Baldy Fire,Wildfire,NM,2012,1,-0.5278,-0.5278,1.0,0.0,NOAA,31750000.0,NOAA (as reported),True
+FEMA-2024020801,"Flood, CA 2024",Flood,CA,2024,1,0.012,0.012,0.0,2.0,NOAA,30552000.0,NOAA (as reported),True
+EMDAT-2013-0209-USA,Powerhouse Fire,Wildfire,CA,2013,3,-0.392,-0.3609,1.0,0.0,NOAA,29574000.0,EMDAT (inflation-adjusted),True
+EMDAT-2025-0734-USA,"Tropical cyclone, NC, NJ 2025",Storm,NC; NJ,2025,3,-0.0946,-0.1129,0.667,2.0,EMDAT,25000000.0,EMDAT (inflation-adjusted),True
+FEMA-2009111601,"Severe Storm, LA 2009",Storm,LA,2009,2,-0.2,-0.2,1.0,1.0,NOAA,24987000.0,NOAA (as reported),True
+FEMA-2025051401,Munger Shaw Fire,Wildfire,MN,2025,1,-0.1024,-0.1024,1.0,0.0,NOAA,22940000.0,NOAA (as reported),True
+FEMA-2023082402,Tiger Island Fire,Wildfire,LA,2023,2,-0.1934,-0.1934,1.0,0.0,NOAA,22900000.0,NOAA (as reported),True
+FEMA-2016080201,"Flood, MD 2016",Flood,MD,2016,1,-0.0106,-0.0106,0.0,2.0,NOAA,22435000.0,NOAA (as reported),True
+FEMA-2024073102,Alexander Mountain Fire,Wildfire,CO,2024,1,-0.2117,-0.2117,1.0,1.0,NOAA,22150000.0,NOAA (as reported),True
+FEMA-2011062701,Las Conchas Fire,Wildfire,NM,2011,1,-0.0853,-0.0853,1.0,0.0,NOAA,20237000.0,NOAA (as reported),True
+FEMA-2024070701,Silver King Fire,Wildfire,UT,2024,1,-0.278,-0.278,1.0,0.0,NOAA,19500000.0,NOAA (as reported),True
+FEMA-2003071301,Hurricane/TS Claudette,Storm,TX,2003,1,0.1412,0.1412,0.0,1.0,NOAA,18078300.0,NOAA (as reported),True
+EMDAT-2025-0864-USA,Hurricane/TS Halong,Storm,AK,2025,7,-0.133,-0.1419,0.857,3.0,EMDAT,14565000.0,NOAA (as reported),True
+FEMA-2026061701,Upriver Fire,Wildfire,WA,2026,3,-0.1319,-0.1413,0.667,1.0,NOAA,13400000.0,NOAA (as reported),True
+NOAA-207998,"Flash Flood, FL 2025",Storm,FL,2025,1,-0.1342,-0.1342,1.0,0.0,NOAA,13120000.0,NOAA (as reported),True
+EMDAT-2021-0357-USA,Mammoth / Pack Creek +2 fires,Wildfire,AZ; MT; UT,2021,3,-0.1338,-0.1375,1.0,0.0,NOAA,11881000.0,EMDAT (inflation-adjusted),True
+FEMA-2024072701,Borel Fire,Wildfire,CA,2024,4,-0.1868,-0.1803,1.0,0.0,NOAA,10210000.0,NOAA (as reported),True
+EMDAT-2025-0477-USA,Alder Springs / Rowena / Upper Applegate Road fires,Wildfire,OR,2025,1,-0.17,-0.17,1.0,0.0,NOAA,10000000.0,EMDAT (inflation-adjusted),True
+FEMA-2016061601,Dog Head Fire,Wildfire,NM,2016,1,-0.1,-0.1,1.0,0.0,NOAA,10000000.0,NOAA (as reported),True
+FEMA-2014090906,"Flood, NV 2014",Flood,NV,2014,1,-0.1251,-0.1251,1.0,0.0,NOAA,9638000.0,NOAA (as reported),True
+NOAA-99960,"Flash Flood, VA 2015",Flood,VA,2015,1,-0.0803,-0.0803,1.0,0.0,NOAA,9130000.0,NOAA (as reported),True
+FEMA-2026062701,Hurricane/TS Arthur,Storm,LA,2026,4,-0.1457,-0.1304,1.0,0.0,NOAA,9090000.0,NOAA (as reported),True
+FEMA-2018081701,Hurricane/TS Lane,Storm,HI,2018,4,-0.0276,-0.0195,0.25,1.0,NOAA,8600000.0,NOAA (as reported),True
+NOAA-194277,"Flash Flood, HI 2024",Flood,HI,2024,1,0.0134,0.0134,0.0,0.0,NOAA,8050000.0,NOAA (as reported),True
+NOAA-1212289,"Thunderstorm Wind, FL 2006",Storm,FL,2006,1,-0.0355,-0.0355,0.0,0.0,NOAA,7500000.0,NOAA (as reported),True
+EMDAT-2025-0562-USA,"Flash flood, DC, MD+ 2025",Flood,DC; MD; NJ; NY; PA; VA,2025,3,-0.0957,-0.0959,0.667,2.0,EMDAT,7328900.0,NOAA (as reported),True
+NOAA-16696,"Flash Flood, LA 2008",Storm,LA,2008,1,-0.1052,-0.1052,1.0,0.0,NOAA,7200000.0,NOAA (as reported),True
+FEMA-2014110601,Slide Fire,Wildfire,AZ,2014,2,-0.0499,-0.0499,0.5,0.0,NOAA,7000000.0,NOAA (as reported),True
+NOAA-205890,"Flood, AK 2025",Flood,AK,2025,1,-0.0315,-0.0315,0.0,0.0,NOAA,5890000.0,NOAA (as reported),True
+NOAA-173225,"Flash Flood, MS 2022",Flood,MS,2022,1,-0.072,-0.072,1.0,0.0,NOAA,5115000.0,NOAA (as reported),True
+FEMA-2024071201,Watch Fire,Wildfire,AZ,2024,1,-0.267,-0.267,1.0,0.0,NOAA,5021000.0,NOAA (as reported),True
+FEMA-2012011901,Washoe Fire,Wildfire,NV,2012,1,-0.8834,-0.8834,1.0,1.0,NOAA,4555000.0,NOAA (as reported),True
+NOAA-89447,"Flash Flood, FL 2014",Storm,FL,2014,1,-0.0702,-0.0702,1.0,0.0,NOAA,3652000.0,NOAA (as reported),True
+NOAA-212756,"Flash Flood, IN 2026",Storm,IN,2026,1,-0.2021,-0.2021,1.0,0.0,NOAA,3440000.0,NOAA (as reported),True
+NOAA-181673,"Wildfire, CA 2023",Wildfire,CA,2023,7,-0.1396,-0.1171,0.714,0.0,NOAA,3000000.0,NOAA (as reported),True
+EMDAT-2008-0131-USA,"Riverine flood, AR, IA+ 2008",Flood,AR; IA; IL; IN; KY; MO; MS; OH; OK; TX; WI,2008,1,-0.0172,-0.0172,0.0,18.0,EMDAT,2991000.0,EMDAT (inflation-adjusted),True
+EMDAT-2009-0349-USA,49 / Guiberson +7 fires,Wildfire,CA,2009,3,-0.3011,-0.2247,1.0,2.0,EMDAT,2880000.0,NOAA (as reported),True
+EMDAT-2013-0212-USA,Dean Peak / Doce / Yarnell Hill fires,Wildfire,AZ,2013,4,-0.1274,-0.2142,0.75,19.0,EMDAT,2764000.0,EMDAT (inflation-adjusted),True
+EMDAT-2015-0312-USA,North / Rocky / Wragg fires,Wildfire,CA,2015,3,-0.1417,-0.1411,1.0,1.0,EMDAT,2717000.0,EMDAT (inflation-adjusted),True
+EMDAT-2015-0431-USA,"Flash flood, NV, UT 2015",Flood,NV; UT,2015,1,-0.0387,-0.0387,0.0,19.0,EMDAT,2717000.0,EMDAT (inflation-adjusted),True
+NOAA-28097,"Flash Flood, MS 2009",Storm,MS,2009,1,-0.2021,-0.2021,1.0,0.0,NOAA,2418000.0,NOAA (as reported),True
+NOAA-185328,"Wildfire, CA 2023",Wildfire,CA,2023,2,-0.0826,-0.0826,0.5,0.0,NOAA,2300000.0,NOAA (as reported),True
+NOAA-64874,"Heavy Rain, GA 2012",Storm,GA,2012,1,-0.0516,-0.0516,1.0,0.0,NOAA,2300000.0,NOAA (as reported),True
+FEMA-2024011701,"Mud/Landslide, AK 2023",Mass movement (wet),AK,2023,1,-0.0946,-0.0946,1.0,6.0,NOAA,2151000.0,NOAA (as reported),True
+NOAA-42989,"Flash Flood, MS 2010",Storm,MS,2010,1,-0.15,-0.15,1.0,0.0,NOAA,1960000.0,NOAA (as reported),True
+NOAA-118236,"Flood, FL 2017",Storm,FL,2017,11,-0.0578,-0.0574,0.545,2.0,NOAA,1915000.0,NOAA (as reported),True
+FEMA-2022072101,"Severe Storm, VA 2022",Storm,VA,2022,1,-0.3704,-0.3704,1.0,0.0,NOAA,1915000.0,NOAA (as reported),True
+NOAA-77873,"Flash Flood, LA 2013",Storm,LA,2013,1,0.0811,0.0811,0.0,0.0,NOAA,1810000.0,NOAA (as reported),True
+FEMA-2026021902,8 Ball Fire,Wildfire,TX,2026,1,-0.0008,-0.0008,0.0,0.0,NOAA,1736200.0,NOAA (as reported),True
+NOAA-205640,"Flash Flood, TN 2025",Storm,TN,2025,1,-0.2902,-0.2902,1.0,4.0,NOAA,1725000.0,NOAA (as reported),True
+NOAA-186399,"Hail, MS 2023",Storm,MS,2023,1,-0.2797,-0.2797,1.0,0.0,NOAA,1663100.0,NOAA (as reported),True
+NOAA-184051,"Flash Flood, NY 2023",Storm,NY,2023,1,-0.2796,-0.2796,1.0,0.0,NOAA,1536000.0,NOAA (as reported),True
+NOAA-90169,"Hail, OK 2014",Storm,OK,2014,1,-0.3129,-0.3129,1.0,0.0,NOAA,1527000.0,NOAA (as reported),True
+NOAA-2664,"Tornado, LA 2007",Storm,LA,2007,1,-0.107,-0.107,1.0,2.0,NOAA,1500000.0,NOAA (as reported),True
+FEMA-2025052201,Cody Fire,Wildfire,AZ,2025,1,-0.1144,-0.1144,1.0,0.0,NOAA,1500000.0,NOAA (as reported),True
+FEMA-2022072001,Chalk Mountain Fire,Wildfire,TX,2022,1,-0.1303,-0.1303,1.0,0.0,NOAA,1300000.0,NOAA (as reported),True
+NOAA-32088,"Flash Flood, LA 2009",Storm,LA,2009,1,0.0756,0.0756,0.0,0.0,NOAA,1275000.0,NOAA (as reported),True
+NOAA-172914,"Flash Flood, CA 2022",Storm,CA,2022,2,-0.1655,-0.1655,1.0,0.0,NOAA,1171000.0,NOAA (as reported),True
+NOAA-179942,"Avalanche, UT 2023",Mass movement (wet),UT,2023,1,0.1399,0.1399,0.0,0.0,NOAA,1155000.0,NOAA (as reported),True
+FEMA-2013050201,Summit Fire,Wildfire,CA,2013,2,-0.2929,-0.2929,1.0,0.0,NOAA,1130000.0,NOAA (as reported),True
+NOAA-104206,"High Wind, NY 2016",Storm,NY,2016,1,0.3259,0.3259,0.0,0.0,NOAA,1040000.0,NOAA (as reported),True
+NOAA-15399,"Strong Wind, LA 2008",Storm,LA,2008,1,-0.0907,-0.0907,1.0,0.0,NOAA,1030000.0,NOAA (as reported),True
+NOAA-89468,"Flash Flood, CA 2014",Storm,CA,2014,1,-0.0183,-0.0183,0.0,0.0,NOAA,1024000.0,NOAA (as reported),True
+EMDAT-2004-0348-USA,Ca - Mataguay / Ca - Pine +3 fires,Wildfire,CA; NV,2004,1,-0.4152,-0.4152,1.0,0.0,NOAA,1008500.0,NOAA (as reported),True
+NOAA-203030,"Wildfire, HI 2025",Wildfire,HI,2025,1,-0.0337,-0.0337,0.0,1.0,NOAA,1000000.0,NOAA (as reported),True
+FEMA-2012081901,Ponderosa Fire,Wildfire,CA,2012,1,-0.2384,-0.2384,1.0,0.0,NOAA,1000000.0,NOAA (as reported),True
+NOAA-100769,"Flash Flood, TX 2015",Flood,TX,2015,1,-0.0807,-0.0807,1.0,2.0,NOAA,1000000.0,NOAA (as reported),True
+FEMA-2013081602,Beaver Creek Fire,Wildfire,ID,2013,1,-0.3017,-0.3017,1.0,0.0,NOAA,1000000.0,NOAA (as reported),True
+FEMA-2013110101,"Severe Storm, SD 2013",Storm,SD,2013,1,-0.0555,-0.0555,1.0,3.0,NOAA,600000.0,NOAA (as reported),True
+NOAA-112430,"Lightning, TX 2017",Storm,TX,2017,1,-0.1305,-0.1305,1.0,2.0,NOAA,554000.0,NOAA (as reported),True
+FEMA-2022061301,Pipeline Fire,Wildfire,AZ,2022,2,-0.1897,-0.1897,1.0,0.0,NOAA,500000.0,NOAA (as reported),True
+FEMA-2023012701,Cedar Creek Fire,Wildfire,OR,2022,1,-0.3043,-0.3043,1.0,0.0,NOAA,500000.0,NOAA (as reported),True
+FEMA-2013050203,Springs Fire,Wildfire,CA,2013,1,-0.1369,-0.1369,1.0,0.0,NOAA,400000.0,NOAA (as reported),True
+EMDAT-2023-0651-USA,"Flood (General), AR, CT+ 2023",Flood,AR; CT; NJ; NY; OK; TX,2023,6,-0.1552,-0.1722,0.833,0.0,NOAA,350000.0,NOAA (as reported),True
+FEMA-2025042402,Jones Road Fire,Wildfire,NJ,2025,4,-0.1957,-0.2088,1.0,0.0,NOAA,300000.0,NOAA (as reported),True
+FEMA-2010091501,Canyon Fire,Wildfire,CA,2010,1,-0.9022,-0.9022,1.0,0.0,NOAA,250000.0,NOAA (as reported),True
+FEMA-2022032101,Big L Fire,Wildfire,TX,2022,1,-0.0274,-0.0274,0.0,1.0,NOAA,150000.0,NOAA (as reported),True
+NOAA-34634,"High Wind, LA 2009",Storm,LA,2009,1,0.1159,0.1159,0.0,1.0,NOAA,107000.0,NOAA (as reported),True
+EMDAT-2023-0785-USA,"Flood (General), OR, WA 2023",Flood,OR; WA,2023,1,-0.1842,-0.1842,1.0,3.0,EMDAT,105000.0,NOAA (as reported),True
+FEMA-2008101202,Marek Fire,Wildfire,CA,2008,2,-0.2873,-0.2873,1.0,0.0,NOAA,100000.0,NOAA (as reported),True
+NOAA-1122896,"Flash Flood, CA 2001",Flood,CA,2001,1,-0.1999,-0.1999,1.0,2.0,NOAA,35000.0,NOAA (as reported),True
+FEMA-2024111501,Jennings Creek Fire,Wildfire,NY,2024,1,-0.1767,-0.1767,1.0,0.0,NOAA,20000.0,NOAA (as reported),True
+NOAA-202419,"Hail, FL 2025",Storm,FL,2025,1,-0.063,-0.063,1.0,1.0,NOAA,15000.0,NOAA (as reported),True
+FEMA-2023090401,Hurricane/TS Lee,Storm,MA; ME,2023,6,-0.0162,-0.02,0.167,1.0,NOAA,11700.0,NOAA (as reported),True
+FEMA-2023062801,Diamond Fire,Wildfire,AZ,2023,1,-0.1167,-0.1167,1.0,0.0,NOAA,10000.0,NOAA (as reported),True
+FEMA-2025031001,Covington Drive Fire,Wildfire,SC,2025,2,-0.2513,-0.2513,1.0,0.0,NOAA,10000.0,NOAA (as reported),True
+NOAA-142509,"Wildfire, WA 2019",Wildfire,WA,2019,1,-0.2324,-0.2324,1.0,1.0,NOAA,10000.0,NOAA (as reported),True
+NOAA-137321,"Excessive Heat, CA 2019",Extreme temperature,CA,2019,1,0.0738,0.0738,0.0,3.0,NOAA,5000.0,NOAA (as reported),True
+FEMA-2014091701,King Fire,Wildfire,CA,2014,2,-0.0206,-0.0206,0.5,0.0,NOAA,5000.0,NOAA (as reported),True
+FEMA-2021101301,Alisal Fire,Wildfire,CA,2021,1,-0.2566,-0.2566,1.0,0.0,NOAA,4500.0,NOAA (as reported),True
+NOAA-211955,"High Wind, CA 2026",Storm,CA,2026,1,-0.0012,-0.0012,0.0,1.0,NOAA,100.0,NOAA (as reported),True
+NOAA-196432,"Strong Wind, CA 2024",Storm,CA,2024,1,-0.079,-0.079,1.0,6.0,NOAA,10.0,NOAA (as reported),True
+EMDAT-2023-0364-USA,"Heat wave, AZ, CA+ 2023",Extreme temperature,AZ; CA; FL; KS; LA; NM; OK; TX,2023,10,-0.1027,-0.1158,0.8,14.0,EMDAT,10.0,NOAA (as reported),True
+NOAA-208779,"Flood, CA 2025",Flood,CA,2025,2,-0.2072,-0.2072,1.0,1.0,NOAA,0.0,NOAA (as reported),False
+NOAA-210681,"Heat, CA 2026",Extreme temperature,CA,2026,1,-0.2139,-0.2139,1.0,1.0,NOAA,0.0,NOAA (as reported),False
+NOAA-208422,"Lightning, FL 2025",Storm,FL,2025,1,-0.0688,-0.0688,1.0,2.0,NOAA,0.0,NOAA (as reported),False
+NOAA-212106,"Heat, AZ 2026",Extreme temperature,AZ,2026,2,-0.1394,-0.1394,1.0,2.0,NOAA,0.0,NOAA (as reported),False
+NOAA-99103,"Heavy Rain, TX 2015",Storm,TX,2015,1,-0.124,-0.124,1.0,2.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2014071401,Moccasin Hills Fire,Wildfire,OR,2014,1,-0.1378,-0.1378,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2020062001,Bush Fire,Wildfire,AZ,2020,1,-0.1026,-0.1026,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+NOAA-213956,"Heat, AZ 2026",Extreme temperature,AZ,2026,1,0.0117,0.0117,0.0,3.0,NOAA,0.0,NOAA (as reported),False
+NOAA-215449,"Heat, AZ 2026",Extreme temperature,AZ,2026,1,-0.1469,-0.1469,1.0,14.0,NOAA,0.0,NOAA (as reported),False
+NOAA-215945,"Storm Surge/Tide, CA 2026",Flood,CA,2026,1,-0.1052,-0.1052,1.0,1.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2017090401,Eagle Creek Fire,Wildfire,OR,2017,1,-0.172,-0.172,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+EMDAT-2021-0626-USA,Fawn Fire,Wildfire,CA,2021,1,-0.2078,-0.2078,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2017072702,Lodgepole Fire,Wildfire,MT,2017,1,-0.208,-0.208,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2020102602,Silverado Fire,Wildfire,CA,2020,2,-0.204,-0.204,1.0,1.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2020101701,East Troublesome Fire,Wildfire,CO,2020,1,-0.1358,-0.1358,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2024072201,Hawarden Fire,Wildfire,CA,2024,1,-0.4836,-0.4836,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+NOAA-205682,"Heat, TN 2025",Extreme temperature,TN,2025,1,-0.2098,-0.2098,1.0,1.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2020102701,Blue Ridge Fire,Wildfire,CA,2020,1,-0.1818,-0.1818,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2024072502,Park Fire,Wildfire,CA,2024,11,-0.1825,-0.167,0.909,0.0,NOAA,0.0,NOAA (as reported),False
+EMDAT-2024-0754-USA,"Heat wave, AZ 2024",Extreme temperature,AZ,2024,10,-0.2092,-0.1908,1.0,1006.0,EMDAT,0.0,NOAA (as reported),False
+FEMA-2024071101,Larch Creek Fire,Wildfire,OR,2024,1,-0.2253,-0.2253,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2024093002,Elk Fire,Wildfire,WY,2024,1,-0.1116,-0.1116,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2025082301,Flat Fire,Wildfire,OR,2025,2,-0.2954,-0.2954,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2026051901,Sandy Fire,Wildfire,CA,2026,7,-0.2617,-0.2538,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2014050601,Guthrie Fire,Wildfire,OK,2014,1,-0.2851,-0.2851,1.0,1.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2026072302,"Severe Storm, KY 2026",Storm,KY,2026,1,-0.2274,-0.2274,1.0,4.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2022091601,"Severe Storm, AK 2022",Storm,AK,2022,1,-0.2454,-0.2454,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+NOAA-139612,"Excessive Heat, NV 2019",Extreme temperature,NV,2019,1,0.0411,0.0411,0.0,1.0,NOAA,0.0,NOAA (as reported),False
+NOAA-142059,"Heat, UT 2019",Extreme temperature,UT,2019,1,-0.0021,-0.0021,0.0,1.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2022090901,Mosquito Fire,Wildfire,CA,2022,6,-0.2067,-0.2279,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2022090601,Fairview Fire,Wildfire,CA,2022,1,-0.2222,-0.2222,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2022090301,Mill Fire,Wildfire,CA,2022,4,-0.272,-0.2817,1.0,4.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2022062601,Clear Fire,Wildfire,AK,2022,1,-0.1363,-0.1363,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2024072301,Durkee Fire,Wildfire,OR,2024,3,-0.2717,-0.2853,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2021080101,Mana Road Fire,Wildfire,HI,2021,1,-0.1169,-0.1169,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+NOAA-194973,"Excessive Heat, NV 2024",Extreme temperature,NV,2024,1,-0.0286,-0.0286,0.0,34.0,NOAA,0.0,NOAA (as reported),False
+NOAA-195766,"Excessive Heat, AZ 2023",Extreme temperature,AZ,2023,12,-0.1133,-0.1198,0.833,240.0,NOAA,0.0,NOAA (as reported),False
+NOAA-196268,"Excessive Heat, AZ 2023",Extreme temperature,AZ,2023,2,-0.0814,-0.0814,1.0,35.0,NOAA,0.0,NOAA (as reported),False
+NOAA-204610,"Excessive Heat, NY 2025",Extreme temperature,NY,2025,2,-0.119,-0.119,0.5,1.0,NOAA,0.0,NOAA (as reported),False
+FEMA-2014011601,Colby Fire,Wildfire,CA,2014,2,-0.2654,-0.2654,1.0,0.0,NOAA,0.0,NOAA (as reported),False
+EMDAT-2024-0897-USA,Franklin Fire,Wildfire,CA,2024,3,-0.0681,-0.0707,1.0,,,,,False
+EMDAT-2026-0529-USA,Hurricane/TS Lala,Storm,HI,2026,12,-0.1231,-0.1196,0.917,3.0,EMDAT,,,False
+EMDAT-2026-0554-USA,Hawk Fire,Wildfire,NV,2026,2,-0.1788,-0.1788,1.0,,,,,False
+FEMA-2005062202,Cave Creek Fire,Wildfire,AZ,2005,1,0.0066,0.0066,0.0,0.0,NOAA,,,False
+FEMA-2012061101,Little Bear Fire,Wildfire,NM,2012,1,-0.1529,-0.1529,1.0,,,,,False
+FEMA-2017091701,Hurricane/TS Maria,Storm,PR; VI,2017,18,-0.1533,-0.1778,0.833,,,,,False
+FEMA-2019082001,Mckinley Fire,Wildfire,AK,2019,2,-0.1628,-0.1628,1.0,,,,,False
+FEMA-2019112601,Cave Fire,Wildfire,CA,2019,1,-0.1922,-0.1922,1.0,,,,,False
+FEMA-2020080303,North Fire,Wildfire,NV,2020,6,-0.1749,-0.2012,0.833,,,,,False
+FEMA-2020081601,Loyalton Fire,Wildfire,NV,2020,1,-0.2769,-0.2769,1.0,,,,,False
+FEMA-2022091201,Hurricane/TS Fiona,Storm,PR,2022,8,-0.115,-0.1508,0.75,,,,,False
+FEMA-2023051801,Hurricane/TS Mawar,Storm,GU; MP,2023,1,-0.0418,-0.0418,0.0,,,,,False
+FEMA-2024062803,Boulder View Fire,Wildfire,AZ,2024,1,-0.1086,-0.1086,1.0,,,,,False
+FEMA-2026052001,Bain Fire,Wildfire,CA,2026,1,-0.0782,-0.0782,1.0,,,,,False
+FEMA-2026062101,Iron Fire,Wildfire,UT,2026,1,-0.278,-0.278,1.0,0.0,NOAA,,,False
+FEMA-2026062301,Cottonwood Fire,Wildfire,UT,2026,2,-0.174,-0.174,1.0,,,,,False
+FEMA-2026063001,Aspen Acres Fire,Wildfire,CO,2026,1,-0.153,-0.153,1.0,,,,,False
+FEMA-2026070101,Gold Mountain Fire,Wildfire,CO,2026,1,-0.1586,-0.1586,1.0,,,,,False
+FEMA-2026071003,"Fire, CO 2026",Wildfire,CO,2026,1,-0.2826,-0.2826,1.0,,,,,False
+FEMA-2026071703,"Flood, TX 2026",Flood,TX,2026,6,-0.1868,-0.215,0.667,,,,,False
+FEMA-2026072201,"Flood, WV 2026",Flood,WV,2026,1,-0.0195,-0.0195,0.0,,,,,False
+FEMA-2026072301,Akawa Butte Fire,Wildfire,OR,2026,4,-0.0657,-0.0688,0.5,,,,,False
+FEMA-2026072603,Kawaihae Road Fire,Wildfire,HI,2026,2,-0.1294,-0.1294,1.0,,,,,False
+FEMA-2026072701,Dove Fire,Wildfire,CA,2026,6,-0.1229,-0.0575,0.667,,,,,False
+FEMA-2026080201,Old Trails Fire,Wildfire,WA,2026,3,-0.2645,-0.2429,1.0,,,,,False
+FEMA-2026080205,Tartar Fire,Wildfire,ID,2026,2,-0.2032,-0.2032,1.0,,,,,False
+FEMA-2026080206,Widemouth 2 Fire,Wildfire,UT,2026,1,-0.2126,-0.2126,1.0,,,,,False
+FEMA-2026080501,Gann Fire,Wildfire,CA,2026,7,-0.1686,-0.1691,0.571,,,,,False
+FEMA-2026080902,Hagen Fire,Wildfire,OR,2026,1,-0.013,-0.013,0.0,,,,,False
+FEMA-2026081002,Rocky Canyon Fire,Wildfire,UT,2026,1,-0.2453,-0.2453,1.0,,,,,False
+FEMA-2026081403,"Flood, IN 2026",Flood,IN,2026,5,-0.1398,-0.1467,1.0,,,,,False
+FEMA-2026081802,Mukluk Fire,Wildfire,AK,2026,1,0.0232,0.0232,0.0,,,,,False
+FEMA-2026091601,Hydra Fire,Wildfire,TX,2026,2,-0.1901,-0.1901,1.0,,,,,False

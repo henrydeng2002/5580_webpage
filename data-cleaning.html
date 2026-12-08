@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Data & Cleaning | Predicting the Outcome of Natural Disasters</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="main-container">
+    <section class="page-hero">
+      <div class="page-kicker">Section 01 &bull; Data Curation &amp; Methodology</div>
+      <h1 class="page-title">Data Sources, Cleaning &amp; Integration Pipeline</h1>
+      <p class="page-subtitle">Building a reliable empirical foundation from six public disaster, federal aid, displacement, and journalism archives.</p>
+    </section>
+
+    
+<section class="section-card" id="todo-1-1">
+  <h2>1.1 Data Sources &amp; Selection</h2>
+
+  <p class="section-desc">
+    Our study focuses on climate-related disasters between 2000 and 2025,
+    drawing on four categories of data: disaster events, government
+    response, displacement, and media coverage.
+  </p>
+
+  <div style="overflow-x: auto;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Original Dataset</th>
+          <th>Key Variables</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="2"><strong>Disaster Events</strong></td>
+          <td>NOAA Storm Events</td>
+          <td>Event type, location, duration, property damage, crop damage, deaths, and injuries.</td>
+          <td>Examine the economic and human consequences of weather-related disasters at a granular geographical level.</td>
+        </tr>
+        <tr>
+          <td>EM-DAT</td>
+          <td>Disaster type, location, inflation-adjusted monetary damage, deaths, and people affected.</td>
+          <td>Capture disaster severity and aggregate consequences at the disaster level.</td>
+        </tr>
+
+        <tr>
+          <td rowspan="3"><strong>Government Response</strong></td>
+          <td>FEMA Disaster Declarations</td>
+          <td>Disaster type, incident dates, declaration date, affected counties, and aid programs.</td>
+          <td>Examine the timing, geographical extent, and nature of federal disaster response.</td>
+        </tr>
+        <tr>
+          <td>FEMA Housing Assistance &ndash; Owners</td>
+          <td>Household registrations, inspections, approvals, monetary property damage, and financial assistance.</td>
+          <td>Evaluate financial assistance and approval outcomes for homeowners.</td>
+        </tr>
+        <tr>
+          <td>FEMA Housing Assistance &ndash; Renters</td>
+          <td>Household registrations, inspections, approvals, damage severity categories, and financial assistance.</td>
+          <td>Evaluate financial assistance and approval outcomes for renters.</td>
+        </tr>
+
+        <tr>
+          <td rowspan="2"><strong>Displacement</strong></td>
+          <td>World Bank</td>
+          <td>Annual disaster-related internal displacement.</td>
+          <td>Examine broader displacement trends over time.</td>
+        </tr>
+        <tr>
+          <td>Internal Displacement Monitoring Centre (IDMC)</td>
+          <td>Disaster type, location, reporting year, and displacement movements.</td>
+          <td>Isolate weather-related displacement and examine its distribution.</td>
+        </tr>
+
+        <tr>
+          <td rowspan="1"><strong>Media Coverage</strong></td>
+          <td>The Guardian</td>
+          <td>Article text and publication dates.</td>
+          <td>Examine how natural disasters are portrayed in the media and whether textual coverage reflects disaster severity.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-desc" style="margin-top: 0.75rem;">
+    <strong>Table 1.</strong> Overview of the original data sources,
+    their key variables, and their respective research objectives.
+  </p>
+</section>
+
+
+<section class="section-card" id="final-datasets">
+  <h2>1.2 Data Integration &amp; Final Datasets</h2>
+
+  <p class="section-desc">
+    Following data cleaning, standardization, and integration, we
+    constructed three analytical datasets, each addressing a distinct
+    aspect of our research question: disaster consequences, government
+    response, and media coverage.
+  </p>
+
+  <div style="display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+              gap: 1rem;
+              margin: 1.5rem 0;">
+
+    <div style="border: 1px solid #E2E8F0;
+                border-radius: 8px;
+                padding: 1.25rem;
+                text-align: center;">
+      <div style="font-size: 0.85rem; color: #64748B;">
+        Disaster Events
+      </div>
+      <div style="font-size: 2rem; font-weight: 700;">
+        657
+      </div>
+      <div style="font-size: 0.85rem; color: #64748B;">
+        Disaster events
+      </div>
+    </div>
+
+    <div style="border: 1px solid #E2E8F0;
+                border-radius: 8px;
+                padding: 1.25rem;
+                text-align: center;">
+      <div style="font-size: 0.85rem; color: #64748B;">
+        Government Response
+      </div>
+      <div style="font-size: 2rem; font-weight: 700;">
+        1,855
+      </div>
+      <div style="font-size: 0.85rem; color: #64748B;">
+        Declared disasters
+      </div>
+    </div>
+
+    <div style="border: 1px solid #E2E8F0;
+                border-radius: 8px;
+                padding: 1.25rem;
+                text-align: center;">
+      <div style="font-size: 0.85rem; color: #64748B;">
+        Media Coverage
+      </div>
+      <div style="font-size: 2rem; font-weight: 700;">
+        2,563
+      </div>
+      <div style="font-size: 0.85rem; color: #64748B;">
+        Matched articles
+      </div>
+    </div>
+
+  </div>
+
+  <div style="overflow-x: auto;">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Final Dataset</th>
+          <th>Data Sources</th>
+          <th>Sample Size</th>
+          <th>Unit of Observation</th>
+          <th>Key Information</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Disaster Events</strong></td>
+          <td>NOAA Storm Events and EM-DAT</td>
+          <td>657</td>
+          <td>Individual disaster</td>
+          <td>Disaster characteristics, duration, geographical extent, monetary damage, deaths, injuries, and people affected.</td>
+        </tr>
+        <tr>
+          <td><strong>Government Response</strong></td>
+          <td>FEMA Disaster Declarations, Housing Assistance Owners, and Housing Assistance Renters</td>
+          <td>1,855</td>
+          <td>Individual FEMA disaster</td>
+          <td>Disaster characteristics, household registrations, inspected damage, financial assistance, and owner and renter approval rates.</td>
+        </tr>
+        <tr>
+          <td><strong>Disaster Media Coverage</strong></td>
+          <td>The Guardian and integrated disaster records</td>
+          <td>2,563</td>
+          <td>Individual matched article</td>
+          <td>Article text, sentiment scores, and corresponding disaster characteristics and outcomes.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="section-desc" style="margin-top: 0.75rem;">
+    <strong>Table 2.</strong> Final analytical datasets following
+    data cleaning and integration.
+  </p>
+
+  <p>
+    World Bank and IDMC displacement data were additionally used to
+    contextualize disaster-related displacement trends over time.
+    These data were not included directly in the NOAA&ndash;EM-DAT
+    predictive models.
+  </p>
+
+</section>
+
+<section class="section-card" id="todo-1-2">
+  <h2>1.3 Data Cleaning &amp; Preprocessing</h2>
+
+  <p class="section-desc">
+    To ensure consistency across data sources, we standardized disaster
+    classifications, addressed missing values, and integrated records
+    across different levels of granularity.
+  </p>
+
+  <ol style="padding-left: 1.5rem; line-height: 1.7;">
+
+    <li style="margin-bottom: 1rem;">
+      <strong>Data Selection &amp; Disaster Classification</strong>
+      <p>
+        We restricted our analysis to 2000&ndash;2025 and standardized
+        disaster classifications across NOAA, EM-DAT, and FEMA using
+        six shared categories: storms, floods, wildfires, droughts,
+        extreme temperatures, and wet mass movements.
+        Non-weather-related disasters, including COVID-19 and earthquakes,
+        and FEMA Fire Management declarations were excluded.
+      </p>
+    </li>
+
+    <li style="margin-bottom: 1rem;">
+      <strong>Data Standardization</strong>
+      <p>
+        Dates and monetary values were converted into consistent formats,
+        duplicate records were removed, and invalid observations were
+        treated as missing. Extreme but plausible observations were retained.
+      </p>
+    </li>
+
+    <li style="margin-bottom: 1rem;">
+      <strong>Missing Values &amp; Imputation</strong>
+      <p>
+        Missing NOAA damage values before 2007 were treated as $0,
+        reflecting historical reporting practices. From 2007 onward,
+        hot-deck imputation was used to estimate missing damage values
+        using comparable disaster observations. Imputed values were
+        flagged to distinguish them from reported observations.
+      </p>
+      <p>
+        <strong>Ethical considerations:</strong>
+        Changes in historical reporting standards may introduce bias
+        when comparing disaster losses over time. Similarly, imputation
+        may obscure the true extent of losses in underreported areas,
+        potentially affecting how vulnerable communities are represented
+        in our analysis.
+      </p>
+    </li>
+
+    <li style="margin-bottom: 1rem;">
+      <strong>NOAA &amp; EM-DAT Integration</strong>
+      <p>
+        NOAA events and episodes were matched to EM-DAT disasters
+        based on geographical location, timing, and disaster type.
+        NOAA observations were aggregated at the disaster level,
+        resulting in 630 successfully matched disasters.
+      </p>
+    </li>
+
+    <li style="margin-bottom: 1rem;">
+      <strong>FEMA Dataset Integration</strong>
+      <p>
+        FEMA Disaster Declarations and Housing Assistance records
+        for owners and renters were merged using their unique
+        disaster numbers. County-level declarations and ZIP-code-level
+        housing records were aggregated to produce one observation
+        per disaster.
+      </p>
+    </li>
+
+    <li style="margin-bottom: 1rem;">
+      <strong>Media Data Preparation &amp; Integration</strong>
+      <p>
+        Guardian articles were matched to corresponding disasters
+        in the integrated disaster dataset, resulting in 2,563
+        matched articles. VADER sentiment analysis was subsequently
+        applied to quantify the sentiment of the articles.
+      </p>
+    </li>
+
+  </ol>
+</section>
+
+  <section class="section-card" id="todo-1-3">
+    <h2>1.4 Dataset Integration Pipeline</h2>
+
+    <p class="section-desc">
+      Overview of how the original data sources were integrated
+      into three analytical datasets.
+    </p>
+
+    <figure style="margin: 1.5rem 0;">
+      <img
+        src="../results/figures/dataset-integration.png"
+        alt="Dataset integration pipeline"
+        style="width: 100%; height: auto; border-radius: 8px;"
+      />
+
+      <figcaption class="section-desc"
+                  style="margin-top: 0.75rem;">
+        <strong>Figure 1.</strong> Integration of the original
+        data sources into three analytical datasets, with
+        supplementary displacement analysis.
+      </figcaption>
+    </figure>
+  </section>
+</div>
+
+
+    <nav class="page-pagination" id="page-pagination" aria-label="Section Pagination"></nav>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

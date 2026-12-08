@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<style>
+  ol {
+    padding-left: 40px; /* Controls outer list indent */
+  }
+
+</style>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction | Predicting the Outcome of Natural Disasters</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="main-container">
+    <section class="page-hero">
+      <div class="page-kicker">Story Overview</div>
+      <h1 class="page-title">Predicting the Outcome of Natural Disasters</h1>
+      <p class="page-subtitle">Through this website, we present an analysis on climate disaster severity, federal FEMA aid response, and media coverage on disasters from 2000 to 2025. Additionally, we examine predictive models and their performance on predicting climate disaster outcomes and federal aid.</p>
+      <p>Authors: Pulkit Sood, Vanja Asberg-Montgomery, Darshini Solanki, Henry Deng</p>
+    </section>
+
+    
+<div class="grid-2">
+  <section class="section-card" id="intro">
+    <h2>Why Natural Disasters? Our Research Questions</h2>
+
+    <p>Climate and weather related disasters have substantial human and monetary costs associated with their aftermaths. Knowing their potential impact, and what factors impact the severity of natural disasters can give us a better understanding on how to best mitigate the damages that these events cause. By combining quantitative disaster-impact data with textual news data, we hope to examine both the measurable consequences of disasters and the narratives surrounding them. Our research questions are:</p>
+    <ol>
+      <li>How have climate/weather related disasters changed over time, and how has that impacted coverage?</li>
+      <li>Are we able to predict the consequences of natural disasters and government response using statistics about the intensity and type of disaster?</li>
+    </ol>
+  </section>
+
+  <section class="section-card" id="todo-0-2">
+    <h2>How to Approach this Website</h2>
+    <p>This website is structured to guide you through our research process and findings on natural disasters. Each section builds on the previous one, creating a cohesive narrative that connects data analysis with real-world implications. The section below is a guide to the structure of the website. Click on each section to explore the content, or proceed to the next page using the navigation bar at the bottom.</p><br>
+  </section>
+</div>
+
+<section class="section-card">
+  <h2>Website Flow</h2>
+  <p class="section-desc">
+    Follow the narrative sequentially from data curation and exploratory data analytics to predictive modeling, media NLP, and conclusion.
+  </p>
+
+  <div class="flow-phase">
+    <div class="phase-header">
+      <span class="phase-pill">Part I</span>
+      <span class="phase-title">Data Foundations, Extremes &amp; Statistical Evidence</span>
+    </div>
+    <div class="flow-grid">
+      <div class="flow-grid">
+      <a href="literature-review.html" class="flow-step-card">
+        <div>
+          <div class="step-number">Background</div>
+          <div class="step-heading">Literature Review</div>
+          <p class="step-summary">Reviewing existing research on disaster impact prediction, government response, and media coverage.</p>
+        </div>
+        <span class="step-link-cta">Read Literature Review &rarr;</span>
+      </a>
+      <a href="data-cleaning.html" class="flow-step-card">
+        <div>
+          <div class="step-number">Section 01</div>
+          <div class="step-heading">Data &amp; Cleaning</div>
+          <p class="step-summary">Assembling six sources (NOAA, EM-DAT, FEMA, World Bank/IDMC, The Guardian), handling missingness, and examining reporting blind spots.</p>
+        </div>
+        <span class="step-link-cta">Read Section 01 &rarr;</span>
+      </a>
+
+      <a href="eda-clustering.html" class="flow-step-card">
+        <div>
+          <div class="step-number">Section 02</div>
+          <div class="step-heading">Summary Statistics, Outliers &amp; Clustering</div>
+          <p class="step-summary">Uncovering extreme right-skewness, top-1% hurricane dominance, PCA correlations, and HDBSCAN / k-means group structure.</p>
+        </div>
+        <span class="step-link-cta">Read Section 02 &rarr;</span>
+      </a>
+
+      <a href="hypotheses-testing.html" class="flow-step-card">
+        <div>
+          <div class="step-number">Section 03</div>
+          <div class="step-heading">Hypotheses &amp; T-Testing</div>
+          <p class="step-summary">Testing whether storm, flood, and wildfire damages rose (2016–2023 vs. 2008–2015) and how crop damage multiplies financial loss.</p>
+        </div>
+        <span class="step-link-cta">Read Section 03 &rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="flow-phase">
+    <div class="phase-header">
+      <span class="phase-pill">Part II</span>
+      <span class="phase-title">Predictive Modeling, Algorithmic Fairness &amp; Media NLP</span>
+    </div>
+    <div class="flow-grid">
+      <a href="predict-events.html" class="flow-step-card">
+        <div>
+          <div class="step-number">Section 04</div>
+          <div class="step-heading">Predictive Analysis: Disaster Events</div>
+          <p class="step-summary">Benchmarking Gradient Boosting, Bayesian Networks, and KNN to classify binned monetary damage and evaluating valuation biases.</p>
+        </div>
+        <span class="step-link-cta">Read Section 04 &rarr;</span>
+      </a>
+
+      <a href="predict-gov.html" class="flow-step-card">
+        <div>
+          <div class="step-number">Section 05</div>
+          <div class="step-heading">Predictive Analysis: Government Response</div>
+          <p class="step-summary">Predicting FEMA household aid and owner/renter approval rates, paired with an ethical fairness audit comparing US states and territories.</p>
+        </div>
+        <span class="step-link-cta">Read Section 05 &rarr;</span>
+      </a>
+
+      <a href="llm-sentiment.html" class="flow-step-card">
+        <div>
+          <div class="step-number">Section 06</div>
+          <div class="step-heading">LLM &amp; Sentiment Analysis</div>
+          <p class="step-summary">Measuring media tone in The Guardian and comparing Qwen 2.5 0.5B against TF-IDF baselines while examining news lag and coverage bias.</p>
+        </div>
+        <span class="step-link-cta">Read Section 06 &rarr;</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="flow-phase" style="margin-bottom: 0;">
+    <div class="phase-header">
+      <span class="phase-pill">Part III</span>
+      <span class="phase-title">Conclusion, Ethical Considerations &amp; References</span>
+    </div>
+    <div class="flow-grid">
+      <a href="conclusion.html" class="flow-step-card">
+        <div>
+          <div class="step-number">Section 07</div>
+          <div class="step-heading">Conclusion, Ethics &amp; References</div>
+          <p class="step-summary">Bringing together statistical and ML takeaways, overarching ethical considerations, study limitations, and full APA citations.</p>
+        </div>
+        <span class="step-link-cta">Read Section 07 &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+    <nav class="page-pagination" id="page-pagination" aria-label="Section Pagination"></nav>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

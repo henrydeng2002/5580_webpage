@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <style>
+  ol {
+    padding-left: 40px; /* Controls outer list indent */
+  }
+
+</style>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. LLM & Sentiment | Predicting the Outcome of Natural Disasters</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="main-container">
+    <section class="page-hero">
+      <div class="page-kicker">Section 06 &bull; Natural Language Processing &amp; Media Framing</div>
+      <h1 class="page-title">LLM &amp; Sentiment Analysis on News Coverage</h1>
+      <p class="page-subtitle">Evaluating journalistic sentiment and testing text-only outcome prediction with lightweight language models.</p>
+    </section>
+
+    
+<section class="section-card" id="6-1">
+  <h2>6.1 Media Tone &amp; Disaster Severity in The Guardian</h2>
+  <p class="section-desc">Analyzing sentiment patterns across 2,563 matched climate disaster articles and their correlation with physical outcomes.</p>
+  <p>To perform sentiment analysis, VADER was run on every article in the Guardian articles dataset, and human and LLM verification was performed on a set of 20 articles. Analysis of the correlation between article sentiment and disaster outcome was then performed on the sentiment analysis. Only events with 3 or more articles were included in the analysis to reduce noise. A total of 2318 articles that belonged to 159 events were analyzed. Two human reviews and two LLM-assisted reviews were performed on 20 of the articles, and all reviewers agreed on 16 of them and disagreed on 2 articles. The reviewers were split on 2 articles with neutral sentiment, with one reviewer agreeing and 2 disagreeing.</p><br>
+
+  <figure class="chart-figure" style="margin: 8px 0 24px;">
+    <iframe id="sentiment-chart" src="figures/sentiment_vs_impact.html"
+            title="Interactive chart: tone of Guardian coverage against deaths and damage for each disaster"
+            style="display: block; width: 100%; height: 1000px; border: 0; padding: 25px"></iframe>
+    <figcaption style="font-size: 0.9em; margin-top: 8px;">
+      <b>Figure 6.1.</b> Each bubble is one disaster with 3 or more matched articles: deaths across, damage up
+      (both log scales), coloured by the mean VADER sentiment of its Guardian coverage and sized by its
+      number of articles. Selecting a bubble lists every matched article's headline, date and sentiment score.
+      <a href="figures/sentiment_vs_impact.html" target="_blank" rel="noopener">Open the chart on its own page</a>.
+    </figcaption>
+  </figure>
+
+  <p>Overall, reporting on the sentiment of climate disaster articles in the Guardian revealed a predominantly negative tone, with weak positive correlations to actual disaster outcomes, where sentiment leans less negative with an increase in deaths and damages. This can be due to a more neutral reporting tone when reporting on larger scale natural disasters, or a focus on recovery efforts that can have a positive sentiment.</p>
+</section>
+
+<style>
+  .ts-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; margin-top: 16px; }
+  .ts-row figure { flex: 2 1 480px; min-width: 0; margin: 0; }
+  .ts-row figure img { display: block; width: 100%; height: auto; }
+  .ts-stats { flex: 1 1 280px; min-width: 0; }
+  .corr-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .corr-table caption { caption-side: top; text-align: left; font-weight: 600; padding-bottom: 8px; }
+  .corr-table th, .corr-table td { padding: 8px 6px; border-bottom: 1px solid rgba(0, 0, 0, 0.12); vertical-align: top; }
+  .corr-table thead th { font-size: 0.85em; text-align: right; }
+  .corr-table thead th:first-child, .corr-table tbody th { text-align: left; }
+  .corr-table td { text-align: right; white-space: nowrap; }
+  .corr-table .p { display: block; font-size: 0.8em; opacity: 0.75; }
+  .ts-note { font-size: 0.9em; margin-top: 10px; }
+</style>
+
+<section class="section-card" id="sentiment-over-time">
+  <h2>6.2. Does Coverage of a Disaster Soften Over Time?</h2>
+  <p>To explore why disasters with a higher impact might receive less negative coverage over time, the sentiment of articles over time was analyzed. The sentiment of articles is modeled as a time series, where all articles on natural disasters with 5 or more articles were placed into a time series depending on how long after the disaster the article was published. A regression with AR(1) errors (ARIMAX) model was used to then analyze the change of sentiment over time.</p>
+  <div class="ts-row">
+    <figure style="margin: 16px 0 0;">
+      <a href="figures/sentiment_event_time.png" target="_blank" rel="noopener">
+        <img src="figures/sentiment_event_time.png"
+            alt="Weekly sentiment relative to each disaster's average by weeks since it began, with the ARIMAX trend and 95% confidence interval"
+            style="display: block; width: 100%; height: auto;" loading="lazy">
+      </a>
+    </figure>
+    <div class="ts-stats">
+      <table class="corr-table">
+        <caption>Spearman correlation with mean sentiment</caption>
+        <thead>
+          <tr>
+            <th scope="col">Outcome</th>
+            <th scope="col">All articles</th>
+            <th scope="col">First 30 days</th>
+            <th scope="col">n</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Deaths</th>
+            <td>+0.22<span class="p">p = 0.030</span></td>
+            <td>+0.23<span class="p">p = 0.022</span></td>
+            <td>101</td>
+          </tr>
+          <tr>
+            <th scope="row">Damage</th>
+            <td>+0.17<span class="p">p = 0.097</span></td>
+            <td>+0.17<span class="p">p = 0.091</span></td>
+            <td>100</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="ts-note">Positive ρ means deadlier or costlier disasters receive less negative coverage. The correlations barely change when only each disaster's first 30 days of coverage are used, so later recovery stories do not explain them. Events with more than 5 articles.</p>
+    </div>
+  </div>
+  <p>The time series analysis indicates that there is no evidence suggesting that the coverage of disasters turn more positive over time. Instead, there is a statistically significant correlation between disasters with higher consequences and a less negative sentiment in coverage, regardless of the timeframe.</p>
+</section>
+
+  <section class="section-card" id="6-3">
+    <h2>6.3 Benchmarking Qwen 2.5 0.5B vs. TF-IDF + Logistic Regression</h2>
+    <p class="section-desc">Comparing zero-shot, few-shot, and fine-tuned small LLMs against classical linear text baselines.</p>
+    <p>A LLM predictor (Zero-shot, few-shot, and fine-tuning) was built to predict the consequences of natural disasters based on the reporting of the disaster. Qwen 2.5 0.5B was used due to computational constraints. The disaster outcomes were binned, and for each natural disaster, the LLM is provided with the articles related to it, and prompted to output the most likely deaths and damage bins. Two baselines are also trained to compare LLM performance:</p><br>
+    <ol>
+      <li>Majority: the model always predicts the majority outcome of the dataset</li>
+      <li>TF-IDF & logistic regression: turns each event report into TF-IDF weights and trains logistic regression to predict damage range</li>
+    </ol><br>
+    <p>The results indicate that while performance of the LLM predictor is weaker than the TF-IDF & Logistic Regression model, it is able to be improved through few-shot prompting and fine-tuning. Additionally, the model performs better than a simple majority guess or a random guess. As a lightweight model was used, the poor performance is expected, and the improvement in accuracy through few-shot prompting and fine-tuning is promising and indicates that a larger model is expected to perform better.</p>
+    <figure>
+      <img src="figures/llm_accuracy.png"style="width: 100%; margin-top: 16px;">
+      <figcaption style="font-size: 0.9em; margin-top: 8px;">
+        <b>Figure 6.2.</b> Accuracy of Qwen 2.5 0.5B LLM predictor on binned disaster outcomes, compared to a majority guess and a TF-IDF + logistic regression baseline.
+    </figure>
+  </section>
+
+  <section class="section-card" id="6-4">
+    <h2>6.4 Lagging Indicator &amp; Media Attention Bias</h2>
+    <p>One main limitation of this current method is that reporting often occurs after the disaster occurs, and will sometimes contain estimates of damage or scale in the reporting. Therefore, articles on natural disasters are more of a lagging indicator rather than a leading indicator, as the LLM or the TF-IDF & Logistic Regression predictors can extract information from the articles about the disaster's impact.</p> <br>
+    <p>Additionally, media bias can also be a limitation, as some disasters receive more media attention than others, and therefore have more articles written about them. Therefore, disasters from certain regions can receive differing amounts of media attention, or have different sentiment in the reporting, which can affect the performance of the LLM or TF-IDF & Logistic Regression predictors. </p>
+  </section>
+
+
+    <nav class="page-pagination" id="page-pagination" aria-label="Section Pagination"></nav>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Fit the Figure 6.1 iframe to its content (the chart page reports its height).
+    window.addEventListener("message", function (e) {
+      var frame = document.getElementById("sentiment-chart");
+      if (frame && e.source === frame.contentWindow && e.data && e.data.type === "sentiment-chart-height") {
+        frame.style.height = e.data.height + "px";
+      }
+    });
+  </script>
+</body>
+</html>

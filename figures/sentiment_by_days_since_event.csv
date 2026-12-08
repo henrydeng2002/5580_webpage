@@ -1,0 +1,7 @@
+days_since_event_start,articles,events,mean_sentiment,ci95_half_width,share_negative
+before start,125,36,-0.0916,0.0221,0.64
+0-7 days,757,93,-0.1401,0.0103,0.7622
+8-30 days,495,84,-0.1211,0.0125,0.7131
+31-90 days,305,68,-0.1177,0.0136,0.7246
+91-365 days,436,45,-0.0996,0.0114,0.6537
+over 1 year,40,13,-0.0713,0.0455,0.475

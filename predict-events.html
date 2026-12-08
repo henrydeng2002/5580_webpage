@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. Predict: Disaster Events | Predicting the Outcome of Natural Disasters</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="main-container">
+    <section class="page-hero">
+      <div class="page-kicker">Section 04 &bull; Predictive Modeling (Physical &amp; Economic Impact)</div>
+      <h1 class="page-title">Predictive Analysis on Disaster Events</h1>
+      <p class="page-subtitle">Forecasting disaster damage tiers from hazard, temporal, and casualty attributes.</p>
+    </section>
+
+    
+<section class="section-card" id="todo-4-1">
+  <h2>4.1 Predicting Binned Monetary Damage</h2>
+  <p class="section-desc">Comparing Gradient Boosting, Bayesian Networks, and K-Nearest Neighbors against a majority baseline on combined EM-DAT and NOAA events.</p>
+  <div class="todo-box">
+    <span class="todo-badge">TODO-4.1 &bull; MODEL PERFORMANCE TABLE</span>
+    <div class="todo-title">Insert CV &amp; Test Set Benchmark Table &amp; Narrative</div>
+    <ul class="todo-details">
+      <li>TODO: Present Gradient Boosting (CV Acc 0.631, Test Acc 0.553, Macro-F1 0.548), Bayesian Network (CV Acc 0.601, Test Macro-F1 0.516), KNN (CV Acc 0.556, Test Macro-F1 0.493), and Baseline (Test Acc 0.447, Macro-F1 0.155).</li>
+    </ul>
+  </div>
+
+  <figure class="figure-static" id="fig-model-comparison">
+    <a href="figures/model_comparison.png" target="_blank" rel="noopener">
+      <img src="figures/model_comparison.png"
+           alt="Three horizontal bar charts comparing models that classify EM-DAT damage into 4 order-of-magnitude bins. 5-fold CV accuracy: gradient boosting 0.631, Bayesian network 0.601, K-nearest neighbours 0.556, baseline 0.452. Test accuracy: all three models 0.553, baseline 0.447. Test macro-F1: gradient boosting 0.548, Bayesian network 0.516, K-nearest neighbours 0.493, baseline 0.155."
+           loading="lazy" />
+    </a>
+    <figcaption>
+      <strong>Figure 4.1.</strong> Model performance classifying EM-DAT damage into 4 order-of-magnitude bins for 502 NOAA-matched US events. Error bars on CV accuracy show ±1 SD across folds. All three models get 42 of the 76 test events right, so test accuracy ties; macro-F1 shows gradient boosting handles the rarer bins best.
+      <a href="figures/model_comparison.png" target="_blank" rel="noopener">Open full size&nbsp;&rarr;</a>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="section-card" id="todo-4-2">
+  <h2>4.2 What Drives Predictability — And Ethical Risks of Dollar-Based Models</h2>
+  <p class="section-desc">Examining feature importance alongside the equity risks of relying on monetary property valuation as a severity proxy.</p>
+  <div class="todo-box">
+    <span class="todo-badge">TODO-4.2 &bull; FEATURE IMPORTANCE BREAKDOWN</span>
+    <div class="todo-title">Insert Predictor Ranking (Year, Hazard Subtype, Human Impact)</div>
+    <ul class="todo-details">
+      <li>TODO: Explain why Year is the strongest predictor, Hazard subtype is moderate, and human impact (affected, deaths) adds weak but useful signal.</li>
+    </ul>
+  </div>
+  <div class="ethics-box">
+    <span class="ethics-badge">ETHICS-2 &bull; PROPERTY VALUATION &amp; SOCIOECONOMIC BIAS</span>
+    <div class="todo-title">Insert Ethical Discussion on Monetary Damage Metrics</div>
+    <ul class="todo-details">
+      <li>TODO: Discuss how dollar-denominated damage models inherently weigh high-property-value areas more heavily than lower-income communities suffering severe human disruption.</li>
+    </ul>
+  </div>
+</section>
+
+
+    <nav class="page-pagination" id="page-pagination" aria-label="Section Pagination"></nav>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

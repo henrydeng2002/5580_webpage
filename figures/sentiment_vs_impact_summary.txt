@@ -1,0 +1,95 @@
+Sentiment vs disaster impact
+============================
+Sentiment measure: sentiment_score (mean per event)
+Articles: 2,563 used of 2,563 (match confidence >= low)
+Events with coverage: 361 (at least 1 article)
+Events plotted: 288
+
+Sentiment across events
+  mean -0.141, median -0.128, range -0.902 to +0.326
+  negative (< -0.05): 296, neutral: 52, positive (> 0.05): 13
+
+Spearman rank correlation with mean sentiment
+  (negative rho = deadlier / costlier disasters get more negative coverage)
+  deaths               rho = +0.18, p = 0.001  (n = 331)
+  damage               rho = +0.15, p = 0.006  (n = 328)
+  number of articles   rho = -0.03, p = 0.617  (n = 361)
+  rho^2 is roughly the share of rank variation explained. These are associations only: hazard type and article timing can drive them.
+
+Not plotted: no damage figure, or damage of $0 (73 events)
+  Hurricane/TS Maria                       articles  18  deaths     ?  sentiment -0.153
+  Hurricane/TS Lala                        articles  12  deaths     3  sentiment -0.123
+  Excessive Heat, AZ 2023                  articles  12  deaths   240  sentiment -0.113
+  Park Fire                                articles  11  deaths     0  sentiment -0.182
+  Heat wave, AZ 2024                       articles  10  deaths  1006  sentiment -0.209
+  Hurricane/TS Fiona                       articles   8  deaths     ?  sentiment -0.115
+  Gann Fire                                articles   7  deaths     ?  sentiment -0.169
+  Sandy Fire                               articles   7  deaths     0  sentiment -0.262
+  Dove Fire                                articles   6  deaths     ?  sentiment -0.123
+  Flood, TX 2026                           articles   6  deaths     ?  sentiment -0.187
+  Mosquito Fire                            articles   6  deaths     0  sentiment -0.207
+  North Fire                               articles   6  deaths     ?  sentiment -0.175
+  Flood, IN 2026                           articles   5  deaths     ?  sentiment -0.140
+  Akawa Butte Fire                         articles   4  deaths     ?  sentiment -0.066
+  Mill Fire                                articles   4  deaths     4  sentiment -0.272
+  Franklin Fire                            articles   3  deaths     ?  sentiment -0.068
+  Durkee Fire                              articles   3  deaths     0  sentiment -0.272
+  Old Trails Fire                          articles   3  deaths     ?  sentiment -0.265
+  Flat Fire                                articles   2  deaths     0  sentiment -0.295
+  Hydra Fire                               articles   2  deaths     ?  sentiment -0.190
+  Hawk Fire                                articles   2  deaths     ?  sentiment -0.179
+  Flood, CA 2025                           articles   2  deaths     1  sentiment -0.207
+  Colby Fire                               articles   2  deaths     0  sentiment -0.265
+  Mckinley Fire                            articles   2  deaths     ?  sentiment -0.163
+  Heat, AZ 2026                            articles   2  deaths     2  sentiment -0.139
+  Silverado Fire                           articles   2  deaths     1  sentiment -0.204
+  Excessive Heat, AZ 2023                  articles   2  deaths    35  sentiment -0.081
+  Excessive Heat, NY 2025                  articles   2  deaths     1  sentiment -0.119
+  Tartar Fire                              articles   2  deaths     ?  sentiment -0.203
+  Cottonwood Fire                          articles   2  deaths     ?  sentiment -0.174
+  Kawaihae Road Fire                       articles   2  deaths     ?  sentiment -0.129
+  Widemouth 2 Fire                         articles   1  deaths     ?  sentiment -0.213
+  Heat, UT 2019                            articles   1  deaths     1  sentiment -0.002
+  Hagen Fire                               articles   1  deaths     ?  sentiment -0.013
+  Rocky Canyon Fire                        articles   1  deaths     ?  sentiment -0.245
+  Mukluk Fire                              articles   1  deaths     ?  sentiment +0.023
+  Excessive Heat, NV 2019                  articles   1  deaths     1  sentiment +0.041
+  Excessive Heat, NV 2024                  articles   1  deaths    34  sentiment -0.029
+  Heat, TN 2025                            articles   1  deaths     1  sentiment -0.210
+  Lightning, FL 2025                       articles   1  deaths     2  sentiment -0.069
+  Heat, CA 2026                            articles   1  deaths     1  sentiment -0.214
+  Heat, AZ 2026                            articles   1  deaths     3  sentiment +0.012
+  Heat, AZ 2026                            articles   1  deaths    14  sentiment -0.147
+  Storm Surge/Tide, CA 2026                articles   1  deaths     1  sentiment -0.105
+  Severe Storm, KY 2026                    articles   1  deaths     4  sentiment -0.227
+  Fawn Fire                                articles   1  deaths     0  sentiment -0.208
+  Flood, WV 2026                           articles   1  deaths     ?  sentiment -0.019
+  Mana Road Fire                           articles   1  deaths     0  sentiment -0.117
+  Cave Creek Fire                          articles   1  deaths     0  sentiment +0.007
+  Little Bear Fire                         articles   1  deaths     ?  sentiment -0.153
+  Guthrie Fire                             articles   1  deaths     1  sentiment -0.285
+  Moccasin Hills Fire                      articles   1  deaths     0  sentiment -0.138
+  Lodgepole Fire                           articles   1  deaths     0  sentiment -0.208
+  Eagle Creek Fire                         articles   1  deaths     0  sentiment -0.172
+  Cave Fire                                articles   1  deaths     ?  sentiment -0.192
+  Bush Fire                                articles   1  deaths     0  sentiment -0.103
+  Loyalton Fire                            articles   1  deaths     ?  sentiment -0.277
+  East Troublesome Fire                    articles   1  deaths     0  sentiment -0.136
+  Blue Ridge Fire                          articles   1  deaths     0  sentiment -0.182
+  Clear Fire                               articles   1  deaths     0  sentiment -0.136
+  Fire, CO 2026                            articles   1  deaths     ?  sentiment -0.283
+  Fairview Fire                            articles   1  deaths     0  sentiment -0.222
+  Severe Storm, AK 2022                    articles   1  deaths     0  sentiment -0.245
+  Hurricane/TS Mawar                       articles   1  deaths     ?  sentiment -0.042
+  Boulder View Fire                        articles   1  deaths     ?  sentiment -0.109
+  Larch Creek Fire                         articles   1  deaths     0  sentiment -0.225
+  Hawarden Fire                            articles   1  deaths     0  sentiment -0.484
+  Elk Fire                                 articles   1  deaths     0  sentiment -0.112
+  Bain Fire                                articles   1  deaths     ?  sentiment -0.078
+  Iron Fire                                articles   1  deaths     0  sentiment -0.278
+  Aspen Acres Fire                         articles   1  deaths     ?  sentiment -0.153
+  Gold Mountain Fire                       articles   1  deaths     ?  sentiment -0.159
+  Heavy Rain, TX 2015                      articles   1  deaths     2  sentiment -0.124
+
+Damage sources differ: EMDAT (inflation-adjusted) (186), NOAA (as reported) (102)
+  NOAA figures are as reported (not inflation-adjusted), so mixed-source comparisons are approximate.
