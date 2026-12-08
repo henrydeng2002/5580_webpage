@@ -1,0 +1,97 @@
+hazard,year,movements,listed,reported,missing
+All weather-related,2008,2094368.0,36,36,0
+All weather-related,2009,121298.0,19,19,0
+All weather-related,2010,726240.0,18,18,0
+All weather-related,2011,669463.0,34,34,0
+All weather-related,2012,987137.0,16,16,0
+All weather-related,2013,264592.0,6,6,0
+All weather-related,2014,232151.0,6,6,0
+All weather-related,2015,156780.0,10,10,0
+All weather-related,2016,1126908.0,58,43,15
+All weather-related,2017,1580875.0,66,66,0
+All weather-related,2018,1244177.0,171,171,0
+All weather-related,2019,916181.0,236,232,4
+All weather-related,2020,1715204.0,253,251,2
+All weather-related,2021,573489.0,103,101,2
+All weather-related,2022,674837.0,128,128,0
+All weather-related,2023,201292.0,86,80,6
+Extreme Temperature,2008,,0,0,0
+Extreme Temperature,2009,,0,0,0
+Extreme Temperature,2010,,0,0,0
+Extreme Temperature,2011,,0,0,0
+Extreme Temperature,2012,,0,0,0
+Extreme Temperature,2013,,0,0,0
+Extreme Temperature,2014,,0,0,0
+Extreme Temperature,2015,,0,0,0
+Extreme Temperature,2016,,0,0,0
+Extreme Temperature,2017,,0,0,0
+Extreme Temperature,2018,477.0,2,2,0
+Extreme Temperature,2019,872.0,3,3,0
+Extreme Temperature,2020,,0,0,0
+Extreme Temperature,2021,18522.0,9,9,0
+Extreme Temperature,2022,6.0,1,1,0
+Extreme Temperature,2023,117.0,1,1,0
+Flood,2008,687.0,1,1,0
+Flood,2009,7614.0,2,2,0
+Flood,2010,4285.0,1,1,0
+Flood,2011,104432.0,7,7,0
+Flood,2012,,0,0,0
+Flood,2013,242371.0,3,3,0
+Flood,2014,187847.0,1,1,0
+Flood,2015,81592.0,3,3,0
+Flood,2016,102971.0,21,13,8
+Flood,2017,247214.0,18,18,0
+Flood,2018,6444.0,55,55,0
+Flood,2019,20505.0,73,72,1
+Flood,2020,17142.0,46,46,0
+Flood,2021,6989.0,16,16,0
+Flood,2022,25003.0,14,14,0
+Flood,2023,3587.0,12,11,1
+Mass Movement,2008,,0,0,0
+Mass Movement,2009,,0,0,0
+Mass Movement,2010,,0,0,0
+Mass Movement,2011,,0,0,0
+Mass Movement,2012,,0,0,0
+Mass Movement,2013,,0,0,0
+Mass Movement,2014,224.0,1,1,0
+Mass Movement,2015,,0,0,0
+Mass Movement,2016,,0,0,0
+Mass Movement,2017,,0,0,0
+Mass Movement,2018,2030.0,4,4,0
+Mass Movement,2019,32.0,3,3,0
+Mass Movement,2020,83.0,6,6,0
+Mass Movement,2021,50.0,4,4,0
+Mass Movement,2022,7.0,2,2,0
+Mass Movement,2023,10.0,1,1,0
+Storm,2008,2090894.0,34,34,0
+Storm,2009,113284.0,16,16,0
+Storm,2010,721955.0,17,17,0
+Storm,2011,557988.0,26,26,0
+Storm,2012,986023.0,15,15,0
+Storm,2013,22221.0,3,3,0
+Storm,2014,44080.0,4,4,0
+Storm,2015,69605.0,6,6,0
+Storm,2016,880581.0,12,6,6
+Storm,2017,1054289.0,8,8,0
+Storm,2018,843822.0,40,40,0
+Storm,2019,471821.0,90,88,2
+Storm,2020,628035.0,76,75,1
+Storm,2021,309853.0,26,24,2
+Storm,2022,421347.0,32,32,0
+Storm,2023,159187.0,30,26,4
+Wildfire,2008,2787.0,1,1,0
+Wildfire,2009,400.0,1,1,0
+Wildfire,2010,,0,0,0
+Wildfire,2011,7043.0,1,1,0
+Wildfire,2012,1114.0,1,1,0
+Wildfire,2013,,0,0,0
+Wildfire,2014,,0,0,0
+Wildfire,2015,5583.0,1,1,0
+Wildfire,2016,143356.0,25,24,1
+Wildfire,2017,279372.0,40,40,0
+Wildfire,2018,391404.0,70,70,0
+Wildfire,2019,422951.0,67,66,1
+Wildfire,2020,1069944.0,125,124,1
+Wildfire,2021,238075.0,48,48,0
+Wildfire,2022,228474.0,79,79,0
+Wildfire,2023,38391.0,42,41,1

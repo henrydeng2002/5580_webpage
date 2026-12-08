@@ -22,20 +22,17 @@
   <p class="section-desc">Why averages mislead in disaster analytics: extreme right-skewness across EM-DAT, NOAA, and FEMA totals, where a handful of catastrophic hurricanes account for a disproportionate share of economic loss and federal aid.</p>
   <div class="todo-box todo-box--done">
     <div class="todo-title">Skewness &amp; Top-1% Outliers</div>
-    <ul class="todo-details">
-      <li>
-        As noted, weather/climate related disasters are inherently anomalous. Each dataset has a major right skew that can be attributed to extreme events such as major hurricanes,
-        winter storms, and floods. Wildfires contribute moderately to this skew but it's mostly dominated by the aforementioned disaster types. In our preliminary analysis, we found the following for each dataset:
-        <ul>
-        <li>EM-DAT - Inflation adjusted total monetary damage mean is approximately $1.97 Billion, but standard deviation is $10.1 Billion, approximately 5x the mean. This set has a strong right skew.</li>
-        <li>NOAA (episode level) - Monetary damage mean is approximately $5.12 Million, but standard deviation is $217 Million, approximately 42x the mean. This set has the most extreme right skew of the three, largely due to its focus on storms (specific to the US).</li>
-        <li>FEMA - Housing aid per disaster mean is approximately $73.4 Million, but standard deviation is $306 Million, approximately 4x the mean. This set has the lowest right skew, as it is not an set relating to damage, only aid rendered to households across the US.</li>
-      </ul>
-      </li>
-      <li>
-        For all three, storms dominate damage and aid totals by a clear majority. It is worth noting that floods can be caused or exacerbated by storms, which is likely why they are the second-largest group in terms of total damage. See the figure below:
-      </li>
-    </ul>
+    <div class="todo-details">
+      <p>
+        As noted, weather- and climate-related disasters are inherently anomalous. Each dataset has a strong right skew that can be attributed to extreme events such as major hurricanes, winter storms and floods. Wildfires contribute moderately to this skew, but it is mostly driven by the other disaster types.
+      </p>
+      <p>
+        Our preliminary analysis found this skew in all three datasets. In EM-DAT, mean inflation-adjusted damage is about $1.97 billion, but the standard deviation is $10.1 billion, roughly five times the mean. NOAA (at the episode level) has the most extreme skew of the three: mean damage is about $5.12 million, but the standard deviation is $217 million, roughly 42 times the mean, largely because the dataset focuses on US storms. FEMA has the least skew, since it records aid paid to households across the US rather than damage: mean housing aid per disaster is about $73.4 million, with a standard deviation of $306 million, roughly four times the mean.
+      </p>
+      <p>
+        In all three datasets, storms account for a clear majority of damage and aid. Floods come second, likely because storms can cause or worsen them. See the figure below.
+      </p>
+    </div>
   </div>
 
   <figure class="figure-static" id="fig-damage-by-hazard">
@@ -51,16 +48,14 @@
   </figure>
 
   <div class="todo-box todo-box--done">
-    <ul class="todo-details">
-      <li>
-        To further illustrate how dominant a handful of events are in the skewness of each set, we examined the share of total damage (NOAA, EM-DAT) and aid (FEMA) that outliers in the top 1% of all events/episodes accounted for. The methods we used to flag these outliers, along with their findings, were as follows:
-        <ul>
-          <li>EM-DAT - an IQR fence on log scaled damage, Tukey factor k=0.9. 8 events of 853 (0.9% to be exact) accounts for 41% of the $1.68 trillion in inflation-adjusted damage across North America. Seven of the eight are hurricanes. </li>
-          <li>NOAA - an Isolation Forest. The concentration of damage totals among upper tail outliers is even sharper. Of the 18,177 events flagged as outliers, 11,931 are in the top 1% by damage. Those 11,931 events are 0.66% of the 1.82 million records, yet they hold 96% of the $636 billion reported between 1996 and 2026. About half of their damage is linked to hurricanes.</li>
-          <li>FEMA - an IQR fence on housing aid, Tukey factor k=1.5. Five disasters, 1.1% of 464, received 32% of the $34 billion in housing aid paid from 2004 to 2024. All five are hurricanes: Katrina (Louisiana and Mississippi), Harvey, Maria and Ida. </li>
-        </ul>
-      </li>
-    </ul>
+    <div class="todo-details">
+      <p>
+        To show how much a handful of events drives this skew, we measured the share of total damage (NOAA, EM-DAT) or aid (FEMA) held by outliers in the top 1% of events. For EM-DAT, we flagged outliers with an IQR fence on log-scaled damage (Tukey factor k = 0.9). Just 8 of 853 events (0.9%) account for 41% of the $1.68 trillion in inflation-adjusted damage across North America, and seven of the eight are hurricanes.
+      </p>
+      <p>
+        NOAA, where outliers were flagged with an Isolation Forest, shows an even sharper concentration. Of the 18,177 events flagged as outliers, 11,931 are in the top 1% by damage. Those 11,931 events are only 0.66% of the 1.82 million records, yet they hold 96% of the $636 billion reported between 1996 and 2026, and about half of their damage is linked to hurricanes. For FEMA, an IQR fence on housing aid (Tukey factor k = 1.5) flagged five disasters, 1.1% of 464, which received 32% of the $34 billion in housing aid paid from 2004 to 2024. All five are hurricanes: Katrina (in Louisiana and in Mississippi), Harvey, Maria and Ida.
+      </p>
+    </div>
   </div>
 
   <figure class="figure-static" id="fig-outlier-top1-share">
@@ -81,21 +76,20 @@
   <p class="section-desc">How storm losses concentrate geographically.</p>
   <div class="todo-box todo-box--done">
     <div class="todo-title">Overview of Where Impact is Concentrated at the State Level</div>
-    <ul class="todo-details">
-      <li>
-        The following figure provides an overview of how damage concentrated by state and hazard type across time. This figure was built using the NOAA dataset with events rolled up into episodes. It is the most detailed source of the three at the state level.
-        For every year between 2000-2025, states near the Atlantic and Gulf of Mexico (like Texas, Louisiana, Alabama, and Florida) are regularly in the top 10 of most impacted states in terms of monetary loss. Storms and floods caused damage in every state in this 26-year period. Wildfires moderately impact the Midwest,
-        but are mostly concentrated in the Southwest and the West Coast, with California being hit the hardest ($24 Billion). The Northeast is hardly impacted. Maine, for example, has no wildfires in this period. In terms of the concentration of economic loss in the whole period, the most impacted states are:
-        <ul>
-          <li>Texas -$115 Billion, 45% of which is due to Hurricane Harvey</li>
-          <li>Lousiana - $96 Bullion, 55% of which is due to the year 2005, when Hurricane Rita and Hurricane Katrina struck</li>
-          <li>Florida - $81 Billion, losses are spread out across more seasons, but 25% of damage came from 2004</li>
-        </ul>
-      </li>
-      <li>
-        When examining deaths, Arizona leads with 3,033 deaths due to extreme heat. However, monetary damage for this state sits at just $4 Billion. As we will see in further analysis, monetary damage does not often indicate a high human cost.
-      </li>
-    </ul>
+    <div class="todo-details">
+      <p>
+        The following figure shows how damage was concentrated by state and hazard type over time. It is built from the NOAA dataset, with events rolled up into episodes, since NOAA is the most detailed of the three sources at the state level.
+      </p>
+      <p>
+        In every year from 2000 to 2025, states along the Atlantic and the Gulf of Mexico, such as Texas, Louisiana, Alabama and Florida, regularly rank among the ten states with the highest monetary losses. Storms and floods caused damage in every state over this 26-year period. Wildfires moderately affect the Midwest but are concentrated mostly in the Southwest and on the West Coast, with California hit hardest ($24 billion). The Northeast is barely affected; Maine, for example, had no wildfires in this period.
+      </p>
+      <p>
+        Over the whole period, economic losses are most concentrated in three states. Texas lost $115 billion, 45% of it from Hurricane Harvey. Louisiana lost $96 billion, 55% of it in 2005, when Hurricanes Katrina and Rita struck. Florida lost $81 billion; its losses are spread across more seasons, though 25% came in 2004.
+      </p>
+      <p>
+        Deaths tell a different story. Arizona leads with 3,033 deaths, due to extreme heat, yet its monetary damage is just $4 billion. As our further analysis shows, high monetary damage often does not indicate a high human cost.
+      </p>
+    </div>
   </div>
 
   <figure class="figure-embed" id="fig-state-damage-map">
@@ -115,69 +109,23 @@
   <p class="section-desc">Whether damage, human harm and aid move together within each dataset, measured with pairwise correlations.</p>
   <div class="todo-box todo-box--done">
     <div class="todo-title">Dataset Correlation Analysis</div>
-    <ul class="todo-details">
-      <li>In continuing our initial analysis, we examined how attributes move together within each dataset using the following methods:
-        <ul>
-          <li>
-            Pairwise correlation checks on each dataset (Table 2.1)
-          </li>
-          <li>
-            PCA on numeric attributes of each dataset, with log scaled high magnitude attributes, as a supporting check (Table 2.2, under &ldquo;Show PCA details&rdquo;)
-          </li>
-        </ul>
-      </li>
-      <li>
-        Findings for EM-DAT, which checked correlation between log scaled damage, log scaled total affected, and year:
-        <ul>
-          <li>
-            Damage weakly moves up over time (r = 0.18).
-          </li>
-          <li>
-            Total affected tells little about total damage; the correlation is negligible (r = &minus;0.04).
-          </li>
-          <li>
-            Total affected does not change over time (r = &minus;0.05).
-          </li>
-          <li>
-            PCA agrees: no one component dominates, and this holds for the observed and imputed sets.
-          </li>
-        </ul>
-      </li>
-      <li>
-        Findings for NOAA, which checked rank (Spearman) correlation between property damage, total deaths, and total injuries at the event level:
-        <ul>
-          <li>
-            Monetary damage barely correlates to deaths (&rho; = 0.02) and injuries (&rho; = 0.07).
-          </li>
-          <li>
-            Deaths and injuries are only weakly related to each other (&rho; = 0.19).
-          </li>
-          <li>
-            It should be noted that many events have $0 monetary damage, which drives correlation down.
-          </li>
-          <li>
-            A correlation check with year and damage was not conducted for NOAA.
-          </li>
-        </ul>
-      </li>
-      <li>
-        Findings for FEMA housing aid, which checked correlation between total registrations, total aid rendered, and FEMA-inspected owner damage, per disaster:
-        <ul>
-          <li>
-            Damage and aid move almost in lockstep (r = 0.94), which is expected since aid is paid based on inspected damage.
-          </li>
-          <li>
-            Registrations track aid and damage strongly by rank (&rho; = 0.90 and 0.85) but less linearly (r = 0.67 and 0.59), as a few extreme disasters break the pattern.
-          </li>
-          <li>
-            Unlike EM-DAT and NOAA, these attributes all measure the same thing: disaster size. PCA agrees, with one component explaining 58% of the variance.
-          </li>
-        </ul>
-      </li>
-      <li>
-        It is worth noting that for both NOAA and EM-DAT, almost no correlation was found between monetary damage and human impact. This reinforces the observation that even a state with a high amount of weather related deaths (like Arizona) do not have high damage totals. Events that cause mortalities do not always accompany a high cost to infrastructure and property.
-      </li>
-    </ul>
+    <div class="todo-details">
+      <p>
+        Continuing our initial analysis, we examined how attributes move together within each dataset. We ran pairwise correlation checks on each dataset (Table 2.1) and, as a supporting check, PCA on each dataset&rsquo;s numeric attributes, with high-magnitude attributes log-scaled (Table 2.2, under &ldquo;Show PCA details&rdquo;).
+      </p>
+      <p>
+        For EM-DAT, we checked correlations between log-scaled damage, log-scaled total affected and year. Damage rises weakly over time (r = 0.18), but total affected tells us little about damage, with a negligible correlation (r = &minus;0.04), and it does not change over time (r = &minus;0.05). PCA agrees: no single component dominates, and this holds for both the observed and imputed records.
+      </p>
+      <p>
+        For NOAA, we checked rank (Spearman) correlations between property damage, total deaths and total injuries at the event level. Monetary damage barely correlates with deaths (&rho; = 0.02) or injuries (&rho; = 0.07), and deaths and injuries are only weakly related to each other (&rho; = 0.19). Note that many events report $0 in damage, which pulls these correlations down. We did not check the correlation between year and damage for NOAA.
+      </p>
+      <p>
+        For FEMA housing aid, we checked correlations between total registrations, total aid and FEMA-inspected owner damage per disaster. Damage and aid move almost in lockstep (r = 0.94), as expected, since aid is paid based on inspected damage. Registrations track aid and damage strongly by rank (&rho; = 0.90 and 0.85) but less linearly (r = 0.67 and 0.59), because a few extreme disasters break the pattern. Unlike in EM-DAT and NOAA, these attributes all measure the same thing: the size of the disaster. PCA agrees, with one component explaining 58% of the variance.
+      </p>
+      <p>
+        For both NOAA and EM-DAT, we found almost no correlation between monetary damage and human impact. This reinforces the observation that a state with many weather-related deaths, such as Arizona, does not necessarily have high damage totals. Events that cause deaths are not always accompanied by a high cost to infrastructure and property.
+      </p>
+    </div>
   </div>
 
   <figure class="figure-table" id="tbl-correlations">
@@ -246,28 +194,14 @@
   <p class="section-desc">Testing whether natural disasters naturally separate into distinct clusters or form one continuum with an extreme tail.</p>
   <div class="todo-box todo-box--done">
     <div class="todo-title">Applying HDBSCAN to EM-DAT</div>
-    <ul class="todo-details">
-      <li>
-        As shown in figure 2.4, we applied a clustering algorithm, HDBSCAN, to EM-DAT:
-        <ul>
-          <li>
-            694 events formed one broad cluster, approximately 81% of the dataset.
-          </li>
-          <li>
-            73 events, about 9%, formed another small cluster, with 78% of its values imputed. This is an imputation artifact.
-          </li>
-          <li>
-            86 events, around 10% of all events, were labeled noise but hold 65% of the total damage. They form the extreme tail described in section 2.1.
-          </li>
-          <li>
-            Clustering does not break down into distinct hazard types (even with Hurricanes dominating outliers/noise),
-          </li>
-        </ul>
-      </li>
-      <li>
-        Hover over each point in the scatterplot to see which event it corresponds to as well as its impact details for the EM-DAT diagram.
-      </li>
-    </ul>
+    <div class="todo-details">
+      <p>
+        As shown in Figure 2.4, we applied a clustering algorithm, HDBSCAN, to EM-DAT. Most events, 694 or about 81% of the dataset, formed one broad cluster. Another 73 events (about 9%) formed a small second cluster in which 78% of the values were imputed, making it an imputation artifact. The remaining 86 events (around 10%) were labeled as noise, yet they hold 65% of the total damage; they form the extreme tail described in section 2.1. The clusters do not break down into distinct hazard types, even though hurricanes dominate the outliers and noise.
+      </p>
+      <p>
+        Hover over a point in the scatterplot to see which event it represents, along with its impact details.
+      </p>
+    </div>
   </div>
 
   <figure class="figure-embed figure-embed--auto" id="fig-clustering">

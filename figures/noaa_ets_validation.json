@@ -1,0 +1,29 @@
+{
+  "source_branch_commit": "b6c351872d841a91314c3bc00d0f98c44bfda228",
+  "input_sha256": {
+    "monthly_episode_counts.csv": "0d5dd5729175cb76259995bb512ec87513f3c315c862af5b19acbd566d40d352",
+    "cv_forecasts.csv": "5a73ef1f9b0bae126c26fd63f6558f16b132dc0ab9324eb8c239d6f395f9a81e",
+    "cv_metrics_by_series.csv": "34e0452ac1e545f6d3461150494e544aacad983dc7035053f31bfd83fa82fdd7",
+    "cv_metrics_summary.csv": "496367bb52d861b452cc0aabd53ab5f990d8de653dd7837ac6275187857127e2",
+    "forecast_2026.csv": "94c75a29cf3cf56a5366e31aad2622af839bc657a12db49ef063068a67cc509d"
+  },
+  "states_plus_dc": 51,
+  "months_per_state": 228,
+  "forecast_series": 12,
+  "held_out_months_per_series": 72,
+  "cv_rows": 864,
+  "forecast_2026_rows": 144,
+  "checks": [
+    "complete monthly grid",
+    "state-to-region mapping",
+    "holdout counts match saved monthly counts",
+    "forecast dates after cutoff",
+    "training-only seasonal baselines reproduced",
+    "MAE/RMSE/MASE recomputed",
+    "level summaries recomputed",
+    "2026 baseline values reproduced",
+    "reconciled national totals match regions"
+  ],
+  "verification_scope": "Saved monthly aggregates and saved forecasts verified; original episode-level input and ETS model fits were not rerun.",
+  "mase_note": "MASE uses each training window seasonal-naive error. Beating the held-out seasonal-naive model is checked by direct held-out MAE comparison."
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Drives the Damage Predictions</title>
+<script>
+  // ?theme=light or ?theme=dark pins the colors (used when embedded in the website).
+  const THEME = new URLSearchParams(location.search).get("theme");
+  if (THEME === "light" || THEME === "dark") document.documentElement.dataset.theme = THEME;
+</script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #ffffff; --surface-2: #f5f5f5; --border: #dddddd; --grid: #e4e3df;
+    --text: #191919; --text-2: #666666; --accent: #257de0;
+    --c-extent: #f2a600; --c-hazard: #eb6834; --c-time: #2a78d6; --c-human: #00b894; --c-other: #a3a29c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface: #191919; --surface-2: #232323; --border: #3a3a3a; --grid: #333333;
+      --text: #efefef; --text-2: #9c9c9c; --accent: #338ced; --c-extent: #c98c00; --c-other: #8a8984;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface: #191919; --surface-2: #232323; --border: #3a3a3a; --grid: #333333;
+    --text: #efefef; --text-2: #9c9c9c; --accent: #338ced; --c-extent: #c98c00; --c-other: #8a8984;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--text);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 24px; }
+  h1 { font-size: 22px; margin: 0 0 4px; font-weight: 650; }
+  .sub { color: var(--text-2); margin: 0 0 16px; max-width: 80ch; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-bottom: 12px; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .seg button { font: inherit; font-size: 14px; color: var(--text); background: var(--surface-2);
+                border: 0; padding: 7px 12px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--border); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  label.chk { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; color: var(--text-2); cursor: pointer; }
+  h2 { font-size: 16px; margin: 6px 0 2px; font-weight: 650; }
+  .lede { color: var(--text-2); font-size: 14px; margin: 0 0 4px; max-width: 85ch; }
+  #plot { width: 100%; }
+  .note { color: var(--text-2); font-size: 13px; margin-top: 8px; max-width: 90ch; }
+  details { margin-top: 10px; font-size: 13px; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+  table { border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 4px 10px; border-bottom: 1px solid var(--grid); text-align: right; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+</style>
+</head>
+<body>
+<main>
+  <h1>NOAA report count, hazard subtype and year drive the damage predictions</h1>
+  <p class="sub">How much worse each model's predictions get when one attribute is shuffled (permutation importance).
+    Longer bars mean the model relies on that attribute more. Hover a bar for details; click a legend entry to hide or show a family.</p>
+
+  <div class="controls">
+    <div class="seg" id="seg" role="group" aria-label="Model">
+      <button type="button" data-k="gb">Gradient boosting</button>
+      <button type="button" data-k="bn">Bayesian network</button>
+      <button type="button" data-k="knn">K-nearest neighbors</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="all"> Show all 19 attributes</label>
+  </div>
+
+  <h2 id="title"></h2>
+  <p class="lede" id="lede"></p>
+  <div id="plot"></div>
+  <p class="note">Bars: mean rise in Brier score across 5 cross-validation folds, with ±1 SD whiskers. Diamonds: the same
+    measure on the 76-event test set, which is noisy. Faded bars helped in fewer than 4 of the 5 folds.
+    502 US events from EM-DAT matched to NOAA; the target is inflation-adjusted damage in 4 order-of-magnitude bins.</p>
+  <details>
+    <summary>Show the numbers as a table</summary>
+    <table id="tbl"><thead><tr><th>Attribute</th><th>Family</th><th>CV mean</th><th>± SD</th><th>Test set</th></tr></thead><tbody></tbody></table>
+  </details>
+</main>
+
+<script>
+const DATA = {"models":{"gb":{"name":"Gradient boosting","lede":"Leans on NOAA event reports first, then people affected, year and hazard subtype. Eight attributes help in all 5 CV folds.","rows":[{"label":"NOAA event reports","family":"Event extent","cv":0.07414,"sd":0.03742,"test":0.03983,"consistent":true,"hover":"<b>NOAA event reports</b> · Event extent<br>CV mean: +0.074 (± 0.037 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.040"},{"label":"People affected (EM-DAT)","family":"Human impact","cv":0.04873,"sd":0.01737,"test":0.01501,"consistent":true,"hover":"<b>People affected (EM-DAT)</b> · Human impact<br>CV mean: +0.049 (± 0.017 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.015"},{"label":"Year","family":"Time","cv":0.04707,"sd":0.0242,"test":0.0649,"consistent":true,"hover":"<b>Year</b> · Time<br>CV mean: +0.047 (± 0.024 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.065"},{"label":"Hazard subtype","family":"Hazard","cv":0.04482,"sd":0.02353,"test":0.02876,"consistent":true,"hover":"<b>Hazard subtype</b> · Hazard<br>CV mean: +0.045 (± 0.024 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.029"},{"label":"Deaths (EM-DAT)","family":"Human impact","cv":0.03582,"sd":0.01913,"test":0.01166,"consistent":true,"hover":"<b>Deaths (EM-DAT)</b> · Human impact<br>CV mean: +0.036 (± 0.019 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.012"},{"label":"Deaths (NOAA)","family":"Human impact","cv":0.02675,"sd":0.01399,"test":-0.02828,"consistent":true,"hover":"<b>Deaths (NOAA)</b> · Human impact<br>CV mean: +0.027 (± 0.014 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): -0.028"},{"label":"Duration (days)","family":"Time","cv":0.01967,"sd":0.01363,"test":-0.01462,"consistent":true,"hover":"<b>Duration (days)</b> · Time<br>CV mean: +0.020 (± 0.014 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): -0.015"},{"label":"Start month","family":"Time","cv":0.01639,"sd":0.00667,"test":0.00799,"consistent":true,"hover":"<b>Start month</b> · Time<br>CV mean: +0.016 (± 0.007 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.008"},{"label":"Injuries (NOAA)","family":"Human impact","cv":0.01114,"sd":0.01067,"test":0.01785,"consistent":true,"hover":"<b>Injuries (NOAA)</b> · Human impact<br>CV mean: +0.011 (± 0.011 SD)<br>Helped in 4 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.018"},{"label":"Max tornado scale (NOAA)","family":"Hazard","cv":0.00271,"sd":0.00544,"test":0.00074,"consistent":false,"hover":"<b>Max tornado scale (NOAA)</b> · Hazard<br>CV mean: +0.003 (± 0.005 SD)<br>Helped in 3 of 5 CV folds<br>Test set (n = 76): +0.001"},{"label":"NOAA episodes","family":"Event extent","cv":0.00077,"sd":0.0072,"test":-0.00944,"consistent":false,"hover":"<b>NOAA episodes</b> · Event extent<br>CV mean: +0.001 (± 0.007 SD)<br>Helped in 3 of 5 CV folds<br>Test set (n = 76): -0.009"},{"label":"States hit (NOAA)","family":"Event extent","cv":0.00067,"sd":0.00085,"test":0.00671,"consistent":false,"hover":"<b>States hit (NOAA)</b> · Event extent<br>CV mean: +0.001 (± 0.001 SD)<br>Helped in 3 of 5 CV folds<br>Test set (n = 76): +0.007"},{"label":"States hit (EM-DAT)","family":"Event extent","cv":0.00062,"sd":0.00571,"test":0.00635,"consistent":false,"hover":"<b>States hit (EM-DAT)</b> · Event extent<br>CV mean: +0.001 (± 0.006 SD)<br>Helped in 1 of 5 CV folds<br>Test set (n = 76): +0.006"},{"label":"US territory","family":"Other","cv":0.0,"sd":0.0,"test":0.0,"consistent":false,"hover":"<b>US territory</b> · Other<br>CV mean: +0.000 (± 0.000 SD)<br>Helped in 0 of 5 CV folds<br>Test set (n = 76): +0.000"},{"label":"Matched to NOAA","family":"Other","cv":0.0,"sd":0.0,"test":0.0,"consistent":false,"hover":"<b>Matched to NOAA</b> · Other<br>CV mean: +0.000 (± 0.000 SD)<br>Helped in 0 of 5 CV folds<br>Test set (n = 76): +0.000"},{"label":"Area (km²)","family":"Hazard","cv":-0.00047,"sd":0.00561,"test":-0.00277,"consistent":false,"hover":"<b>Area (km²)</b> · Hazard<br>CV mean: -0.000 (± 0.006 SD)<br>Helped in 1 of 5 CV folds<br>Test set (n = 76): -0.003"},{"label":"Wind speed (kph)","family":"Hazard","cv":-0.00107,"sd":0.00185,"test":-0.00043,"consistent":false,"hover":"<b>Wind speed (kph)</b> · Hazard<br>CV mean: -0.001 (± 0.002 SD)<br>Helped in 1 of 5 CV folds<br>Test set (n = 76): -0.000"},{"label":"Hazard type","family":"Hazard","cv":-0.00115,"sd":0.00137,"test":0.0,"consistent":false,"hover":"<b>Hazard type</b> · Hazard<br>CV mean: -0.001 (± 0.001 SD)<br>Helped in 1 of 5 CV folds<br>Test set (n = 76): +0.000"},{"label":"Disaster declaration","family":"Other","cv":-0.00138,"sd":0.00368,"test":0.00182,"consistent":false,"hover":"<b>Disaster declaration</b> · Other<br>CV mean: -0.001 (± 0.004 SD)<br>Helped in 1 of 5 CV folds<br>Test set (n = 76): +0.002"}]},"bn":{"name":"Bayesian network","lede":"Keeps only 5 inputs, led by hazard subtype and NOAA event reports. The other attributes score zero because the network never uses them (people affected was picked in 1 fold).","rows":[{"label":"Hazard subtype","family":"Hazard","cv":0.06384,"sd":0.03894,"test":0.02534,"consistent":true,"hover":"<b>Hazard subtype</b> · Hazard<br>CV mean: +0.064 (± 0.039 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.025"},{"label":"NOAA event reports","family":"Event extent","cv":0.05976,"sd":0.03032,"test":0.01004,"consistent":true,"hover":"<b>NOAA event reports</b> · Event extent<br>CV mean: +0.060 (± 0.030 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.010"},{"label":"Year","family":"Time","cv":0.03821,"sd":0.02418,"test":0.05081,"consistent":true,"hover":"<b>Year</b> · Time<br>CV mean: +0.038 (± 0.024 SD)<br>Helped in 4 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.051"},{"label":"Deaths (NOAA)","family":"Human impact","cv":0.02801,"sd":0.01572,"test":-0.01916,"consistent":true,"hover":"<b>Deaths (NOAA)</b> · Human impact<br>CV mean: +0.028 (± 0.016 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): -0.019"},{"label":"Deaths (EM-DAT)","family":"Human impact","cv":0.02554,"sd":0.00966,"test":-0.01954,"consistent":true,"hover":"<b>Deaths (EM-DAT)</b> · Human impact<br>CV mean: +0.026 (± 0.010 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): -0.020"},{"label":"People affected (EM-DAT)","family":"Human impact","cv":0.00343,"sd":0.00767,"test":0.0,"consistent":false,"hover":"<b>People affected (EM-DAT)</b> · Human impact<br>CV mean: +0.003 (± 0.008 SD)<br>Helped in 1 of 5 CV folds<br>Test set (n = 76): +0.000"},{"label":"US territory","family":"Other","cv":0.0,"sd":0.0,"test":0.0,"consistent":false,"hover":"<b>US territory</b> · Other<br>CV mean: +0.000 (± 0.000 SD)<br>Helped in 0 of 5 CV folds<br>Test set (n = 76): +0.000"},{"label":"Start month","family":"Time","cv":0.0,"sd":0.0,"test":0.0,"consistent":false,"hover":"<b>Start month</b> · Time<br>CV mean: +0.000 (± 0.000 SD)<br>Helped in 0 of 5 CV folds<br>Test set (n = 76): +0.000"},{"label":"Duration (days)","family":"Time","cv":0.0,"sd":0.0,"test":0.0,"consistent":false,"hover":"<b>Duration (days)</b> · Time<br>CV mean: +0.000 (± 0.000 SD)<br>Helped in 0 of 5 CV folds<br>Test set (n = 76): +0.000"},{"label":"States hit (EM-DAT)","family":"Event extent","cv":0.0,"sd":0.0,"test":0.0,"consistent":false,"hover":"<b>States hit (EM-DAT)</b> · Event extent<br>CV mean: +0.000 (± 0.000 SD)<br>Helped in 0 of 5 CV folds<br>Test set (n = 76): +0.000"},{"label":"Wind speed (kph)","family":"Hazard","cv":0.0,"sd":0.0,"test":0.0,"consistent":false,"hover":"<b>Wind speed (kph)</b> · Hazard<br>CV mean: +0.000 (± 0.000 SD)<br>Helped in 0 of 5 CV folds<br>Test set (n = 76): +0.000"},{"label":"Disaster declaration","family":"Other","cv":0.0,"sd":0.0,"test":0.0,"consistent":false,"hover":"<b>Disaster declaration</b> · Other<br>CV mean: +0.000 (± 0.000 SD)<br>Helped in 0 of 5 CV folds<br>Test set (n = 76): +0.000"},{"label":"States hit (NOAA)","family":"Event extent","cv":0.0,"sd":0.0,"test":0.0,"consistent":false,"hover":"<b>States hit (NOAA)</b> · Event extent<br>CV mean: +0.000 (± 0.000 SD)<br>Helped in 0 of 5 CV folds<br>Test set (n = 76): +0.000"},{"label":"Area (km²)","family":"Hazard","cv":0.0,"sd":0.0,"test":0.0,"consistent":false,"hover":"<b>Area (km²)</b> · Hazard<br>CV mean: +0.000 (± 0.000 SD)<br>Helped in 0 of 5 CV folds<br>Test set (n = 76): +0.000"},{"label":"NOAA episodes","family":"Event extent","cv":0.0,"sd":0.0,"test":0.0,"consistent":false,"hover":"<b>NOAA episodes</b> · Event extent<br>CV mean: +0.000 (± 0.000 SD)<br>Helped in 0 of 5 CV folds<br>Test set (n = 76): +0.000"},{"label":"Injuries (NOAA)","family":"Human impact","cv":0.0,"sd":0.0,"test":0.0,"consistent":false,"hover":"<b>Injuries (NOAA)</b> · Human impact<br>CV mean: +0.000 (± 0.000 SD)<br>Helped in 0 of 5 CV folds<br>Test set (n = 76): +0.000"},{"label":"Matched to NOAA","family":"Other","cv":0.0,"sd":0.0,"test":0.0,"consistent":false,"hover":"<b>Matched to NOAA</b> · Other<br>CV mean: +0.000 (± 0.000 SD)<br>Helped in 0 of 5 CV folds<br>Test set (n = 76): +0.000"},{"label":"Hazard type","family":"Hazard","cv":0.0,"sd":0.0,"test":0.0,"consistent":false,"hover":"<b>Hazard type</b> · Hazard<br>CV mean: +0.000 (± 0.000 SD)<br>Helped in 0 of 5 CV folds<br>Test set (n = 76): +0.000"},{"label":"Max tornado scale (NOAA)","family":"Hazard","cv":0.0,"sd":0.0,"test":0.0,"consistent":false,"hover":"<b>Max tornado scale (NOAA)</b> · Hazard<br>CV mean: +0.000 (± 0.000 SD)<br>Helped in 0 of 5 CV folds<br>Test set (n = 76): +0.000"}]},"knn":{"name":"K-nearest neighbors","lede":"Importances are small and flat: KNN weighs every input in its distance, so no single attribute stands out. Max tornado scale leads.","rows":[{"label":"Max tornado scale (NOAA)","family":"Hazard","cv":0.02293,"sd":0.01553,"test":0.00011,"consistent":true,"hover":"<b>Max tornado scale (NOAA)</b> · Hazard<br>CV mean: +0.023 (± 0.016 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.000"},{"label":"Start month","family":"Time","cv":0.01314,"sd":0.0065,"test":0.00657,"consistent":true,"hover":"<b>Start month</b> · Time<br>CV mean: +0.013 (± 0.006 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.007"},{"label":"Deaths (NOAA)","family":"Human impact","cv":0.01234,"sd":0.00284,"test":0.00187,"consistent":true,"hover":"<b>Deaths (NOAA)</b> · Human impact<br>CV mean: +0.012 (± 0.003 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.002"},{"label":"Deaths (EM-DAT)","family":"Human impact","cv":0.01223,"sd":0.00613,"test":0.01456,"consistent":true,"hover":"<b>Deaths (EM-DAT)</b> · Human impact<br>CV mean: +0.012 (± 0.006 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.015"},{"label":"People affected (EM-DAT)","family":"Human impact","cv":0.01202,"sd":0.00701,"test":0.03099,"consistent":true,"hover":"<b>People affected (EM-DAT)</b> · Human impact<br>CV mean: +0.012 (± 0.007 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.031"},{"label":"Hazard subtype","family":"Hazard","cv":0.00981,"sd":0.00558,"test":0.01817,"consistent":true,"hover":"<b>Hazard subtype</b> · Hazard<br>CV mean: +0.010 (± 0.006 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.018"},{"label":"Year","family":"Time","cv":0.00951,"sd":0.00675,"test":0.01208,"consistent":true,"hover":"<b>Year</b> · Time<br>CV mean: +0.010 (± 0.007 SD)<br>Helped in 4 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.012"},{"label":"NOAA event reports","family":"Event extent","cv":0.00528,"sd":0.00854,"test":0.01228,"consistent":false,"hover":"<b>NOAA event reports</b> · Event extent<br>CV mean: +0.005 (± 0.009 SD)<br>Helped in 3 of 5 CV folds<br>Test set (n = 76): +0.012"},{"label":"Duration (days)","family":"Time","cv":0.0046,"sd":0.0026,"test":0.00232,"consistent":true,"hover":"<b>Duration (days)</b> · Time<br>CV mean: +0.005 (± 0.003 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.002"},{"label":"Wind speed (kph)","family":"Hazard","cv":0.00426,"sd":0.00189,"test":0.02017,"consistent":true,"hover":"<b>Wind speed (kph)</b> · Hazard<br>CV mean: +0.004 (± 0.002 SD)<br>Helped in 5 of 5 CV folds (consistently helpful)<br>Test set (n = 76): +0.020"},{"label":"Injuries (NOAA)","family":"Human impact","cv":0.00158,"sd":0.00944,"test":0.00718,"consistent":false,"hover":"<b>Injuries (NOAA)</b> · Human impact<br>CV mean: +0.002 (± 0.009 SD)<br>Helped in 3 of 5 CV folds<br>Test set (n = 76): +0.007"},{"label":"Disaster declaration","family":"Other","cv":0.00113,"sd":0.00379,"test":0.00874,"consistent":false,"hover":"<b>Disaster declaration</b> · Other<br>CV mean: +0.001 (± 0.004 SD)<br>Helped in 2 of 5 CV folds<br>Test set (n = 76): +0.009"},{"label":"Matched to NOAA","family":"Other","cv":0.00094,"sd":0.00165,"test":-0.00138,"consistent":true,"hover":"<b>Matched to NOAA</b> · Other<br>CV mean: +0.001 (± 0.002 SD)<br>Helped in 4 of 5 CV folds (consistently helpful)<br>Test set (n = 76): -0.001"},{"label":"NOAA episodes","family":"Event extent","cv":0.00083,"sd":0.00899,"test":0.00619,"consistent":false,"hover":"<b>NOAA episodes</b> · Event extent<br>CV mean: +0.001 (± 0.009 SD)<br>Helped in 2 of 5 CV folds<br>Test set (n = 76): +0.006"},{"label":"States hit (NOAA)","family":"Event extent","cv":0.00071,"sd":0.00647,"test":0.00322,"consistent":false,"hover":"<b>States hit (NOAA)</b> · Event extent<br>CV mean: +0.001 (± 0.006 SD)<br>Helped in 3 of 5 CV folds<br>Test set (n = 76): +0.003"},{"label":"Hazard type","family":"Hazard","cv":1e-05,"sd":0.00778,"test":0.00067,"consistent":false,"hover":"<b>Hazard type</b> · Hazard<br>CV mean: +0.000 (± 0.008 SD)<br>Helped in 3 of 5 CV folds<br>Test set (n = 76): +0.001"},{"label":"US territory","family":"Other","cv":-0.00014,"sd":0.00109,"test":-0.00074,"consistent":false,"hover":"<b>US territory</b> · Other<br>CV mean: -0.000 (± 0.001 SD)<br>Helped in 2 of 5 CV folds<br>Test set (n = 76): -0.001"},{"label":"States hit (EM-DAT)","family":"Event extent","cv":-0.00065,"sd":0.00743,"test":0.00627,"consistent":false,"hover":"<b>States hit (EM-DAT)</b> · Event extent<br>CV mean: -0.001 (± 0.007 SD)<br>Helped in 3 of 5 CV folds<br>Test set (n = 76): +0.006"},{"label":"Area (km²)","family":"Hazard","cv":-0.00144,"sd":0.00339,"test":0.00639,"consistent":false,"hover":"<b>Area (km²)</b> · Hazard<br>CV mean: -0.001 (± 0.003 SD)<br>Helped in 2 of 5 CV folds<br>Test set (n = 76): +0.006"}]}},"families":["Event extent","Hazard","Time","Human impact","Other"],"xrange":[-0.033,0.117]};
+const el = id => document.getElementById(id);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const PARAMS = new URLSearchParams(location.search);
+let key = DATA.models[PARAMS.get("model")] ? PARAMS.get("model") : "gb";
+const FAM_VAR = { "Event extent": "--c-extent", "Hazard": "--c-hazard", "Time": "--c-time",
+                  "Human impact": "--c-human", "Other": "--c-other" };
+const TOP = 10;
+let hidden = {};   // families hidden from the legend, kept across model switches
+
+function render() {
+  const M = DATA.models[key];
+  const C = { text: css("--text"), text2: css("--text-2"), grid: css("--grid"), surface: css("--surface") };
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === key));
+  el("title").textContent = M.name;
+  el("lede").textContent = M.lede;
+  const rows = el("all").checked ? M.rows : M.rows.slice(0, TOP);
+  const order = rows.map(r => r.label).reverse();          // top attribute at the top
+
+  const traces = DATA.families.filter(f => rows.some(r => r.family === f)).map(f => {
+    const g = rows.filter(r => r.family === f);
+    return {
+      type: "bar", orientation: "h", name: f, y: g.map(r => r.label), x: g.map(r => r.cv),
+      text: g.map(r => r.hover), hovertemplate: "%{text}<extra></extra>", textposition: "none",
+      marker: { color: css(FAM_VAR[f]), opacity: g.map(r => r.consistent ? 1 : 0.38), cornerradius: 4 },
+      error_x: { type: "data", array: g.map(r => r.sd), color: C.text2, thickness: 1.2, width: 3 },
+      visible: hidden[f] ? "legendonly" : true,
+    };
+  });
+  traces.push({
+    type: "scatter", mode: "markers", name: "Test set (n = 76)", y: rows.map(r => r.label), x: rows.map(r => r.test),
+    text: rows.map(r => r.hover), hovertemplate: "%{text}<extra></extra>",
+    marker: { symbol: "diamond", size: 10, color: C.surface, line: { color: C.text, width: 1.6 } },
+    visible: hidden["Test set (n = 76)"] ? "legendonly" : true,
+  });
+
+  const h = 110 + rows.length * 34;
+  el("plot").style.height = h + "px";
+  const layout = {
+    height: h, margin: { l: 190, r: 20, t: 10, b: 50 }, barmode: "overlay", bargap: 0.35,
+    paper_bgcolor: C.surface, plot_bgcolor: C.surface,
+    font: { family: "system-ui, -apple-system, Segoe UI, sans-serif", color: C.text2, size: 13 },
+    xaxis: { title: { text: "Rise in Brier score when shuffled (higher = more important)" },
+             range: DATA.xrange, gridcolor: C.grid, zeroline: true, zerolinecolor: C.text2, zerolinewidth: 1,
+             tickformat: ".2f" },
+    yaxis: { type: "category", categoryorder: "array", categoryarray: order,
+             tickfont: { color: C.text, size: 13 }, automargin: true },
+    legend: { orientation: "h", x: 0, y: 1.0, yanchor: "bottom", font: { size: 13, color: C.text },
+              traceorder: "normal" },
+    hovermode: "closest",
+    hoverlabel: { bgcolor: C.surface, bordercolor: C.grid, font: { color: C.text, size: 13 }, align: "left" },
+  };
+  Plotly.react("plot", traces, layout, { responsive: true, displaylogo: false,
+    modeBarButtonsToRemove: ["select2d", "lasso2d", "autoScale2d", "toImage", "zoom2d", "pan2d"] });
+
+  el("tbl").querySelector("tbody").innerHTML = M.rows.map(r =>
+    `<tr><td>${r.label}</td><td>${r.family}</td><td>${r.cv.toFixed(3)}</td><td>${r.sd.toFixed(3)}</td><td>${r.test.toFixed(3)}</td></tr>`).join("");
+}
+
+document.querySelectorAll(".seg button").forEach(b =>
+  b.addEventListener("click", () => { key = b.dataset.k; render(); }));
+el("all").addEventListener("change", render);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+render();
+el("plot").on("plotly_restyle", () => {   // remember legend clicks across model switches
+  el("plot").data.forEach(t => { hidden[t.name] = t.visible === "legendonly"; });
+});
+
+// When embedded in a same-origin page (the website), size the iframe to fit the content.
+try {
+  const frame = window.frameElement;
+  if (frame) {
+    const fit = () => { frame.style.height = Math.ceil(document.querySelector("main").offsetHeight) + 2 + "px"; };
+    new ResizeObserver(fit).observe(document.querySelector("main"));
+    fit();
+  }
+} catch (e) { /* cross-origin embed: keep the parent's fixed height */ }
+</script>
+</body>
+</html>

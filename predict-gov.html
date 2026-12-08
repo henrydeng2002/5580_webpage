@@ -3,65 +3,692 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>5. Predict: Gov Response | Predicting the Outcome of Natural Disasters</title>
+
   <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* Section spacing */
+    #todo-5-1 h3,
+    #todo-5-2 h3,
+    #fema-feature-importance h3,
+    #todo-5-3 h3 {
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+
+    #todo-5-1 ul,
+    #todo-5-2 ul,
+    #fema-feature-importance ul,
+    #todo-5-1 ol,
+    #todo-5-3 ul {
+      padding-left: 22px;
+      margin-top: 12px;
+    }
+
+    #todo-5-1 li,
+    #todo-5-2 li,
+    #fema-feature-importance li,
+    #todo-5-3 li {
+      margin-bottom: 8px;
+    }
+
+    /* Model performance table */
+    #todo-5-2 .data-table,
+    #fema-feature-importance .data-table,
+    #todo-5-1 .data-table {
+      width: 100%;
+      margin-top: 16px;
+      margin-bottom: 16px;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 1px solid #dce3e9;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    #todo-5-2 .data-table th,
+    #fema-feature-importance .data-table th,
+    #todo-5-1 .data-table th {
+      background: #0b2545;
+      color: white;
+      text-align: left;
+      padding: 14px;
+    }
+
+    #todo-5-2 .data-table td,
+    #fema-feature-importance .data-table td,
+    #todo-5-1 .data-table td {
+      padding: 14px;
+      border-bottom: 1px solid #dce3e9;
+    }
+
+    #todo-5-2 .data-table tbody tr:nth-child(even),
+    #fema-feature-importance .data-table tbody tr:nth-child(even),
+    #todo-5-1 .data-table tbody tr:nth-child(even) {
+      background: #f5f7fa;
+    }
+
+    #todo-5-2 .data-table .best-model,
+    #fema-feature-importance .data-table .best-model,
+    #todo-5-1 .data-table .best-model {
+      background: #e6eff7;
+      color: #0b2545;
+      font-weight: 700;
+    }
+
+    /* Equal-sized figures */
+    .gov-figure-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+
+    .gov-figure-grid .figure-static {
+      margin: 0;
+    }
+
+    .gov-figure-grid .figure-static img {
+      display: block;
+      width: 100%;
+      height: 420px;
+      object-fit: contain;
+      box-sizing: border-box;
+      background: white;
+      border: 1px solid #dce3e9;
+      border-radius: 6px;
+    }
+
+    .gov-figure-grid figcaption {
+      min-height: 65px;
+      margin-top: 10px;
+    }
+
+    .gov-figure-grid p {
+      margin-top: 12px;
+    }
+
+    .gov-implications {
+      margin-top: 24px;
+    }
+
+    /* Geographic fairness visualization */
+    .fairness-chart {
+      padding: 20px;
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+
+    .fairness-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .state-color {
+      background-color: #143b65;
+    }
+
+    .territory-color {
+      background-color: #79b5d1;
+    }
+
+    .fairness-metric {
+      margin-bottom: 28px;
+    }
+
+    .fairness-metric-title {
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .fairness-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .fairness-bar-track {
+      flex: 1;
+      height: 22px;
+      background: #edf1f4;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .fairness-bar {
+      height: 100%;
+      border-radius: 4px;
+    }
+
+    .fairness-bar-value {
+      min-width: 52px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    #todo-5-3 .ethics-box {
+      margin-top: 24px;
+    }
+
+    .gov-caption {
+      font-size: 14px;
+      color: #344054;
+      margin-top: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .gov-figure-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gov-figure-grid .figure-static img {
+        height: auto;
+        max-height: 420px;
+      }
+
+      .gov-figure-grid figcaption {
+        min-height: 0;
+      }
+
+      .gov-table-wrapper {
+        overflow-x: auto;
+      }
+
+      .fairness-chart {
+        padding: 8px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
   <header class="site-header" id="site-header"></header>
 
   <main class="main-container">
+
+    <!-- PAGE INTRODUCTION -->
+
     <section class="page-hero">
-      <div class="page-kicker">Section 05 &bull; Predictive Modeling &amp; Algorithmic Equity</div>
-      <h1 class="page-title">Predictive Analysis on Government Response</h1>
-      <p class="page-subtitle">Predicting FEMA disaster aid decisions and auditing geographic fairness across US states and territories.</p>
+      <div class="page-kicker">
+        Section 05 &bull; Predictive Modeling &amp; Algorithmic Equity
+      </div>
+
+      <h1 class="page-title">
+        Predictive Analysis on Government Response
+      </h1>
+
+      <p class="page-subtitle">
+        Predicting FEMA disaster aid decisions and auditing geographic
+        fairness across US states and territories.
+      </p>
     </section>
 
-    
-<div class="grid-2">
-  <section class="section-card" id="todo-5-1">
-    <h2>5.1 Modeling FEMA Household Aid &amp; Approval Tiers</h2>
-    <p class="section-desc">Evaluating Decision Tree, SVM, and Random Forest classifiers on federal aid activation and owner vs. renter approval rates.</p>
-    <div class="todo-box">
-      <span class="todo-badge">TODO-5.1 &bull; FEMA MODEL COMPARISON TABLE</span>
-      <div class="todo-title">Insert Accuracy &amp; Macro-F1 Matrix</div>
-      <ul class="todo-details">
-        <li>TODO: Present Household Aid (RF: 0.86/0.83 vs. Baseline: 0.69/0.41), Owner Approval (RF: 0.82/0.82), and Renter Approval (RF: 0.75/0.75).</li>
-      </ul>
-    </div>
-  </section>
 
-  <section class="section-card" id="todo-5-2">
-    <h2>5.2 Task A ROC Curves (Test Set)</h2>
-    <p class="section-desc">Evaluating discrimination power in predicting whether a disaster triggers federal household assistance.</p>
-    <div class="todo-box">
-      <span class="todo-badge">TODO-5.2 &bull; ROC CURVE VISUALIZATION</span>
-      <div class="todo-title">Insert ROC Plot (Random Forest AUC = 0.92, SVM = 0.91, DT = 0.87)</div>
-      <ul class="todo-details">
-        <li>TODO: Embed ROC chart and interpret strong classification performance on binary federal aid triggers.</li>
-      </ul>
-    </div>
-  </section>
-</div>
+    <!-- SECTION 5.1: MODEL PERFORMANCE -->
 
-<section class="section-card" id="todo-5-3">
-  <h2>5.3 Ethical Considerations: Algorithmic Fairness Across US States &amp; Territories</h2>
-  <p class="section-desc">Auditing Random Forest predictions across 1,717 disasters to test geographic equity between US states and territories.</p>
-  <div class="ethics-box">
-    <span class="ethics-badge">ETHICS-3 &bull; ALGORITHMIC FAIRNESS AUDIT (p% RULE)</span>
-    <div class="todo-title">Insert State vs. Territory Disparity Analysis &amp; Ethical Reflection</div>
-    <ul class="todo-details">
-      <li>TODO: Present fairness audit metrics: p% score of 75.5% (below the 80% threshold); predicted aid for 35.1% of territory disasters vs. 26.5% of state disasters; caught 84% vs. 72% of actual aid cases.</li>
-      <li>TODO: Discuss sample-size limitations (n = 74 territory disasters), historical vulnerability in territories, and ethical safeguards required before deploying predictive models in public aid allocation.</li>
-    </ul>
+    <section class="section-card" id="todo-5-1">
+
+      <h2>5.1 Modeling FEMA Household Aid &amp; Approval Tiers</h2>
+
+      <p class="section-desc">
+        Evaluating Decision Tree, Support Vector Machine (SVM),
+        and Random Forest classifiers across three FEMA prediction tasks.
+      </p>
+
+      <ol>
+        <li>
+          <strong>Task A: Household Aid Activation</strong><br />
+          Predict whether federal household assistance is activated
+          following a disaster.
+        </li>
+
+        <li>
+          <strong>Task B1: Homeowner Approval</strong><br />
+          Classify disasters into high and low homeowner assistance
+          approval categories.
+        </li>
+
+        <li>
+          <strong>Task B2: Renter Approval</strong><br />
+          Classify disasters into high and low renter assistance
+          approval categories.
+        </li>
+      </ol>
+
+      <h3>Modeling Setup &amp; Evaluation</h3>
+      <ul>
+        <li><strong>Dataset:</strong> 1,717 of the 1,855 FEMA disasters were included, following the availability of housing assistance records from November 2002.</li>
+        <li><strong>Input attributes:</strong> Hazard type, location, timing, duration and geographical extent, alongside registration and damage measures where applicable.</li>
+        <li><strong>Evaluation:</strong> Grid search with five-fold stratified cross-validation, optimizing Macro-F1, followed by evaluation on a held-out 20% test set.</li>
+        <li><strong>Baseline:</strong> Majority-class prediction. Macro-F1 complements accuracy by weighting both classes equally.</li>
+      </ul>
+      <h3>Model Performance</h3>
+
+      <div class="gov-table-wrapper">
+
+        <table class="data-table">
+
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Household Aid Accuracy</th>
+              <th>Owner Approval Accuracy</th>
+              <th>Renter Approval Accuracy</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Majority Baseline</td>
+              <td>0.69</td>
+              <td>&mdash;</td>
+              <td>&mdash;</td>
+            </tr>
+
+            <tr>
+              <td>Decision Tree</td>
+              <td>0.82</td>
+              <td>0.75</td>
+              <td>0.68</td>
+            </tr>
+
+            <tr>
+              <td>SVM</td>
+              <td>0.85</td>
+              <td>0.77</td>
+              <td>0.72</td>
+            </tr>
+
+            <tr class="best-model">
+              <td>Random Forest</td>
+              <td>0.86</td>
+              <td>0.82</td>
+              <td>0.75</td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <p class="gov-caption">
+        <strong>Table 5.1.</strong>
+        Test-set classification accuracy across the three FEMA
+        prediction tasks.
+      </p>
+
+      <h3>Key Findings</h3>
+
+      <ul>
+        <li>
+          Random Forest achieved the highest classification accuracy
+          across all three prediction tasks.
+        </li>
+
+        <li>
+          For household aid activation, Random Forest improved
+          classification accuracy by 17 percentage points relative
+          to the majority baseline (86% vs. 69%).
+        </li>
+
+        <li>
+          Random Forest achieved Macro-F1 scores of 0.83, 0.82,
+          and 0.75 for household aid, homeowner approval, and
+          renter approval, respectively.
+        </li>
+
+        <li>
+          Renter approval was consistently more difficult to predict
+          than homeowner approval, suggesting that the available
+          variables may capture homeowner approval outcomes more
+          effectively.
+        </li>
+      </ul>
+
+    </section>
+
+
+    <!-- SECTION 5.2: ROC AND CONFUSION MATRIX -->
+
+   <section class="section-card" id="todo-5-2">
+  <h2>5.2 Model Performance &amp; Classification Reliability</h2>
+
+  <p class="section-desc">
+    Examining predictive performance beyond overall classification accuracy.
+  </p>
+
+  <div class="grid-2" style="align-items: start; gap: 24px;">
+
+    <!-- Figure 5.1: ROC Curve -->
+    <div>
+      <figure class="figure-static" style="margin: 0;">
+        <img
+          src="figures/roc_task_a.png"
+          alt="ROC curves comparing Decision Tree, Random Forest and SVM."
+          style="width: 100%; height: 420px; object-fit: contain; background: white;"
+          loading="lazy"
+        />
+
+        <figcaption>
+          <strong>Figure 5.1.</strong> ROC curves for household aid
+          activation on the test set.
+        </figcaption>
+      </figure>
+
+      <p style="margin-top: 8px;">
+        Random Forest achieved the highest AUC (0.92), followed
+        closely by SVM (0.91) and Decision Tree (0.87). All three
+        models demonstrate strong discrimination between disasters
+        with and without household aid activation.
+      </p>
+    </div>
+
+    <!-- Figure 5.2: Confusion Matrix -->
+    <div>
+      <figure class="figure-static" style="margin: 0;">
+        <img
+          src="figures/fema_rf_confusion.png"
+          alt="Random Forest confusion matrix for household aid activation."
+          style="width: 100%; height: 420px; object-fit: contain; background: white;"
+          loading="lazy"
+        />
+
+        <figcaption>
+          <strong>Figure 5.2.</strong> Row-normalized confusion matrix
+          for Random Forest household aid activation predictions.
+        </figcaption>
+      </figure>
+
+      <p style="margin-top: 8px;">
+        Despite achieving 86% overall accuracy, Random Forest
+        failed to identify 30% of disasters for which household
+        aid was activated, while correctly identifying 93% of
+        disasters without aid activation.
+      </p>
+    </div>
+
   </div>
+
+  <h3>Precision and Recall Across Models</h3>
+  <div class="gov-table-wrapper">
+    <table class="data-table">
+      <thead><tr><th>Model</th><th>Precision</th><th>Recall</th><th>Missed Aid Cases</th></tr></thead>
+      <tbody>
+        <tr><td>Decision Tree</td><td>69%</td><td><strong>79%</strong></td><td>21%</td></tr>
+        <tr><td>SVM</td><td>76%</td><td>76%</td><td>24%</td></tr>
+        <tr><td>Random Forest</td><td><strong>82%</strong></td><td>70%</td><td>30%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="gov-caption"><strong>Table 5.2.</strong> Positive-class precision and recall for household aid activation.</p>
+  <p>Decision Tree identifies 9 percentage points more actual aid cases than Random Forest, despite lower overall accuracy. SVM provides a more balanced precision-recall trade-off. The preferred model therefore depends on the cost of missed cases relative to false alarms.</p>
+  <p style="margin-top: 20px;">
+    <strong>Implications:</strong> Despite strong overall predictive
+    performance, Random Forest is considerably better at identifying
+    disasters without household aid activation than those with aid
+    activation. In the context of disaster response, false negatives
+    may have greater societal consequences than false positives.
+    This highlights the importance of considering classification
+    thresholds and recall, rather than optimizing solely for
+    overall accuracy.
+  </p>
+
 </section>
 
 
-    <nav class="page-pagination" id="page-pagination" aria-label="Section Pagination"></nav>
+    <section class="section-card" id="fema-feature-importance">
+      <h2>5.3 Feature Importance Across FEMA Prediction Tasks</h2>
+      <p class="section-desc">Examining which recorded attributes contribute to Random Forest predictions.</p>
+      <div class="gov-table-wrapper">
+        <table class="data-table">
+          <thead><tr><th>Prediction Task</th><th>Influential Attributes</th></tr></thead>
+          <tbody>
+            <tr><td>Household Aid Activation</td><td>Days from incident to declaration, declaration type, year, duration and number of counties</td></tr>
+            <tr><td>Homeowner Approval</td><td>Share of registrations inspected, damage per registration and homes with damage exceeding $30,000</td></tr>
+            <tr><td>Renter Approval</td><td>Greater importance of year and less reliance on recorded damage measures</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="gov-caption"><strong>Table 5.3.</strong> Qualitative summary of influential attributes across the three tasks.</p>
+      <ul>
+        <li><strong>Household aid:</strong> Declaration timing and declaration type carry substantial predictive signal, suggesting that administrative characteristics matter alongside hazard characteristics.</li>
+        <li><strong>Owner vs. renter approval:</strong> Recorded property damage and inspections are more informative for homeowners. The lower renter accuracy suggests that the available features may capture renter circumstances less effectively.</li>
+        <li><strong>Temporal effects:</strong> The importance of year may reflect changes in policies, reporting or disaster composition. Feature importance does not establish causality.</li>
+      </ul>
+      <p><strong>Prediction timing:</strong> Declaration and inspection information may only become available during or after the aid decision process. These results should not be interpreted as evidence of prospective forecasting performance without checking feature availability at the intended prediction time.</p>
+    </section>
+
+    <!-- SECTION 5.4: ALGORITHMIC FAIRNESS -->
+
+    <section class="section-card" id="todo-5-3">
+
+      <h2>5.4 Ethical Considerations: Algorithmic Fairness</h2>
+
+      <p class="section-desc">
+        Evaluating geographic disparities in Random Forest predictions
+        across 1,717 disasters in US states and territories.
+      </p>
+
+      <p>
+        Using cross-validated predictions across all 1,717 disasters, we compared predicted
+        household aid activation rates and true positive rates
+        across the two geographical groups. We additionally
+        applied the p% rule, dividing the lower predicted positive
+        outcome rate by the higher rate.
+      </p>
+
+
+      <!-- GEOGRAPHIC FAIRNESS CHART -->
+
+      <figure class="figure-static" id="fig-geographic-fairness">
+
+        <div class="fairness-chart"
+             role="img"
+             aria-label="Predicted household aid activation rates:
+             26.5% for US states and 35.1% for US territories.
+             True positive rates: 72% for states and 84% for territories.">
+
+          <div class="fairness-legend">
+
+            <div class="legend-item">
+              <span class="legend-dot state-color"></span>
+              US States
+            </div>
+
+            <div class="legend-item">
+              <span class="legend-dot territory-color"></span>
+              US Territories
+            </div>
+
+          </div>
+
+
+          <!-- PREDICTED AID ACTIVATION RATE -->
+
+          <div class="fairness-metric">
+
+            <div class="fairness-metric-title">
+              Predicted Aid Activation Rate
+            </div>
+
+            <div class="fairness-bar-row">
+
+              <div class="fairness-bar-track">
+                <div class="fairness-bar state-color"
+                     style="width: 26.5%;">
+                </div>
+              </div>
+
+              <span class="fairness-bar-value">26.5%</span>
+
+            </div>
+
+            <div class="fairness-bar-row">
+
+              <div class="fairness-bar-track">
+                <div class="fairness-bar territory-color"
+                     style="width: 35.1%;">
+                </div>
+              </div>
+
+              <span class="fairness-bar-value">35.1%</span>
+
+            </div>
+
+          </div>
+
+
+          <!-- TRUE POSITIVE RATE -->
+
+          <div class="fairness-metric">
+
+            <div class="fairness-metric-title">
+              True Positive Rate
+            </div>
+
+            <div class="fairness-bar-row">
+
+              <div class="fairness-bar-track">
+                <div class="fairness-bar state-color"
+                     style="width: 72%;">
+                </div>
+              </div>
+
+              <span class="fairness-bar-value">72%</span>
+
+            </div>
+
+            <div class="fairness-bar-row">
+
+              <div class="fairness-bar-track">
+                <div class="fairness-bar territory-color"
+                     style="width: 84%;">
+                </div>
+              </div>
+
+              <span class="fairness-bar-value">84%</span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <figcaption>
+          <strong>Figure 5.3.</strong>
+          Comparison of predicted household aid activation rates
+          and true positive rates across US states and territories.
+        </figcaption>
+
+      </figure>
+
+
+      <!-- INTERPRETATION -->
+
+      <h3>Interpretation of Fairness Results</h3>
+
+      <p>
+        The disparate impact ratio
+        (26.5% / 35.1% = 75.5%) falls below the conventional
+        80% benchmark. However, the direction of this disparity
+        is important: the model predicts aid activation more
+        frequently for territories and correctly identifies a
+        larger proportion of their actual aid activation cases. The predicted activation gap is 8.6 percentage points, while the true positive rate gap is 12 percentage points.
+      </p>
+
+      <p>
+        These differences may reflect underlying variation in
+        disaster severity, socioeconomic vulnerability, and
+        historical aid activation rates rather than algorithmic
+        bias alone. Consequently, the observed disparity warrants
+        further investigation but does not independently establish
+        discriminatory treatment.
+      </p>
+
+
+      <!-- ETHICAL IMPLICATIONS -->
+
+      <div class="ethics-box">
+
+        <span class="ethics-badge">
+          ETHICS-3 &bull; ALGORITHMIC FAIRNESS
+        </span>
+
+        <div class="todo-title">
+          Ethical Implications &amp; Limitations
+        </div>
+
+        <ul>
+
+          <li>
+            <strong>Sample Size:</strong>
+            Only 74 of the 1,717 disasters occurred in US
+            territories, limiting the reliability of geographic
+            comparisons.
+          </li>
+
+          <li>
+            <strong>Historical Bias:</strong>
+            The models predict historical FEMA decisions rather
+            than independently determining the need for assistance,
+            potentially reproducing existing inequalities.
+          </li>
+
+          <li>
+            <strong>Geographic Context:</strong>
+            Differences in disaster severity, infrastructure,
+            and socioeconomic vulnerability may influence
+            observed aid activation rates.
+          </li>
+
+          <li>
+            <strong>Responsible Deployment:</strong>
+            Additional subgroup validation, fairness monitoring,
+            and human oversight are necessary before using
+            predictive models to inform public aid allocation.
+          </li>
+
+        </ul>
+
+      </div>
+
+    </section>
+
+
+    <!-- PAGE NAVIGATION -->
+
+    <nav class="page-pagination"
+         id="page-pagination"
+         aria-label="Section Pagination">
+    </nav>
+
   </main>
 
   <footer class="site-footer" id="site-footer"></footer>
 
   <script src="app.js"></script>
+
 </body>
 </html>

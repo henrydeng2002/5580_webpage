@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Removing the NOAA Counts Barely Changes the Models</title>
+<script>
+  // ?theme=light or ?theme=dark pins the colors (used when embedded in the website).
+  const THEME = new URLSearchParams(location.search).get("theme");
+  if (THEME === "light" || THEME === "dark") document.documentElement.dataset.theme = THEME;
+</script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #ffffff; --surface-2: #f5f5f5; --border: #dddddd; --grid: #e4e3df;
+    --text: #191919; --text-2: #666666; --accent: #257de0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --surface: #191919; --surface-2: #232323; --border: #3a3a3a; --grid: #333333;
+      --text: #efefef; --text-2: #9c9c9c; --accent: #338ced;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --surface: #191919; --surface-2: #232323; --border: #3a3a3a; --grid: #333333;
+    --text: #efefef; --text-2: #9c9c9c; --accent: #338ced;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--text);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 20px; }
+  h1 { font-size: 22px; margin: 0 0 4px; font-weight: 650; }
+  .sub { color: var(--text-2); margin: 0 0 16px; max-width: 80ch; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-bottom: 8px; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .seg button { font: inherit; font-size: 14px; color: var(--text); background: var(--surface-2);
+                border: 0; padding: 7px 12px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--border); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  #plot { width: 100%; height: 300px; }
+  .note { color: var(--text-2); font-size: 13px; margin-top: 8px; max-width: 90ch; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Removing the NOAA counts barely changes the models</h1>
+  <p class="sub">Each model was retrained without NOAA event reports and episodes, the top attributes in Figure 4.2,
+    and scored on the same 50 cross-validation folds. If the models depended on report counts, their scores would
+    worsen sharply. Hover a row for details; switch to Brier score for the p-values.</p>
+
+  <div class="controls">
+    <div class="seg" id="seg" role="group" aria-label="Score">
+      <button type="button" data-m="f1">Macro-F1 (higher is better)</button>
+      <button type="button" data-m="brier">Brier score (lower is better)</button>
+    </div>
+  </div>
+  <div id="plot"></div>
+  <p class="note">Mean over 50 folds (5-fold &times; 10 repeats) of the 426 development events, with hyperparameters
+    re-tuned for each version. The significance test (corrected resampled t-test) was run on the Brier score; no change
+    is significant (p = 0.10 to 0.99). Macro-F1 changes are descriptive.</p>
+</main>
+
+<script>
+const DATA = {"rows":[{"name":"Gradient boosting","f1":[0.5978,0.5769],"brier":[0.484,0.5006],"p":0.1,"hover":"<b>Gradient boosting</b><br>Macro-F1: 0.598 → 0.577 (-0.021)<br>Brier score: 0.484 → 0.501 (+0.017; lower is better)<br>Brier worse without the counts in 40 of 50 folds<br>Corrected p (Brier) = 0.10"},{"name":"Bayesian network","f1":[0.5773,0.5225],"brier":[0.5274,0.5442],"p":0.34,"hover":"<b>Bayesian network</b><br>Macro-F1: 0.577 → 0.522 (-0.055)<br>Brier score: 0.527 → 0.544 (+0.017; lower is better)<br>Brier worse without the counts in 39 of 50 folds<br>Corrected p (Brier) = 0.34"},{"name":"K-nearest neighbors","f1":[0.3961,0.4834],"brier":[0.542,0.5421],"p":0.99,"hover":"<b>K-nearest neighbors</b><br>Macro-F1: 0.396 → 0.483 (+0.087)<br>Brier score: 0.542 → 0.542 (+0.000; lower is better)<br>Brier worse without the counts in 24 of 50 folds<br>Corrected p (Brier) = 0.99"}]};
+const el = id => document.getElementById(id);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let metric = new URLSearchParams(location.search).get("metric") === "brier" ? "brier" : "f1";
+
+function render() {
+  const C = { text: css("--text"), text2: css("--text-2"), grid: css("--grid"), surface: css("--surface") };
+  document.querySelectorAll("#seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === metric));
+  const A = DATA.rows, y = A.map(r => r.name), v = A.map(r => r[metric]);
+  const lines = A.map((r, i) => ({ type: "scatter", mode: "lines", x: v[i], y: [r.name, r.name],
+    line: { color: C.text2, width: 2 }, hoverinfo: "skip", showlegend: false }));
+  const dots = [
+    { name: "All 19 attributes", i: 0, marker: { symbol: "circle-open", size: 13, color: C.text2, line: { width: 2.2 } } },
+    { name: "Without NOAA counts", i: 1, marker: { symbol: "circle", size: 13, color: C.text, line: { color: C.surface, width: 2 } } },
+  ].map(d => ({ type: "scatter", mode: "markers", name: d.name, x: v.map(p => p[d.i]), y,
+    text: A.map(r => r.hover), hovertemplate: "%{text}<extra></extra>", marker: d.marker }));
+  const all = v.flat(), lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo) * 0.35;
+  const notes = A.map((r, i) => {
+    const d = v[i][1] - v[i][0];
+    return { x: Math.max(...v[i]), y: r.name, xanchor: "left", xshift: 14, showarrow: false,
+             text: `${d >= 0 ? "+" : "−"}${Math.abs(d).toFixed(3)}` + (metric === "brier" ? `  ·  p = ${r.p.toFixed(2)}` : ""),
+             font: { size: 13, color: C.text } };
+  });
+  Plotly.react("plot", [...lines, ...dots], {
+    height: 300, margin: { l: 160, r: 20, t: 10, b: 50 }, paper_bgcolor: C.surface, plot_bgcolor: C.surface,
+    font: { family: "system-ui, -apple-system, Segoe UI, sans-serif", color: C.text2, size: 13 },
+    xaxis: { title: { text: metric === "f1" ? "CV macro-F1 (higher is better)" : "CV Brier score (lower is better)" },
+             range: [lo - pad * 0.4, hi + pad], gridcolor: C.grid, zeroline: false, tickformat: ".2f" },
+    yaxis: { type: "category", categoryorder: "array", categoryarray: [...y].reverse(),
+             tickfont: { color: C.text, size: 13 }, automargin: true },
+    legend: { orientation: "h", x: 0, y: 1.0, yanchor: "bottom", font: { size: 13, color: C.text } },
+    annotations: notes, hovermode: "closest",
+    hoverlabel: { bgcolor: C.surface, bordercolor: C.grid, font: { color: C.text, size: 13 }, align: "left" },
+  }, { responsive: true, displaylogo: false, displayModeBar: false });
+}
+
+document.querySelectorAll("#seg button").forEach(b =>
+  b.addEventListener("click", () => { metric = b.dataset.m; render(); }));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+render();
+
+// When embedded in a same-origin page (the website), size the iframe to fit the content.
+// The page may load inside a closed <details>, so redraw once it gets a width.
+try {
+  const frame = window.frameElement;
+  if (frame) {
+    const fit = () => { frame.style.height = Math.ceil(document.querySelector("main").offsetHeight) + 2 + "px"; };
+    new ResizeObserver(fit).observe(document.querySelector("main"));
+    new ResizeObserver(() => Plotly.Plots.resize("plot")).observe(document.body);
+    fit();
+  }
+} catch (e) { /* cross-origin embed: keep the parent's fixed height */ }
+</script>
+</body>
+</html>

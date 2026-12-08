@@ -24,18 +24,6 @@
 <p id="darshini-h1-result" style="padding:16px;border-left:4px solid #16749b;background:#eef5f9;color:#163747;font-size:16px;line-height:1.6"><strong>Hypothesis 1 was partially supported:</strong> reported damage was higher in the later period for storms and wildfires, while flood damage and all three comparisons of people affected were inconclusive.</p>
 <!-- END darshini-h1-result -->
 
-    <figure class="figure-static" id="fig-damage-over-time">
-      <a href="figures/damage_over_time_ttest.png" target="_blank" rel="noopener">
-        <img src="figures/damage_over_time_ttest.png"
-             alt="Forest plot of the difference in mean log damage, 2016–2023 minus 2008–2015, with 95% confidence intervals for three hazards. Storm: about 1.8 times higher, Holm p = 0.037, significant (n = 101 vs 127). Flood: about 2.2 times higher but not significant, Holm p = 0.856 (n = 18 vs 27). Wildfire: about 6.2 times higher, Holm p = 0.037, significant (n = 18 vs 21)."
-             loading="lazy" />
-      </a>
-      <figcaption>
-        <strong>Figure 3.1.</strong> Change in typical inflation-adjusted damage per EM-DAT event (US/USVI) between 2008–2015 and 2016–2023. Two-sided Welch t-tests on log(1 + damage), Holm-adjusted across all six comparisons (damage and people affected, three hazards); filled points are significant at 0.05.
-        <a href="figures/damage_over_time_ttest.png" target="_blank" rel="noopener">Open full size&nbsp;&rarr;</a>
-      </figcaption>
-    </figure>
-
 <!-- BEGIN darshini-h1-visualization -->
 <style>#todo-3-1{grid-column:1 / -1}</style>
     <figure id="darshini-h1-visualization" style="margin:24px 0 0">
@@ -43,7 +31,8 @@
         style="width:100%;height:1050px;border:1px solid #dce4e9;border-radius:10px;display:block"
         onload="this.style.height=(Math.ceil(this.contentDocument.querySelector('main').getBoundingClientRect().height)+4)+'px'"></iframe>
       <figcaption style="font-size:14px;margin-top:10px">
-        <a href="figures/darshini_h1_periods.html" target="_blank" rel="noopener">Open interactive chart full screen</a>
+        <strong>Figure 3.1.</strong> Reported impact per EM-DAT event (US/USVI), 2008&ndash;2015 vs. 2016&ndash;2023. Choose an outcome and hazard; each dot is one event and the boxes show the middle 50% and median. Two-sided Welch t-tests on log(1 + impact), Holm-adjusted across all six comparisons.
+        <a href="figures/darshini_h1_periods.html" target="_blank" rel="noopener">Open interactive chart full screen&nbsp;&rarr;</a>
       </figcaption>
     </figure>
     <script>
@@ -63,12 +52,22 @@
   <section class="section-card" id="todo-3-2">
     <h2>3.2 Hypothesis 2: The Crop Damage Multiplier</h2>
     <p class="section-desc">Testing whether disasters reporting agricultural crop losses inflict substantially higher total monetary damage.</p>
-    <div class="todo-box">
-      <span class="todo-badge">TODO-3.2 &bull; H2 BOXPLOT &amp; CONTROLLED EFFECT</span>
-      <div class="todo-title">Write the H2 Narrative for the Crop Damage Chart</div>
-      <ul class="todo-details">
-        <li>TODO: Present median comparison ($2.0B with crop damage vs. $435M without; 4.1x typical damage, Welch p &lt; 0.001 Bonferroni; 2.7x after controls).</li>
-      </ul>
+    <div class="todo-box todo-box--done">
+      <div class="todo-title">Crop Damage and Total Monetary Losses</div>
+      <div class="todo-details">
+        <p>
+          For this test, we used a merged dataset that matched EM-DAT events with NOAA storm records, and split it into two groups for comparison: EM-DAT events matched to NOAA records that reported crop damage, and EM-DAT events matched to records that reported none.
+        </p>
+        <p>
+          Using two one-sided Welch t-tests, we found that disasters with crop damage were indeed greater in magnitude than those without. In EM-DAT, a typical crop-damage disaster caused about four times as much inflation-adjusted damage, with a median of $2 billion versus $435 million (255 vs. 237 events). NOAA property damage, which leaves out the crop losses themselves, shows a similar pattern: it was about five times higher, with a median of $70 million for crop-damage events versus $17.5 million (291 vs. 297 events). Both gaps are statistically significant (p &lt; 0.001), even after a Bonferroni correction, a stricter cutoff that accounts for running two tests instead of one. We did not compare NOAA total damage, because it includes crop damage in its sum, which would have made the comparison circular.
+        </p>
+        <p>
+          This gap is not solely due to larger storms. Comparing disasters of similar type, size and year, crop-damage events still cost about 2.7 times more in inflation-adjusted damage and 4.8 times more in NOAA property damage. Use the hazard type drop-down in the figure below to compare within each type: the gap holds for storms and floods, the most common types, but is less prominent for wildfires.
+        </p>
+        <p>
+          Crop losses signal a broader, more destructive weather event across the board. They are often accompanied by other infrastructure damage as well, due to the length or severity of the event. Crop damage is not necessarily a cause of higher costs; it is an indicator of them.
+        </p>
+      </div>
     </div>
 
     <figure class="figure-embed figure-embed--crop" id="fig-crop-damage">
@@ -85,13 +84,53 @@
 <section class="section-card" id="todo-3-3">
   <h2>3.3 Hypothesis Summary Matrix &amp; Methodological Note</h2>
   <p class="section-desc">Synthesizing statistical significance across hazard categories and impact metrics.</p>
-  <div class="todo-box">
-    <span class="todo-badge">TODO-3.3 &bull; SUMMARY TABLE</span>
-    <div class="todo-title">Insert Consolidated H1 &amp; H2 Results Table</div>
-    <ul class="todo-details">
-      <li>TODO: Summarize Supported vs. Partially Supported / Inconclusive outcomes and discuss sample-size sensitivity in smaller hazard categories.</li>
-    </ul>
+  <div class="todo-box todo-box--done">
+    <div class="todo-title">Consolidated H1 &amp; H2 Results</div>
+    <div class="todo-details">
+      <p>
+        Running many tests raises the odds that one of them looks significant by chance, so we made each test&rsquo;s cutoff stricter, using a Holm correction for the six H1 tests and a Bonferroni correction for the two H2 tests. We also compared typical disasters using averages on a log scale, so a few extreme events could not skew the results.
+      </p>
+      <p>
+        For H1, small groups made the results harder to confirm. Flood damage rose about as much as storm damage between the two periods (2.2&times; vs. 1.8&times;), but with fewer than 30 floods in each period, the result could be due to chance. Wildfires were just as few, but their sharp rise in damage (6.2&times;) still stood out. In this case, &ldquo;inconclusive&rdquo; simply means there was too little data.
+      </p>
+      <p>
+        H2 is the more strongly supported hypothesis. As noted in section 3.2, the difference between the two groups holds even with controls for year, size and hazard type, and each group contains between 200 and 300 records.
+      </p>
+      <p>
+        Overall, disasters became more expensive without a statistically significant rise in people affected. This could partly reflect valuable property ending up in harm&rsquo;s way more often, better reporting of total damage over time, or both; a deeper analysis would be needed to confirm whether either contributes to these results. As section 4 shows, the rise in damage over time also matches year being a useful predictor of damage magnitude, and year is one of the few attributes weakly correlated with total damage (section 2.3).
+      </p>
+    </div>
   </div>
+
+  <figure class="figure-table" id="tbl-verdicts">
+    <figcaption>
+      <strong>Table 3.1.</strong> Verdicts for both hypotheses. &ldquo;Typical change&rdquo; is the ratio of typical (geometric-mean) values: later vs. earlier period for H1, with vs. without crop losses for H2. P-values are adjusted for multiple testing: Holm across H1&rsquo;s six tests, Bonferroni across H2&rsquo;s two. H2&rsquo;s controls are hazard type, disaster size and year. Inconclusive means the data cannot show a difference, not that there was none. Overall, H1 is partially supported (damage rose for storms and wildfires) and H2 is supported.
+    </figcaption>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Hypothesis</th>
+            <th scope="col">Comparison</th>
+            <th scope="col">Events</th>
+            <th scope="col">Typical change</th>
+            <th scope="col">Adjusted p</th>
+            <th scope="col">Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="rowgroup" rowspan="3">H1 &middot; Damage<br><span class="cell-note">2008&ndash;15 vs. 2016&ndash;23</span></th><td>Storm</td><td>101 / 127</td><td>1.8&times;</td><td>0.037 <span class="cell-note">Holm</span></td><td class="cell-verdict is-supported">Supported</td></tr>
+          <tr><td>Flood</td><td>18 / 27</td><td>2.2&times;</td><td>0.86 <span class="cell-note">Holm</span></td><td class="cell-verdict">Inconclusive</td></tr>
+          <tr><td>Wildfire</td><td>18 / 21</td><td>6.2&times;</td><td>0.037 <span class="cell-note">Holm</span></td><td class="cell-verdict is-supported">Supported</td></tr>
+          <tr><th scope="rowgroup" rowspan="3">H1 &middot; People affected<br><span class="cell-note">2008&ndash;15 vs. 2016&ndash;23</span></th><td>Storm</td><td>54 / 72</td><td>0.8&times;</td><td>1.00 <span class="cell-note">Holm</span></td><td class="cell-verdict">Inconclusive</td></tr>
+          <tr><td>Flood</td><td>25 / 20</td><td>0.3&times;</td><td>0.43 <span class="cell-note">Holm</span></td><td class="cell-verdict">Inconclusive</td></tr>
+          <tr><td>Wildfire</td><td>18 / 24</td><td>1.5&times;</td><td>1.00 <span class="cell-note">Holm</span></td><td class="cell-verdict">Inconclusive</td></tr>
+          <tr><th scope="rowgroup" rowspan="2">H2 &middot; Crop damage<br><span class="cell-note">with vs. without crop losses</span></th><td>EM-DAT damage</td><td>255 / 237</td><td>4.1&times; <span class="cell-note">2.7&times; with controls</span></td><td>&lt; 0.001 <span class="cell-note">Bonferroni</span></td><td class="cell-verdict is-supported">Supported</td></tr>
+          <tr><td>NOAA property damage</td><td>291 / 297</td><td>5.4&times; <span class="cell-note">4.8&times; with controls</span></td><td>&lt; 0.001 <span class="cell-note">Bonferroni</span></td><td class="cell-verdict is-supported">Supported</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </figure>
 </section>
 
 

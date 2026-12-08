@@ -20,12 +20,22 @@
 <section class="section-card" id="todo-4-1">
   <h2>4.1 Predicting Binned Monetary Damage</h2>
   <p class="section-desc">Comparing Gradient Boosting, Bayesian Networks, and K-Nearest Neighbors against a majority baseline on combined EM-DAT and NOAA events.</p>
-  <div class="todo-box">
-    <span class="todo-badge">TODO-4.1 &bull; MODEL PERFORMANCE TABLE</span>
-    <div class="todo-title">Insert CV &amp; Test Set Benchmark Table &amp; Narrative</div>
-    <ul class="todo-details">
-      <li>TODO: Present Gradient Boosting (CV Acc 0.631, Test Acc 0.553, Macro-F1 0.548), Bayesian Network (CV Acc 0.601, Test Macro-F1 0.516), KNN (CV Acc 0.556, Test Macro-F1 0.493), and Baseline (Test Acc 0.447, Macro-F1 0.155).</li>
-    </ul>
+  <div class="todo-box todo-box--done">
+    <div class="todo-title">CV &amp; Test Set Model Performance</div>
+    <div class="todo-details">
+      <p>
+        We applied three models, gradient boosting, a Bayesian network and K-nearest neighbors (KNN), to 502 US disasters from EM-DAT (2000&ndash;2025) that report monetary damage and are matched to NOAA storm records. The target was each event&rsquo;s inflation-adjusted damage, binned into four magnitude classes: below $100M, $100M&ndash;1B, $1&ndash;10B and over $10B. The models used 19 input attributes covering hazard type, timing, deaths and people affected, and matched NOAA episode counts. Dollar columns were left out so that the models could not make a circular prediction from another damage estimate. The Bayesian network uses only the five attributes most strongly related to the damage bin; with all 19, it became overconfident and often settled on the wrong bin.
+      </p>
+      <p>
+        We scored each model on accuracy, Brier score (how confident the model was in the correct range; lower is better) and macro-F1 (which counts the rare low- and high-magnitude classes as much as the common ones), using 5-fold cross-validation and a held-out test set of 76 events. As a baseline, we used a rule that always guesses the most common bin, $1&ndash;10B.
+      </p>
+      <p>
+        All three models beat the baseline, but their test accuracy is identical (42 of 76 correct), so the real comparison came down to cross-validation performance and macro-F1 on the test set. Gradient boosting led on both, though the gaps are small; KNN was the weakest model, and the Bayesian network fell in between. Overall, a disaster&rsquo;s magnitude class can be predicted from attributes that are not measured in dollars, but only roughly: at best, about 6 in 10 events are classified correctly in five-fold cross-validation.
+      </p>
+      <p>
+        For gradient boosting, extreme events are pulled toward the middle bins, and errors are usually off by one class: 98% of predictions are in the right bin or just one bin off. The model struggles more with determining the magnitude class of small disasters than of large ones (Table 4.1). As mentioned in section 2.1, upper-tail events often hold a major share of total damage, so better recall for high-magnitude events is useful, especially for deciding how much aid to provide and how the government should respond.
+      </p>
+    </div>
   </div>
 
   <figure class="figure-static" id="fig-model-comparison">
@@ -35,31 +45,141 @@
            loading="lazy" />
     </a>
     <figcaption>
-      <strong>Figure 4.1.</strong> Model performance classifying EM-DAT damage into 4 order-of-magnitude bins for 502 NOAA-matched US events. Error bars on CV accuracy show ±1 SD across folds. All three models get 42 of the 76 test events right, so test accuracy ties; macro-F1 shows gradient boosting handles the rarer bins best.
+      <strong>Figure 4.1.</strong> Model performance classifying EM-DAT damage into 4 order-of-magnitude bins for 502 NOAA-matched US events. Error bars on CV accuracy show ±1 SD across folds. All three models get 42 of the 76 test events right, so test accuracy ties; macro-F1 shows Gradient boosting handles the rarer bins best.
       <a href="figures/model_comparison.png" target="_blank" rel="noopener">Open full size&nbsp;&rarr;</a>
     </figcaption>
   </figure>
+
+  <details class="figure-details" id="tbl-confusion-details">
+    <summary>Show where the model&rsquo;s errors fall (Table 4.1)</summary>
+    <figure class="figure-table" id="tbl-confusion">
+      <figcaption>
+        <strong>Table 4.1.</strong> Gradient boosting&rsquo;s predicted damage bin for each actual bin, for all 502 events, each predicted by a model that never saw it (5-fold cross-validation). Each cell is a share of that row&rsquo;s events, so the shaded cells are each bin&rsquo;s <strong>recall</strong>: the share of real events in that bin the model got right (318 of 502, 63% overall). Nearly all errors land one bin away. Recall is lowest for the smallest disasters (40%), most of which are predicted one bin too high, and 37% of the largest are predicted one bin too low.
+      </figcaption>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col" rowspan="2">Actual bin</th>
+              <th scope="colgroup" colspan="4">Predicted bin</th>
+            </tr>
+            <tr>
+              <th scope="col">&lt;$100M</th>
+              <th scope="col">$100M&ndash;1B</th>
+              <th scope="col">$1&ndash;10B</th>
+              <th scope="col">&gt;$10B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">&lt;$100M <span class="cell-note">65 events</span></th><td class="cell-hit">40%</td><td>52%</td><td>8%</td><td>0%</td></tr>
+            <tr><th scope="row">$100M&ndash;1B <span class="cell-note">172 events</span></th><td>9%</td><td class="cell-hit">58%</td><td>32%</td><td>1%</td></tr>
+            <tr><th scope="row">$1&ndash;10B <span class="cell-note">227 events</span></th><td>1%</td><td>21%</td><td class="cell-hit">74%</td><td>4%</td></tr>
+            <tr><th scope="row">&gt;$10B <span class="cell-note">38 events</span></th><td>0%</td><td>0%</td><td>37%</td><td class="cell-hit">63%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  </details>
 </section>
 
 <section class="section-card" id="todo-4-2">
   <h2>4.2 What Drives Predictability — And Ethical Risks of Dollar-Based Models</h2>
-  <p class="section-desc">Examining feature importance alongside the equity risks of relying on monetary property valuation as a severity proxy.</p>
-  <div class="todo-box">
-    <span class="todo-badge">TODO-4.2 &bull; FEATURE IMPORTANCE BREAKDOWN</span>
-    <div class="todo-title">Insert Predictor Ranking (Year, Hazard Subtype, Human Impact)</div>
-    <ul class="todo-details">
-      <li>TODO: Explain why Year is the strongest predictor, Hazard subtype is moderate, and human impact (affected, deaths) adds weak but useful signal.</li>
-    </ul>
+  <p class="section-desc">Examining feature importance alongside the ethical risks of relying on monetary property valuation as a severity proxy.</p>
+  <div class="todo-box todo-box--done">
+    <div class="todo-title">Feature Importance Breakdown for Test Set and Cross-Validation</div>
+    <div class="todo-details">
+      <p>
+        In our predictive analysis, we also recorded which attributes carried the most signal for classifying each event&rsquo;s magnitude, across the three models. For each model, the most important attributes in cross-validation differ somewhat from those on the test set (Figure 4.2).
+      </p>
+      <p>
+        In cross-validation, gradient boosting relied most on the number of NOAA event reports covering the same disaster, followed by the number of people affected, the year and the hazard subtype; on the test set, year and hazard subtype mattered more than people affected. The Bayesian network relied most heavily on hazard subtype, followed by the number of NOAA event reports and then year; on the test set, year was more useful than hazard subtype, and both contributed more than NOAA event reports. KNN, the weakest model, ranked max tornado scale slightly ahead, but its other feature importances were nearly flat in cross-validation: every input counts toward the distance between events, so no single attribute stood out across the five folds. On the test set, people affected and hazard subtype carried more weight.
+      </p>
+      <p>
+        People affected noticeably aided the predictive accuracy of our strongest model, gradient boosting, in combination with temporal (year) and categorical (subtype) attributes. This contrasts with section 2.3, where damage and people affected were nearly uncorrelated across EM-DAT; among the 502 US events modeled here, the link between damage and people affected is stronger. This does not necessarily mean that people affected is a strong indicator of monetary damage on its own, but its importance in combination with other attributes is not negligible.
+      </p>
+      <p>
+        For gradient boosting and the Bayesian network, how widespread an event was (its NOAA event report count) naturally carries a strong signal when predicting the magnitude class, with hazard subtype and year also bearing notable importance. The importance of year for these models is in line with the damage&ndash;year correlation observed in section 2.3. The differences between cross-validation and the test set are likely due to noise in the small 76-event test set, so this analysis focuses mainly on cross-validation, which averages over five folds and is more stable.
+      </p>
+      <p>
+        Lastly, as a robustness check, we ran an ablation test: each model was retrained without the two NOAA count attributes (events and episodes matched to an EM-DAT event) and scored on the same cross-validation folds (Figure 4.3). Gradient boosting and the Bayesian network, which both used NOAA event count as a top attribute, did slightly worse, while KNN&rsquo;s macro-F1 improved. None of the changes in Brier score were significant, so the confidence of each model&rsquo;s predictions remained stable without the counts. The models make use of NOAA report counts, but they do not rely on them alone to make their predictions.
+      </p>
+    </div>
   </div>
+
+  <figure class="figure-embed figure-embed--auto" id="fig-feature-importance">
+    <iframe src="figures/feature_importance_interactive.html?theme=light"
+            title="Interactive bar chart of permutation feature importance for the gradient boosting, Bayesian network and K-nearest neighbors damage models"
+            loading="lazy"></iframe>
+    <figcaption>
+      <strong>Figure 4.2.</strong> Which attributes each model relies on, measured by how much its predictions worsen when that attribute is shuffled (5-fold CV mean ± 1 SD; diamonds show the 76-event test set). Switch models with the buttons. How widespread an event was (NOAA event reports), its hazard subtype and its year carry the most signal; deaths and people affected add a weaker but consistent signal.
+      <a href="figures/feature_importance_interactive.html" target="_blank" rel="noopener">Open the chart full screen&nbsp;&rarr;</a>
+    </figcaption>
+  </figure>
+
+  <details class="figure-details" id="fig-ablation-details">
+    <summary>Show the ablation test (Figure 4.3)</summary>
+    <figure class="figure-embed figure-embed--ablation" id="fig-ablation">
+      <iframe src="figures/ablation_interactive.html?theme=light"
+              title="Interactive dumbbell chart of each model's cross-validation score with all 19 attributes and retrained without the NOAA count attributes"
+              loading="lazy"></iframe>
+      <figcaption>
+        <strong>Figure 4.3.</strong> Ablation: each model retrained without the two NOAA count attributes (event reports and episodes) and scored on the same 50 cross-validation folds. Gradient boosting and the Bayesian network get slightly worse; K-nearest neighbors&rsquo; Brier score is unchanged and its macro-F1 improves. No change in Brier score is statistically significant, so the models lean on report counts without depending on them.
+        <a href="figures/ablation_interactive.html" target="_blank" rel="noopener">Open the chart full screen&nbsp;&rarr;</a>
+      </figcaption>
+    </figure>
+  </details>
   <div class="ethics-box">
     <span class="ethics-badge">ETHICS-2 &bull; PROPERTY VALUATION &amp; SOCIOECONOMIC BIAS</span>
-    <div class="todo-title">Insert Ethical Discussion on Monetary Damage Metrics</div>
-    <ul class="todo-details">
-      <li>TODO: Discuss how dollar-denominated damage models inherently weigh high-property-value areas more heavily than lower-income communities suffering severe human disruption.</li>
-    </ul>
+    <div class="todo-title">An Ethical Consideration on Monetary Damage Metrics</div>
+    <div class="todo-details">
+      <p>
+        As a caveat to our analysis, the focus on monetary damage carries a built-in bias
+        in favor of high-value property in high-income areas or valued industries like agriculture. As noted in our second hypothesis test in section 3.2 and demonstrated in section 2.2,
+        the monetary valuation of disasters that impact crops, while indicating severity, obscures human cost. For example, Texas suffered the heaviest monetary losses of any state from
+        weather-related disasters from 2000 to 2025 ($115 billion in NOAA records), mostly property damage but also $12 billion in crop losses, reflecting its 125.5 million acres of farms and ranches (<a href="https://nass.usda.gov/Publications/AgCensus/2022/Online_Resources/County_Profiles/Texas/cp99048.pdf" target="_blank" rel="noopener">USDA NASS, 2024</a>).
+        Arizona, by contrast, recorded the most deaths of any state (3,033) but about $4 billion in damage, with almost no crop losses. Texas also suffered serious human losses (1,626 deaths), but damage nearly 29 times Arizona's is likely to draw far more attention.
+      </p>
+      <p>
+        Valuing disasters by property also shapes funding decisions. FEMA decides which flood-protection projects to fund largely based on the value of the property being protected, which
+        favors projects protecting a few high-value homes over projects protecting many lower-value homes (<a href="https://lawreview.uchicago.edu/print-archive/place-worth-protecting-rethinking-cost-benefit-analysis-under-femas-flood-mitigation" target="_blank" rel="noopener">McGee, 2021</a>).
+        It also shapes who recovers: as local hazard damage rises, so does wealth inequality, especially along lines of race, education and homeownership,
+        and the more aid an area receives from FEMA, the more that inequality grows (<a href="https://doi.org/10.1093/socpro/spy016" target="_blank" rel="noopener">Howell &amp; Elliott, 2019</a>).
+        Measuring severity in dollars alone, in our models or in federal policy, can steer resources away from where human harm is greatest if this bias toward high-value assets in harm's way
+        is not accounted for in decision-making. While monetary damage is still a useful indicator of severity, it does not capture the whole picture, and its blind spots must be addressed.
+      </p>
+    </div>
   </div>
 </section>
 
+
+<!-- BEGIN darshini-noaa-time-series -->
+<section class="section-card" id="darshini-noaa-time-series">
+  <h2>4.3 Forecasting Monthly NOAA Episode Counts</h2>
+  <p class="section-desc">Forecasts monthly NOAA storm-episode counts with exponential smoothing (ETS) at national and regional level, and compares the forecasts with two baselines using rolling-origin cross-validation.</p>
+  <figure id="fig-noaa-ets-dashboard" style="margin:18px 0 0">
+    <iframe src="figures/noaa_ets_dashboard.html?embed=1"
+            title="NOAA monthly episode forecasts and held-out model comparisons"
+            loading="lazy"
+            style="width:100%;height:1250px;border:1px solid #dce4e9;border-radius:8px;display:block"
+            onload="if(this.contentDocument &amp;&amp; this.contentDocument.querySelector('main'))this.style.height=(Math.ceil(this.contentDocument.querySelector('main').getBoundingClientRect().height)+4)+'px'"></iframe>
+    <figcaption style="font-size:14px;margin-top:10px">
+      <a href="figures/noaa_ets_dashboard.html" target="_blank" rel="noopener">Open interactive forecast comparison full screen</a>
+    </figcaption>
+  </figure>
+  <script>
+    (() => {
+      const frame = document.querySelector('#fig-noaa-ets-dashboard iframe');
+      window.addEventListener('message', event => {
+        const data = event.data;
+        if (event.origin === window.location.origin && event.source === frame.contentWindow &&
+            data && data.type === 'noaa-ets-height' && Number.isFinite(data.height)) {
+          frame.style.height = Math.max(500, Math.min(6000, data.height + 4)) + 'px';
+        }
+      });
+    })();
+  </script>
+</section>
+<!-- END darshini-noaa-time-series -->
 
     <nav class="page-pagination" id="page-pagination" aria-label="Section Pagination"></nav>
   </main>

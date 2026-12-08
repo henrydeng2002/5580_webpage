@@ -785,6 +785,22 @@ body {
   }
 }
 
+/* Confusion matrix (Table 4.1): correct predictions shaded */
+#tbl-confusion td.cell-hit {
+  background: var(--accent-blue-light);
+  color: var(--gu-navy);
+  font-weight: 600;
+}
+
+#tbl-confusion thead th[scope="col"]:not(:first-child) {
+  white-space: nowrap;
+}
+
+#tbl-confusion thead tr + tr th {
+  text-align: right;
+  font-weight: 600;
+  color: var(--gu-navy);
+}
 .data-table {
   width: 100%;
   border-collapse: separate;
@@ -895,4 +911,87 @@ table.data-table tbody tr td {
 #final-datasets .data-table tbody td:nth-child(3) {
   text-align: center !important;
   font-weight: 600;
+}
+
+#todo-5-3 .ethics-box ul {
+  padding-left: 20px;
+  margin-top: 10px;
+}
+
+#todo-5-3 .ethics-box li {
+  margin-bottom: 8px;
+}
+
+/* Collapsible interactive figure (Figure 4.3, ablation) */
+.figure-details .figure-embed {
+  margin: 0;
+  padding: 0.9rem;
+}
+
+.figure-embed--ablation iframe,
+.figure-details .figure-embed--ablation iframe {
+  height: 520px;
+}
+
+/* Hypothesis verdict table (Table 3.1) */
+#tbl-verdicts thead th:nth-child(-n+2),
+#tbl-verdicts thead th:last-child,
+#tbl-verdicts td.cell-verdict {
+  text-align: left;
+}
+
+#tbl-verdicts thead th {
+  white-space: nowrap;
+}
+
+#tbl-verdicts td .cell-note {
+  display: block;
+}
+
+#tbl-verdicts td.cell-verdict {
+  color: var(--text-secondary);
+}
+
+#tbl-verdicts td.cell-verdict.is-supported {
+  color: var(--gu-navy);
+  font-weight: 600;
+}
+
+/* Citation links in text boxes match the site's link color */
+.ethics-box a,
+.todo-box a {
+  color: var(--accent-blue);
+}
+
+/* Paragraph text inside the ethics box */
+.ethics-box .todo-details p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.ethics-box .todo-details p + p {
+  margin-top: 0.75rem;
+}
+
+/* Paragraph text inside section boxes */
+.todo-details p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.todo-details p + p {
+  margin-top: 0.75rem;
+}
+
+.todo-box--done .todo-details p {
+  line-height: 1.65;
+}
+
+/* APA references in section 7: hanging indent, long URLs wrap */
+#conclusion-references p {
+  padding-left: 20px;
+  text-indent: -20px;
+  font-size: 0.86rem;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
 }
