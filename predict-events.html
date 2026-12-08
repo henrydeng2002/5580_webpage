@@ -156,6 +156,29 @@
 <section class="section-card" id="darshini-noaa-time-series">
   <h2>4.3 Forecasting Monthly NOAA Episode Counts</h2>
   <p class="section-desc">Forecasts monthly NOAA storm-episode counts with exponential smoothing (ETS) at national and regional level, and compares the forecasts with two baselines using rolling-origin cross-validation.</p>
+<!-- BEGIN darshini-noaa-additional-detail -->
+  <div id="darshini-noaa-additional-detail" style="margin:18px 0;line-height:1.65">
+    <p>Episodes are counted rather than events, because one storm can be logged as many events across counties. ETS is fitted on log1p(count), which keeps the additive model valid with zeros and makes seasonality act proportionally.</p>
+    <p style="margin-top:12px">Rolling origin: train through December of year Y, forecast the 12 months of Y + 1, for Y + 1 = 2020 to 2025 (6 windows).</p>
+    <p style="margin-top:12px"><strong>Reference forecasts:</strong> Same month last year (SeasonalNaive); the mean of the same month over the last 10 years (Climatology).</p>
+    <figure class="figure-table" style="margin:16px 0">
+      <figcaption><strong>National backtest MAE, 2020&ndash;2025.</strong> Episodes per month; lower is better. 72 held-out months per method.</figcaption>
+      <div class="table-scroll">
+        <table class="data-table" style="width:100%">
+          <thead><tr><th scope="col">Forecast method</th><th scope="col">MAE</th></tr></thead>
+          <tbody>
+        <tr><th scope="row">10-year seasonal average</th><td>98.18</td></tr>
+        <tr><th scope="row">ETS: regions summed</th><td>102.05</td></tr>
+        <tr><th scope="row">ETS: reconciled</th><td>102.20</td></tr>
+        <tr><th scope="row">ETS</th><td>103.05</td></tr>
+        <tr><th scope="row">Same month last year</th><td>127.22</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <p>A rising count may partly reflect more thorough reporting over time, not only more storms.</p>
+  </div>
+<!-- END darshini-noaa-additional-detail -->
   <figure id="fig-noaa-ets-dashboard" style="margin:18px 0 0">
     <iframe src="figures/noaa_ets_dashboard.html?embed=1"
             title="NOAA monthly episode forecasts and held-out model comparisons"
